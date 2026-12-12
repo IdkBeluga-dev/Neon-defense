@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>NEON DEFENSE — Кіберпанк Тавер Дефенс</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #060813;
+      --bg-panel: rgba(11, 16, 33, 0.92);
+      --neon-cyan: #00f3ff;
+      --neon-pink: #ff00aa;
+      --neon-gold: #facc15;
+      --neon-green: #22ff88;
+      --neon-red: #ff2a55;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+    }
+
+    .neon-text-cyan {
+      text-shadow: 0 0 8px rgba(0, 243, 255, 0.7), 0 0 18px rgba(0, 243, 255, 0.35);
+    }
+
+    .neon-border-pink {
+      box-shadow: 0 0 12px rgba(255, 0, 170, 0.3), inset 0 0 8px rgba(255, 0, 170, 0.12);
+    }
+
+    #gameCanvas {
+      touch-action: none;
+      display: block;
+    }
+
+    .tower-btn.active {
+      border-color: #00f3ff;
+      background: rgba(0, 243, 255, 0.14);
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .speed-btn.active {
+      background: linear-gradient(135deg, #00f3ff, #0ea5e9);
+      color: #030712;
+      font-weight: 800;
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.55);
+    }
+
+    .autoskip-btn.active {
+      background: rgba(34, 255, 136, 0.18);
+      border-color: #22ff88;
+      color: #22ff88;
+      box-shadow: 0 0 10px rgba(34, 255, 136, 0.35);
+    }
+
+    .modal-tab.active {
+      background: rgba(0, 243, 255, 0.18);
+      border-color: #00f3ff;
+      color: #00f3ff;
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
+    }
+
+    .modal-scroll {
+      max-height: 70dvh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-dvh w-screen overflow-hidden bg-[#060813]">
+
+  <!-- TOP HUD -->
+  <header class="shrink-0 w-full bg-[#0b1021]/95 border-b border-cyan-500/25 px-2 sm:px-4 py-1.5 z-20">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+      <!-- Left: Menu, Your Units, Stats -->
+      <div class="flex items-center flex-wrap gap-1 sm:gap-2 text-xs sm:text-sm font-semibold">
+        <button id="menuBtn" type="button" title="Арени та Саммон"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/15 active:scale-95 transition">
+          <span class="text-xs sm:text-sm">☰</span>
+          <span id="modeBadge" class="font-display text-[11px] sm:text-xs tracking-wide truncate max-w-[82px] sm:max-w-none">Рівень 1</span>
+        </button>
+
+        <button id="unitsBtn" type="button" title="Твої юніти та колода"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg bg-fuchsia-950/60 border border-fuchsia-500/45 text-fuchsia-300 hover:bg-fuchsia-500/20 active:scale-95 transition">
+          <span class="text-xs">🛡</span>
+          <span class="text-[11px] sm:text-xs font-bold">Твої юніти</span>
+        </button>
+
+        <div class="flex items-center gap-1 text-slate-200 bg-slate-900/70 px-1.5 sm:px-2 py-1 rounded-lg border border-slate-700/70">
+          <span class="text-cyan-400">🌊</span>
+          <span id="waveText" class="font-display text-[11px] sm:text-xs">0/8</span>
+        </div>
+
+        <div class="flex items-center gap-1 text-rose-400 bg-slate-900/70 px-1.5 sm:px-2 py-1 rounded-lg border border-rose-500/30">
+          <span>❤️</span>
+          <span id="livesText" class="font-display text-[11px] sm:text-xs">20</span>
+        </div>
+
+        <div class="flex items-center gap-1 text-amber-300 bg-slate-900/70 px-1.5 sm:px-2 py-1 rounded-lg border border-amber-400/30">
+          <span>⚡</span>
+          <span id="energyText" class="font-display text-[11px] sm:text-xs">160</span>
+        </div>
+
+        <button id="crystalsBtn" type="button" title="Відкрити Саммон"
+          class="flex items-center gap-1 text-cyan-300 bg-cyan-950/60 px-1.5 sm:px-2 py-1 rounded-lg border border-cyan-400/35 hover:bg-cyan-500/20 active:scale-95 transition">
+          <span>💎</span>
+          <span id="crystalsText" class="font-display text-[11px] sm:text-xs">100</span>
+        </button>
+
+        <button id="accountBtn" type="button" title="Акаунт та збереження"
+          class="flex items-center gap-1 text-emerald-300 bg-emerald-950/50 px-1.5 sm:px-2 py-1 rounded-lg border border-emerald-400/35 hover:bg-emerald-500/20 active:scale-95 transition">
+          <span class="text-xs">👤</span>
+          <span id="accountBadge" class="text-[11px] sm:text-xs font-bold truncate max-w-[60px] sm:max-w-[90px]">Гість</span>
+        </button>
+      </div>
+
+      <!-- Right: Speed 1x-5x, Auto-Skip, Sound, Pause -->
+      <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
+        <div class="flex items-center bg-slate-950/90 border border-slate-700/80 rounded-lg p-0.5" role="group" aria-label="Швидкість гри">
+          <button type="button" data-speed="1" class="speed-btn active px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs rounded-md text-slate-300 transition">1x</button>
+          <button type="button" data-speed="2" class="speed-btn px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs rounded-md text-slate-300 transition">2x</button>
+          <button type="button" data-speed="3" class="speed-btn px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs rounded-md text-slate-300 transition">3x</button>
+          <button type="button" data-speed="4" class="speed-btn px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs rounded-md text-slate-300 transition">4x</button>
+          <button type="button" data-speed="5" class="speed-btn px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs rounded-md text-slate-300 transition">5x</button>
+        </div>
+
+        <button id="autoSkipBtn" type="button"
+          class="autoskip-btn flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-400 text-[11px] sm:text-xs font-semibold transition active:scale-95">
+          <span>⏭</span>
+          <span class="hidden sm:inline">Авто</span>
+        </button>
+
+        <button id="soundBtn" type="button" title="Звук"
+          class="px-2 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-200 text-xs sm:text-sm hover:border-cyan-400/50 transition active:scale-95">
+          🔊
+        </button>
+
+        <button id="pauseBtn" type="button" title="Пауза"
+          class="px-2 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-200 text-xs sm:text-sm hover:border-cyan-400/50 transition active:scale-95">
+          ⏸
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PLAYFIELD -->
+  <main id="canvasContainer" class="flex-1 relative min-h-0 w-full flex items-center justify-center p-1 sm:p-2 overflow-hidden">
+    <canvas id="gameCanvas" class="rounded-xl border border-cyan-500/20 shadow-[0_0_30px_rgba(0,243,255,0.08)]"></canvas>
+
+    <!-- Floating Toast Notification -->
+    <div id="toastEl" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-full bg-slate-950/90 border border-cyan-400/50 text-cyan-200 text-xs font-semibold opacity-0 transition-opacity duration-200 z-30 whitespace-nowrap shadow-lg">
+    </div>
+
+    <!-- Selected Tower Upgrade Panel -->
+    <div id="upgradePanel" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 w-[96%] max-w-md bg-[#0b1021]/95 backdrop-blur-md border border-cyan-400/50 rounded-xl p-2.5 shadow-[0_0_25px_rgba(0,243,255,0.22)] z-20">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="upIcon" class="text-lg shrink-0"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="upName" class="font-display text-xs sm:text-sm font-bold text-white truncate">Лазер</span>
+              <span id="upLevel" class="text-[11px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold shrink-0">Рів. 1</span>
+            </div>
+            <div id="upStats" class="text-[11px] text-slate-400">Шкода: 20 · Дальн: 2.8</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="targetModeBtn" type="button" title="Пріоритет цілі"
+            class="px-2 py-1 rounded-lg bg-slate-900 border border-fuchsia-500/45 text-fuchsia-300 text-[10px] sm:text-[11px] font-bold hover:bg-fuchsia-500/15 active:scale-95 transition">
+            🎯 Перший
+          </button>
+          <button id="upCloseBtn" type="button" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-800/80 text-slate-400 hover:text-white text-sm">✕</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button id="upBtn" type="button"
+          class="flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 text-[11px] sm:text-xs font-bold hover:bg-cyan-500/30 active:scale-95 transition disabled:opacity-40 disabled:pointer-events-none">
+          <span>⬆ +1</span>
+          <span id="upCost" class="text-amber-300">45⚡</span>
+        </button>
+        <button id="upMaxBtn" type="button"
+          class="flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg bg-amber-500/20 border border-amber-400/60 text-amber-200 text-[11px] sm:text-xs font-bold hover:bg-amber-500/30 active:scale-95 transition disabled:opacity-40 disabled:pointer-events-none">
+          <span>⚡ MAX</span>
+          <span id="upMaxCost" class="text-amber-300">120⚡</span>
+        </button>
+        <button id="sellBtn" type="button"
+          class="flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg bg-rose-500/15 border border-rose-500/50 text-rose-300 text-[11px] sm:text-xs font-bold hover:bg-rose-500/25 active:scale-95 transition">
+          <span>💰</span>
+          <span id="sellValue" class="text-amber-300">+35⚡</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM BAR: Active Deck (4 Equipped Units) & Wave Launch -->
+  <footer class="shrink-0 w-full bg-[#0b1021]/95 border-t border-cyan-500/25 px-2 sm:px-4 py-1.5 sm:py-2 z-20">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3">
+      <div id="towerPalette" class="grid grid-cols-4 gap-1.5 sm:gap-2.5 flex-1"></div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="empBtn" type="button" title="EMP-Імпульс (урон + сповільнення по всій арені)"
+          class="px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl font-display text-[11px] sm:text-xs font-bold bg-indigo-950/90 border border-cyan-400/60 text-cyan-300 shadow-[0_0_12px_rgba(0,243,255,0.28)] hover:bg-cyan-500/20 active:scale-95 transition disabled:opacity-45 disabled:pointer-events-none">
+          ⚡ EMP
+        </button>
+        <button id="waveBtn" type="button"
+          class="px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-display text-[11px] sm:text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-slate-950 shadow-[0_0_16px_rgba(0,243,255,0.4)] hover:brightness-110 active:scale-95 transition">
+          Старт
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- HUB MODAL (Arenas / Summon / Your Units & Deck) -->
+  <div id="modalOverlay" class="fixed inset-0 bg-[#04060e]/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 z-40">
+    <div class="w-full max-w-xl bg-[#0b1021] border border-cyan-400/40 rounded-2xl p-3.5 sm:p-5 shadow-[0_0_40px_rgba(0,243,255,0.2)] flex flex-col max-h-[92dvh]">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-2 mb-3 shrink-0">
+        <h1 class="font-display text-base sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-300 neon-text-cyan">
+          NEON DEFENSE
+        </h1>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-950/70 border border-cyan-400/40 text-cyan-200 font-display text-xs font-bold">
+            <span>💎</span>
+            <span id="modalCrystalsText">100</span>
+          </div>
+          <button id="closeModalBtn" type="button" class="hidden w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">✕</button>
+        </div>
+      </div>
+
+      <!-- Result Banner (shown on Win / Game Over) -->
+      <div id="modalResult" class="hidden mb-3 p-2.5 rounded-xl border text-center shrink-0">
+        <div id="modalResultTitle" class="font-display text-sm sm:text-base font-bold"></div>
+        <div id="modalResultDesc" class="text-xs text-slate-200 mt-1"></div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="grid grid-cols-5 gap-1 sm:gap-1.5 mb-3 shrink-0">
+        <button type="button" data-tab="arenas" class="modal-tab active py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          🗺 Арени
+        </button>
+        <button type="button" data-tab="summon" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          ✨ Саммон
+        </button>
+        <button type="button" data-tab="units" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          🛡 Юніти
+        </button>
+        <button type="button" data-tab="leaders" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          🏆 Лідери
+        </button>
+        <button type="button" data-tab="account" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          👤 Акаунт
+        </button>
+      </div>
+
+      <!-- TAB 1: ARENAS (10 Levels + Endless) -->
+      <div id="tabArenas" class="modal-scroll pr-1 space-y-3">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-300">Кампанія · 15 Рівнів</h2>
+            <span class="text-[11px] text-slate-400">Нагорода 💎 за бій</span>
+          </div>
+          <div id="levelsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800">
+          <button id="startEndlessBtn" type="button"
+            class="w-full p-3 rounded-xl border border-fuchsia-500/50 bg-gradient-to-r from-fuchsia-950/70 to-cyan-950/70 hover:from-fuchsia-900/70 hover:to-cyan-900/70 flex items-center justify-between transition active:scale-[0.99] neon-border-pink">
+            <div class="text-left">
+              <div class="font-display text-sm sm:text-base font-bold text-fuchsia-300 flex items-center gap-2">
+                <span>∞</span>
+                <span>Нескінченний режим</span>
+              </div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Боси кожні 5 хвиль · +15💎 і більше за хвилі</div>
+            </div>
+            <div class="text-right shrink-0 ml-2">
+              <div class="text-[10px] uppercase text-slate-400">Рекорд</div>
+              <div id="endlessBestText" class="font-display text-sm font-bold text-amber-300">0 хв.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: SUMMON -->
+      <div id="tabSummon" class="hidden modal-scroll pr-1 space-y-3">
+        <div class="p-3 rounded-xl border border-fuchsia-500/40 bg-gradient-to-br from-slate-900/95 via-fuchsia-950/35 to-cyan-950/40 text-center">
+          <div class="font-display text-sm sm:text-base font-bold text-fuchsia-300 mb-1">НЕОНОВИЙ ПРИЗОВ ЮНІТІВ</div>
+          <p class="text-[11px] sm:text-xs text-slate-300 mb-3">
+            Витрачай 💎 кристали, щоб відкрити нових юнітів або підвищити ранг уже відкритих (+12% шкоди за дублікат).
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="summon1Btn" type="button"
+              class="py-2.5 px-3 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 font-display text-xs sm:text-sm font-bold hover:bg-cyan-500/30 active:scale-95 transition">
+              Призов x1 · 50💎
+            </button>
+            <button id="summon5Btn" type="button"
+              class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-fuchsia-500/30 to-amber-500/30 border border-fuchsia-400/70 text-amber-200 font-display text-xs sm:text-sm font-bold hover:brightness-110 active:scale-95 transition">
+              Призов x5 · 225💎
+            </button>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 mt-2.5 text-[10px] text-slate-400">
+            <span class="text-slate-300">Звичайний 50%</span> ·
+            <span class="text-sky-400">Рідкісний 30%</span> ·
+            <span class="text-fuchsia-400">Епічний 15%</span> ·
+            <span class="text-amber-300">Легендарний 5%</span>
+          </div>
+        </div>
+
+        <div id="summonResults" class="hidden space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Результат призову:</div>
+          <div id="summonResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: YOUR UNITS & DECK BUILDER -->
+      <div id="tabUnits" class="hidden modal-scroll pr-1 space-y-3">
+        <div class="p-2.5 rounded-xl border border-cyan-500/40 bg-slate-900/90">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Активна колода (4 слоти)</span>
+            <span id="deckHintText" class="text-[11px] text-slate-400">Обери слот або юніта нижче</span>
+          </div>
+          <div id="deckSlotsGrid" class="grid grid-cols-4 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-300">Твої юніти</span>
+            <span id="ownedCountText" class="text-[11px] text-slate-400">4 / 10</span>
+          </div>
+          <div id="ownedUnitsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: LEADERBOARD -->
+      <div id="tabLeaders" class="hidden modal-scroll pr-1 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🏆 Таблиця лідерів</span>
+          <span class="text-[11px] text-slate-400">Нескінченні хвилі · Рівні</span>
+        </div>
+        <div id="leaderboardList" class="space-y-1.5"></div>
+      </div>
+
+      <!-- TAB 4: ACCOUNT SYSTEM -->
+      <div id="tabAccount" class="hidden modal-scroll pr-1 space-y-3">
+        <div class="p-3 rounded-xl border border-emerald-400/40 bg-emerald-950/25 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] uppercase text-slate-400">Активний профіль</div>
+            <div id="accCurrentName" class="font-display text-sm sm:text-base font-bold text-emerald-300">Гість</div>
+            <div id="accCurrentStats" class="text-[11px] text-slate-300 mt-0.5">Рівнів: 1/15 · Юнітів: 4/10 · Рекорд: 0 хв.</div>
+          </div>
+          <button id="accLogoutBtn" type="button"
+            class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-slate-200 hover:bg-slate-700 active:scale-95 transition">
+            Вийти
+          </button>
+        </div>
+
+        <div class="p-3 rounded-xl border border-cyan-500/35 bg-slate-900/90 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Вхід або Реєстрація</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="accUserInput" type="text" maxlength="18" placeholder="Нікнейм"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            <input id="accPassInput" type="password" maxlength="24" placeholder="Пароль"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
+          <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
+            <input id="accMigrateCheck" type="checkbox" checked class="accent-cyan-400" />
+            <span>Перенести поточний прогрес при створенні акаунту</span>
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="accLoginBtn" type="button"
+              class="py-2 px-3 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 text-xs font-bold hover:bg-cyan-500/30 active:scale-95 transition">
+              Увійти
+            </button>
+            <button id="accRegisterBtn" type="button"
+              class="py-2 px-3 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/60 text-fuchsia-200 text-xs font-bold hover:bg-fuchsia-500/30 active:scale-95 transition">
+              Створити акаунт
+            </button>
+          </div>
+          <div id="accMessage" class="hidden text-xs font-semibold text-center py-1 rounded-lg"></div>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Збережені акаунти на пристрої</div>
+          <div id="accSavedList" class="space-y-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const COLS = 12;
+      const ROWS = 9;
+
+      const RARITY_META = {
+        common: { label: 'Звичайний', color: '#94a3b8', border: 'border-slate-500/50', bg: 'bg-slate-800/70', weight: 50 },
+        rare: { label: 'Рідкісний', color: '#38bdf8', border: 'border-sky-400/60', bg: 'bg-sky-950/50', weight: 30 },
+        epic: { label: 'Епічний', color: '#e879f9', border: 'border-fuchsia-400/60', bg: 'bg-fuchsia-950/50', weight: 15 },
+        legendary: { label: 'Легендарний', color: '#facc15', border: 'border-amber-400/75', bg: 'bg-amber-950/45', weight: 5 }
+      };
+
+      const TOWER_TYPES = {
+        laser: {
+          id: 'laser', name: 'Лазер', icon: '💠', color: '#00f3ff', rarity: 'common', maxLevel: 4,
+          cost: 50, range: 2.8, damage: 20, fireRate: 2.2, projSpeed: 14, splash: 0, slow: 0, upgradeCostBase: 45
+        },
+        plasma: {
+          id: 'plasma', name: 'Плазма', icon: '🔮', color: '#ff00aa', rarity: 'common', maxLevel: 4,
+          cost: 90, range: 2.4, damage: 34, fireRate: 0.95, projSpeed: 8.5, splash: 1.25, slow: 0, upgradeCostBase: 75
+        },
+        pulse: {
+          id: 'pulse', name: 'Імпульс', icon: '🟢', color: '#22ff88', rarity: 'common', maxLevel: 5,
+          cost: 60, range: 2.6, damage: 15, fireRate: 3.1, projSpeed: 16, splash: 0, slow: 0, upgradeCostBase: 50
+        },
+        cryo: {
+          id: 'cryo', name: 'Кріо', icon: '❄️', color: '#38bdf8', rarity: 'rare', maxLevel: 3,
+          cost: 75, range: 2.5, damage: 10, fireRate: 1.4, projSpeed: 10, splash: 0.9, slow: 0.45, upgradeCostBase: 60
+        },
+        sniper: {
+          id: 'sniper', name: 'Рейка', icon: '⚡', color: '#facc15', rarity: 'rare', maxLevel: 6,
+          cost: 120, range: 4.6, damage: 78, fireRate: 0.65, projSpeed: 22, splash: 0, slow: 0, upgradeCostBase: 95
+        },
+        tesla: {
+          id: 'tesla', name: 'Тесла', icon: '🌩', color: '#818cf8', rarity: 'rare', maxLevel: 5,
+          cost: 110, range: 2.7, damage: 28, fireRate: 1.45, projSpeed: 13, splash: 1.35, slow: 0, upgradeCostBase: 85
+        },
+        venom: {
+          id: 'venom', name: 'Токсин', icon: '🧪', color: '#a3e635', rarity: 'epic', maxLevel: 6,
+          cost: 105, range: 2.8, damage: 30, fireRate: 1.35, projSpeed: 11, splash: 1.1, slow: 0.35, upgradeCostBase: 85
+        },
+        nova: {
+          id: 'nova', name: 'Нова', icon: '☄️', color: '#fb923c', rarity: 'epic', maxLevel: 7,
+          cost: 140, range: 2.9, damage: 55, fireRate: 0.95, projSpeed: 9.5, splash: 1.75, slow: 0, upgradeCostBase: 110
+        },
+        chrono: {
+          id: 'chrono', name: 'Хроно', icon: '⏳', color: '#c084fc', rarity: 'legendary', maxLevel: 4,
+          cost: 160, range: 3.5, damage: 42, fireRate: 1.4, projSpeed: 13, splash: 1.4, slow: 0.65, upgradeCostBase: 125
+        },
+        omega: {
+          id: 'omega', name: 'Омега', icon: '🔥', color: '#ff2a55', rarity: 'legendary', maxLevel: 8,
+          cost: 200, range: 4.0, damage: 95, fireRate: 1.3, projSpeed: 18, splash: 1.3, slow: 0, upgradeCostBase: 150
+        }
+      };
+
+      const ENEMY_TYPES = {
+        scout: { name: 'Розвідник', color: '#22ff88', hp: 52, speed: 2.55, reward: 9, radius: 0.24, shape: 'triangle' },
+        drone: { name: 'Дрон', color: '#ff8800', hp: 105, speed: 1.78, reward: 12, radius: 0.28, shape: 'hex' },
+        swarm: { name: 'Рій', color: '#c084fc', hp: 36, speed: 3.0, reward: 6, radius: 0.19, shape: 'circle' },
+        tank: { name: 'Танк', color: '#ff2a55', hp: 295, speed: 1.05, reward: 22, radius: 0.34, shape: 'square' },
+        boss: { name: 'Неон-Бос', color: '#ff0055', hp: 1250, speed: 0.82, reward: 85, radius: 0.42, shape: 'boss' }
+      };
+
+      const LEVELS = [
+        { id: 1, name: 'Неоновий вхід', waves: 8, startEnergy: 150, startLives: 18, path: [[0,2],[3,2],[3,6],[8,6],[8,2],[11,2]] },
+        { id: 2, name: 'Кібер-петля', waves: 10, startEnergy: 165, startLives: 18, path: [[0,1],[9,1],[9,4],[2,4],[2,7],[11,7]] },
+        { id: 3, name: 'Матриця', waves: 12, startEnergy: 180, startLives: 16, path: [[0,4],[2,4],[2,1],[5,1],[5,7],[8,7],[8,2],[11,2]] },
+        { id: 4, name: 'Спіраль ядра', waves: 14, startEnergy: 200, startLives: 16, path: [[0,1],[10,1],[10,7],[1,7],[1,3],[7,3],[7,5],[4,5]] },
+        { id: 5, name: 'Синтез-бос', waves: 16, startEnergy: 220, startLives: 15, path: [[0,7],[2,7],[2,1],[4,1],[4,7],[6,7],[6,1],[9,1],[9,5],[11,5]] },
+        { id: 6, name: 'Сектор Зеро', waves: 18, startEnergy: 240, startLives: 15, path: [[0,0],[5,0],[5,4],[1,4],[1,8],[9,8],[9,2],[11,2]] },
+        { id: 7, name: 'Лабіринт даних', waves: 20, startEnergy: 255, startLives: 14, path: [[0,6],[3,6],[3,2],[6,2],[6,6],[9,6],[9,1],[11,1]] },
+        { id: 8, name: 'Гіпер-вузол', waves: 22, startEnergy: 270, startLives: 14, path: [[0,4],[4,4],[4,1],[8,1],[8,7],[3,7],[3,5],[11,5]] },
+        { id: 9, name: 'Цитадель', waves: 25, startEnergy: 290, startLives: 12, path: [[0,1],[2,1],[2,7],[5,7],[5,1],[7,1],[7,7],[10,7],[10,3],[11,3]] },
+        { id: 10, name: 'Омега-Прорив', waves: 28, startEnergy: 310, startLives: 12, path: [[0,8],[1,8],[1,1],[4,1],[4,8],[7,8],[7,1],[10,1],[10,8],[11,8]] },
+        { id: 11, name: 'Неоновий шторм', waves: 32, startEnergy: 330, startLives: 12, path: [[0,0],[11,0],[11,3],[2,3],[2,6],[10,6],[10,8],[0,8]] },
+        { id: 12, name: 'Квантовий розлом', waves: 35, startEnergy: 350, startLives: 10, path: [[0,4],[2,4],[2,0],[5,0],[5,8],[8,8],[8,0],[11,0]] },
+        { id: 13, name: 'Сингулярність', waves: 38, startEnergy: 370, startLives: 10, path: [[0,2],[8,2],[8,0],[10,0],[10,7],[1,7],[1,5],[6,5]] },
+        { id: 14, name: 'Чорна діра', waves: 42, startEnergy: 390, startLives: 10, path: [[0,1],[3,1],[3,8],[6,8],[6,2],[9,2],[9,7],[11,7]] },
+        { id: 15, name: 'Фінал: Абсолют', waves: 50, startEnergy: 420, startLives: 10, path: [[0,7],[1,7],[1,1],[3,1],[3,7],[5,7],[5,1],[8,1],[8,7],[11,7]] }
+      ];
+
+      const ENDLESS_PATH = [[0,2],[3,2],[3,7],[6,7],[6,1],[9,1],[9,6],[11,6]];
+
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.muted = false;
+        }
+        unlock() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+        play(type) {
+          if (this.muted || !this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            if (type === 'laser' || type === 'pulse') {
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(760, now);
+              osc.frequency.exponentialRampToValueAtTime(220, now + 0.06);
+              gain.gain.setValueAtTime(0.045, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+              osc.start(now);
+              osc.stop(now + 0.065);
+            } else if (type === 'plasma' || type === 'nova' || type === 'omega') {
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(240, now);
+              osc.frequency.exponentialRampToValueAtTime(70, now + 0.14);
+              gain.gain.setValueAtTime(0.065, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+              osc.start(now);
+              osc.stop(now + 0.15);
+            } else if (type === 'cryo' || type === 'chrono' || type === 'venom') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(980, now);
+              osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+              gain.gain.setValueAtTime(0.045, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+              osc.start(now);
+              osc.stop(now + 0.1);
+            } else if (type === 'sniper' || type === 'tesla') {
+              osc.type = 'square';
+              osc.frequency.setValueAtTime(1100, now);
+              osc.frequency.exponentialRampToValueAtTime(140, now + 0.11);
+              gain.gain.setValueAtTime(0.055, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+              osc.start(now);
+              osc.stop(now + 0.12);
+            } else if (type === 'build' || type === 'summon') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(420, now);
+              osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+              gain.gain.setValueAtTime(0.08, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+              osc.start(now);
+              osc.stop(now + 0.14);
+            } else if (type === 'kill') {
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(320, now);
+              osc.frequency.exponentialRampToValueAtTime(640, now + 0.07);
+              gain.gain.setValueAtTime(0.035, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+              osc.start(now);
+              osc.stop(now + 0.08);
+            } else if (type === 'wave') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(330, now);
+              osc.frequency.setValueAtTime(440, now + 0.08);
+              osc.frequency.setValueAtTime(660, now + 0.16);
+              gain.gain.setValueAtTime(0.08, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+              osc.start(now);
+              osc.stop(now + 0.3);
+            }
+          } catch (_) {}
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      function defaultProgress() {
+        return {
+          unlockedLevel: 1,
+          completedLevels: [],
+          endlessBest: 0,
+          crystals: 100,
+          ownedUnits: { laser: 1, plasma: 1, cryo: 1, sniper: 1 },
+          deck: ['laser', 'plasma', 'cryo', 'sniper']
+        };
+      }
+
+      const ACCOUNTS_KEY = 'neon_td_accounts_v1';
+
+      function loadAccountStore() {
+        try {
+          const raw = localStorage.getItem(ACCOUNTS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch (_) {}
+        // Migrate legacy v2 progress into Guest if present
+        let guestProgress = defaultProgress();
+        try {
+          const legacy = localStorage.getItem('neon_td_progress_v2');
+          if (legacy) guestProgress = { ...defaultProgress(), ...JSON.parse(legacy) };
+        } catch (_) {}
+        return { activeUser: null, accounts: {}, guest: guestProgress };
+      }
+
+      function saveAccountStore(store) {
+        try {
+          localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(store));
+        } catch (_) {}
+      }
+
+      let accountStore = loadAccountStore();
+
+      function getActiveProgress() {
+        if (accountStore.activeUser && accountStore.accounts[accountStore.activeUser]) {
+          return { ...defaultProgress(), ...accountStore.accounts[accountStore.activeUser].progress };
+        }
+        return { ...defaultProgress(), ...(accountStore.guest || {}) };
+      }
+
+      function saveProgress(data) {
+        if (accountStore.activeUser && accountStore.accounts[accountStore.activeUser]) {
+          accountStore.accounts[accountStore.activeUser].progress = data;
+        } else {
+          accountStore.guest = data;
+        }
+        saveAccountStore(accountStore);
+      }
+
+      let progress = getActiveProgress();
+      let selectedDeckSlot = 0;
+
+      const state = {
+        mode: 'level',
+        levelId: 1,
+        wave: 0,
+        maxWaves: 8,
+        energy: 160,
+        lives: 20,
+        speed: 1,
+        autoSkip: false,
+        paused: false,
+        gameOver: false,
+        victory: false,
+        selectedTowerType: progress.deck[0] || 'laser',
+        selectedPlacedTower: null,
+        hoverCell: null,
+        pathWaypoints: [],
+        pathCells: new Set(),
+        towers: [],
+        enemies: [],
+        projectiles: [],
+        particles: [],
+        floatingTexts: [],
+        spawnQueue: [],
+        spawnTimer: 0,
+        waveActive: false,
+        autoSkipTimer: 0,
+        empCooldown: 0,
+        empFlash: 0,
+        time: 0
+      };
+
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const canvasContainer = document.getElementById('canvasContainer');
+
+      const modeBadge = document.getElementById('modeBadge');
+      const waveText = document.getElementById('waveText');
+      const livesText = document.getElementById('livesText');
+      const energyText = document.getElementById('energyText');
+      const crystalsText = document.getElementById('crystalsText');
+      const modalCrystalsText = document.getElementById('modalCrystalsText');
+      const waveBtn = document.getElementById('waveBtn');
+      const autoSkipBtn = document.getElementById('autoSkipBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const menuBtn = document.getElementById('menuBtn');
+      const unitsBtn = document.getElementById('unitsBtn');
+      const crystalsBtn = document.getElementById('crystalsBtn');
+      const accountBtn = document.getElementById('accountBtn');
+      const accountBadge = document.getElementById('accountBadge');
+      const towerPalette = document.getElementById('towerPalette');
+      const toastEl = document.getElementById('toastEl');
+
+      const upgradePanel = document.getElementById('upgradePanel');
+      const upIcon = document.getElementById('upIcon');
+      const upName = document.getElementById('upName');
+      const upLevel = document.getElementById('upLevel');
+      const upStats = document.getElementById('upStats');
+      const upBtn = document.getElementById('upBtn');
+      const upCost = document.getElementById('upCost');
+      const upMaxBtn = document.getElementById('upMaxBtn');
+      const upMaxCost = document.getElementById('upMaxCost');
+      const targetModeBtn = document.getElementById('targetModeBtn');
+      const empBtn = document.getElementById('empBtn');
+      const sellBtn = document.getElementById('sellBtn');
+      const sellValue = document.getElementById('sellValue');
+      const upCloseBtn = document.getElementById('upCloseBtn');
+
+      const modalOverlay = document.getElementById('modalOverlay');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalResult = document.getElementById('modalResult');
+      const modalResultTitle = document.getElementById('modalResultTitle');
+      const modalResultDesc = document.getElementById('modalResultDesc');
+      const levelsGrid = document.getElementById('levelsGrid');
+      const startEndlessBtn = document.getElementById('startEndlessBtn');
+      const endlessBestText = document.getElementById('endlessBestText');
+
+      const tabArenas = document.getElementById('tabArenas');
+      const tabSummon = document.getElementById('tabSummon');
+      const tabUnits = document.getElementById('tabUnits');
+      const tabLeaders = document.getElementById('tabLeaders');
+      const tabAccount = document.getElementById('tabAccount');
+      const leaderboardList = document.getElementById('leaderboardList');
+
+      const accCurrentName = document.getElementById('accCurrentName');
+      const accCurrentStats = document.getElementById('accCurrentStats');
+      const accLogoutBtn = document.getElementById('accLogoutBtn');
+      const accUserInput = document.getElementById('accUserInput');
+      const accPassInput = document.getElementById('accPassInput');
+      const accMigrateCheck = document.getElementById('accMigrateCheck');
+      const accLoginBtn = document.getElementById('accLoginBtn');
+      const accRegisterBtn = document.getElementById('accRegisterBtn');
+      const accMessage = document.getElementById('accMessage');
+      const accSavedList = document.getElementById('accSavedList');
+
+      const summon1Btn = document.getElementById('summon1Btn');
+      const summon5Btn = document.getElementById('summon5Btn');
+      const summonResults = document.getElementById('summonResults');
+      const summonResultsGrid = document.getElementById('summonResultsGrid');
+
+      const deckSlotsGrid = document.getElementById('deckSlotsGrid');
+      const ownedUnitsGrid = document.getElementById('ownedUnitsGrid');
+      const ownedCountText = document.getElementById('ownedCountText');
+
+      let cellSize = 48;
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.style.opacity = '1';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.style.opacity = '0';
+        }, 1600);
+      }
+
+      function getUnitRankMultiplier(unitId) {
+        const rank = progress.ownedUnits[unitId] || 1;
+        return 1 + (rank - 1) * 0.12;
+      }
+
+      function renderDeckPalette() {
+        towerPalette.innerHTML = '';
+        if (!progress.deck.includes(state.selectedTowerType)) {
+          state.selectedTowerType = progress.deck[0];
+        }
+        progress.deck.forEach(unitId => {
+          const def = TOWER_TYPES[unitId];
+          if (!def) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.tower = def.id;
+          const isActive = state.selectedTowerType === def.id;
+          const canAfford = state.energy >= def.cost;
+          btn.className = `tower-btn ${isActive ? 'active' : ''} ${canAfford ? '' : 'opacity-45'} flex flex-col items-center justify-center py-1 px-1 sm:px-2 rounded-xl border border-slate-700/80 bg-slate-900/80 transition`;
+          btn.innerHTML = `
+            <div class="flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full" style="background:${def.color};box-shadow:0 0 8px ${def.color}"></span>
+              <span class="text-[11px] sm:text-xs font-bold text-slate-100 truncate">${def.name}</span>
+            </div>
+            <span class="text-[10px] sm:text-xs font-semibold text-amber-300">${def.cost}⚡</span>
+          `;
+          btn.addEventListener('click', () => {
+            sound.unlock();
+            state.selectedTowerType = def.id;
+            state.selectedPlacedTower = null;
+            upgradePanel.classList.add('hidden');
+            renderDeckPalette();
+          });
+          towerPalette.appendChild(btn);
+        });
+      }
+
+      function buildPathData(waypoints) {
+        const set = new Set();
+        for (let i = 0; i < waypoints.length - 1; i++) {
+          const [x1, y1] = waypoints[i];
+          const [x2, y2] = waypoints[i + 1];
+          const dx = Math.sign(x2 - x1);
+          const dy = Math.sign(y2 - y1);
+          let cx = x1;
+          let cy = y1;
+          set.add(`${cx},${cy}`);
+          while (cx !== x2 || cy !== y2) {
+            cx += dx;
+            cy += dy;
+            set.add(`${cx},${cy}`);
+          }
+        }
+        return set;
+      }
+
+      function generateWaveQueue(waveNum, isEndless) {
+        const queue = [];
+        const scale = isEndless ? Math.pow(1.19, waveNum - 1) : Math.pow(1.16, waveNum - 1);
+        const count = Math.min(55, 7 + Math.floor(waveNum * 2.5));
+
+        for (let i = 0; i < count; i++) {
+          let typeKey = 'scout';
+          if (waveNum >= 2 && i % 3 === 1) typeKey = 'drone';
+          if (waveNum >= 3 && i % 4 === 2) typeKey = 'swarm';
+          if (waveNum >= 4 && i % 4 === 3) typeKey = 'tank';
+          queue.push({
+            type: typeKey,
+            hpScale: scale,
+            delay: typeKey === 'swarm' ? 0.3 : 0.58
+          });
+        }
+
+        if (waveNum % 5 === 0 || (!isEndless && waveNum === state.maxWaves)) {
+          const bossCount = waveNum >= 20 ? 2 : 1;
+          for (let b = 0; b < bossCount; b++) {
+            queue.push({
+              type: 'boss',
+              hpScale: scale * (isEndless ? 1.2 : 1.05),
+              delay: 1.0
+            });
+          }
+        }
+        return queue;
+      }
+
+      function startGame(mode, levelId = 1) {
+        state.mode = mode;
+        state.levelId = levelId;
+        state.wave = 0;
+        state.paused = false;
+        state.gameOver = false;
+        state.victory = false;
+        state.selectedPlacedTower = null;
+        state.towers = [];
+        state.enemies = [];
+        state.projectiles = [];
+        state.particles = [];
+        state.floatingTexts = [];
+        state.spawnQueue = [];
+        state.spawnTimer = 0;
+        state.waveActive = false;
+        state.autoSkipTimer = 0;
+        state.empCooldown = 0;
+        state.empFlash = 0;
+
+        if (mode === 'level') {
+          const lvl = LEVELS.find(l => l.id === levelId) || LEVELS[0];
+          state.maxWaves = lvl.waves;
+          state.energy = lvl.startEnergy;
+          state.lives = lvl.startLives;
+          state.pathWaypoints = lvl.path;
+          modeBadge.textContent = `Рівень ${lvl.id}`;
+        } else {
+          state.maxWaves = Infinity;
+          state.energy = 200;
+          state.lives = 20;
+          state.pathWaypoints = ENDLESS_PATH;
+          modeBadge.textContent = 'Нескінченний';
+        }
+
+        state.pathCells = buildPathData(state.pathWaypoints);
+        upgradePanel.classList.add('hidden');
+        modalOverlay.classList.add('hidden');
+        modalResult.classList.add('hidden');
+        closeModalBtn.classList.remove('hidden');
+        pauseBtn.textContent = '⏸';
+        renderDeckPalette();
+        updateHUD();
+      }
+
+      function launchNextWave() {
+        if (state.gameOver || state.victory || state.waveActive) return;
+        if (state.mode === 'level' && state.wave >= state.maxWaves) return;
+
+        sound.unlock();
+        sound.play('wave');
+
+        state.wave += 1;
+        state.waveActive = true;
+        state.autoSkipTimer = 0;
+        state.spawnQueue = generateWaveQueue(state.wave, state.mode === 'endless');
+        state.spawnTimer = 0.05;
+        updateHUD();
+      }
+
+      function updateHUD() {
+        waveText.textContent = state.mode === 'level'
+          ? `${state.wave}/${state.maxWaves}`
+          : `${state.wave} ∞`;
+        livesText.textContent = Math.max(0, state.lives);
+        energyText.textContent = Math.floor(state.energy);
+        crystalsText.textContent = progress.crystals;
+        modalCrystalsText.textContent = progress.crystals;
+        accountBadge.textContent = accountStore.activeUser || 'Гість';
+
+        renderDeckPalette();
+
+        if (state.waveActive) {
+          waveBtn.textContent = `Хвиля ${state.wave}...`;
+          waveBtn.disabled = true;
+          waveBtn.classList.add('opacity-50', 'pointer-events-none');
+        } else if (state.mode === 'level' && state.wave >= state.maxWaves) {
+          waveBtn.textContent = 'Фінал';
+          waveBtn.disabled = true;
+          waveBtn.classList.add('opacity-50', 'pointer-events-none');
+        } else {
+          waveBtn.textContent = state.wave === 0 ? 'Старт' : 'Наступна';
+          waveBtn.disabled = false;
+          waveBtn.classList.remove('opacity-50', 'pointer-events-none');
+        }
+
+        if (state.empCooldown > 0) {
+          empBtn.textContent = `⚡ ${Math.ceil(state.empCooldown)}с`;
+          empBtn.disabled = true;
+        } else {
+          empBtn.textContent = '⚡ EMP';
+          empBtn.disabled = state.enemies.length === 0;
+        }
+
+        if (state.selectedPlacedTower) {
+          refreshUpgradePanel();
+        }
+      }
+
+      function refreshUpgradePanel() {
+        const t = state.selectedPlacedTower;
+        if (!t) {
+          upgradePanel.classList.add('hidden');
+          return;
+        }
+        const def = TOWER_TYPES[t.type];
+        const upgCost = Math.round(def.upgradeCostBase * Math.pow(1.45, t.level - 1));
+        const refund = Math.round(t.totalSpent * 0.7);
+
+        const maxLv = def.maxLevel || 5;
+        upIcon.textContent = def.icon;
+        upName.textContent = def.name;
+        upLevel.textContent = `Рів. ${t.level}/${maxLv}`;
+        upStats.textContent = `Шкода: ${Math.round(t.damage)} · Дальн: ${t.range.toFixed(1)}`;
+        sellValue.textContent = `+${refund}⚡`;
+
+        const modeLabels = { first: '🎯 Перший', strong: '🎯 Сильний', close: '🎯 Близький' };
+        targetModeBtn.textContent = modeLabels[t.targetMode || 'first'];
+
+        if (t.level >= maxLv) {
+          upCost.textContent = 'MAX';
+          upBtn.disabled = true;
+          upMaxCost.textContent = 'MAX';
+          upMaxBtn.disabled = true;
+        } else {
+          upCost.textContent = `${upgCost}⚡`;
+          upBtn.disabled = state.energy < upgCost;
+
+          let totalMaxCost = 0;
+          let affordableCost = 0;
+          let affordableLevels = 0;
+          for (let lv = t.level; lv < maxLv; lv++) {
+            const c = Math.round(def.upgradeCostBase * Math.pow(1.45, lv - 1));
+            totalMaxCost += c;
+            if (affordableCost + c <= state.energy) {
+              affordableCost += c;
+              affordableLevels++;
+            }
+          }
+          if (affordableLevels > 0) {
+            upMaxCost.textContent = `${affordableCost}⚡`;
+            upMaxBtn.disabled = false;
+          } else {
+            upMaxCost.textContent = `${totalMaxCost}⚡`;
+            upMaxBtn.disabled = true;
+          }
+        }
+        upgradePanel.classList.remove('hidden');
+      }
+
+      function switchModalTab(tabName) {
+        document.querySelectorAll('.modal-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        tabArenas.classList.toggle('hidden', tabName !== 'arenas');
+        tabSummon.classList.toggle('hidden', tabName !== 'summon');
+        tabUnits.classList.toggle('hidden', tabName !== 'units');
+        tabLeaders.classList.toggle('hidden', tabName !== 'leaders');
+        tabAccount.classList.toggle('hidden', tabName !== 'account');
+
+        if (tabName === 'units') renderUnitsTab();
+        if (tabName === 'leaders') renderLeaderboard();
+        if (tabName === 'account') renderAccountTab();
+      }
+
+      function renderLeaderboard() {
+        const cyberRivals = [
+          { name: 'CyberValkyrie', endless: 42, levels: 15, isPlayer: false, isActive: false },
+          { name: 'NeonGhost', endless: 31, levels: 13, isPlayer: false, isActive: false },
+          { name: 'ZeroCool_UA', endless: 24, levels: 11, isPlayer: false, isActive: false },
+          { name: 'SynthRunner', endless: 15, levels: 8, isPlayer: false, isActive: false },
+          { name: 'ByteGuard', endless: 9, levels: 5, isPlayer: false, isActive: false }
+        ];
+
+        const entries = [...cyberRivals];
+        const activeName = accountStore.activeUser;
+
+        // Add Guest if active or has any progress
+        const guestProg = accountStore.guest || defaultProgress();
+        if (!activeName || guestProg.endlessBest > 0 || guestProg.completedLevels.length > 0) {
+          entries.push({
+            name: 'Гість',
+            endless: guestProg.endlessBest || 0,
+            levels: (guestProg.completedLevels || []).length,
+            isPlayer: true,
+            isActive: !activeName
+          });
+        }
+
+        // Add all registered local accounts
+        Object.keys(accountStore.accounts).forEach(uname => {
+          const p = accountStore.accounts[uname].progress || defaultProgress();
+          entries.push({
+            name: uname,
+            endless: p.endlessBest || 0,
+            levels: (p.completedLevels || []).length,
+            isPlayer: true,
+            isActive: activeName === uname
+          });
+        });
+
+        entries.sort((a, b) => (b.endless - a.endless) || (b.levels - a.levels));
+
+        leaderboardList.innerHTML = '';
+        entries.forEach((row, idx) => {
+          const rank = idx + 1;
+          const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+          const el = document.createElement('div');
+          el.className = `p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
+            row.isActive
+              ? 'border-cyan-400/70 bg-cyan-950/40 shadow-[0_0_12px_rgba(0,243,255,0.2)]'
+              : row.isPlayer
+                ? 'border-emerald-500/40 bg-emerald-950/20'
+                : 'border-slate-800 bg-slate-900/70'
+          }`;
+          el.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-display text-xs sm:text-sm font-bold w-7 text-center shrink-0 ${rank <= 3 ? 'text-amber-300' : 'text-slate-400'}">${medal}</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-white truncate">
+                  ${row.name}
+                  ${row.isActive ? '<span class="text-[10px] text-cyan-300 ml-1">(Ти)</span>' : row.isPlayer ? '<span class="text-[10px] text-emerald-300 ml-1">(Профіль)</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-400">Пройдено рівнів: ${row.levels}/${LEVELS.length}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display text-xs sm:text-sm font-bold text-fuchsia-300">${row.endless} хв.</div>
+              <div class="text-[9px] uppercase text-slate-500">∞ режим</div>
+            </div>
+          `;
+          leaderboardList.appendChild(el);
+        });
+      }
+
+      function showAccountMsg(msg, isErr = false) {
+        accMessage.textContent = msg;
+        accMessage.className = `text-xs font-semibold text-center py-1.5 rounded-lg ${
+          isErr ? 'bg-rose-950/70 text-rose-300 border border-rose-500/40' : 'bg-emerald-950/70 text-emerald-300 border border-emerald-500/40'
+        }`;
+        accMessage.classList.remove('hidden');
+      }
+
+      function applyAccountSwitch() {
+        progress = getActiveProgress();
+        renderDeckPalette();
+        updateHUD();
+        renderAccountTab();
+        openHubModal('account', null);
+      }
+
+      function renderAccountTab() {
+        const activeName = accountStore.activeUser;
+        accCurrentName.textContent = activeName ? activeName : 'Гість (локально)';
+        const ownedCount = Object.keys(progress.ownedUnits).length;
+        accCurrentStats.textContent = `Рівнів: ${progress.unlockedLevel}/${LEVELS.length} · Юнітів: ${ownedCount}/10 · 💎 ${progress.crystals} · Рекорд: ${progress.endlessBest} хв.`;
+        accLogoutBtn.classList.toggle('hidden', !activeName);
+
+        accSavedList.innerHTML = '';
+        const usernames = Object.keys(accountStore.accounts);
+        if (usernames.length === 0) {
+          accSavedList.innerHTML = '<div class="text-xs text-slate-500 italic">Поки немає створених акаунтів.</div>';
+          return;
+        }
+        usernames.forEach(uname => {
+          const acc = accountStore.accounts[uname];
+          const p = acc.progress || defaultProgress();
+          const isCurrent = uname === activeName;
+          const row = document.createElement('div');
+          row.className = `p-2 rounded-xl border flex items-center justify-between gap-2 ${
+            isCurrent ? 'border-emerald-400/60 bg-emerald-950/30' : 'border-slate-700/80 bg-slate-900/70'
+          }`;
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">👤 ${uname} ${isCurrent ? '<span class="text-emerald-400 text-[10px]">(Активний)</span>' : ''}</div>
+              <div class="text-[10px] text-slate-400">Рів. ${p.unlockedLevel}/${LEVELS.length} · 💎 ${p.crystals} · Рекорд ${p.endlessBest} хв.</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${!isCurrent ? `<button type="button" class="acc-switch px-2 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-[10px] font-bold">Обрати</button>` : ''}
+              <button type="button" class="acc-del px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[10px] font-bold">✕</button>
+            </div>
+          `;
+          const swBtn = row.querySelector('.acc-switch');
+          if (swBtn) {
+            swBtn.addEventListener('click', () => {
+              accountStore.activeUser = uname;
+              saveAccountStore(accountStore);
+              applyAccountSwitch();
+              showToast(`Акаунт: ${uname}`);
+            });
+          }
+          row.querySelector('.acc-del').addEventListener('click', () => {
+            delete accountStore.accounts[uname];
+            if (accountStore.activeUser === uname) accountStore.activeUser = null;
+            saveAccountStore(accountStore);
+            applyAccountSwitch();
+            showToast(`Акаунт ${uname} видалено`);
+          });
+          accSavedList.appendChild(row);
+        });
+      }
+
+      function renderUnitsTab() {
+        const allIds = Object.keys(TOWER_TYPES);
+        const ownedIds = Object.keys(progress.ownedUnits);
+        ownedCountText.textContent = `${ownedIds.length} / ${allIds.length}`;
+
+        // Render 4 active deck slots
+        deckSlotsGrid.innerHTML = '';
+        progress.deck.forEach((unitId, slotIdx) => {
+          const def = TOWER_TYPES[unitId];
+          const isSelectedSlot = selectedDeckSlot === slotIdx;
+          const slotBtn = document.createElement('button');
+          slotBtn.type = 'button';
+          slotBtn.className = `p-1.5 rounded-xl border text-center transition ${
+            isSelectedSlot
+              ? 'border-cyan-400 bg-cyan-500/20 shadow-[0_0_12px_rgba(0,243,255,0.35)]'
+              : 'border-slate-700 bg-slate-950/80 hover:border-slate-500'
+          }`;
+          slotBtn.innerHTML = `
+            <div class="text-base sm:text-lg">${def.icon}</div>
+            <div class="text-[10px] sm:text-xs font-bold text-white truncate">${def.name}</div>
+            <div class="text-[9px] text-amber-300">${def.cost}⚡</div>
+          `;
+          slotBtn.addEventListener('click', () => {
+            selectedDeckSlot = slotIdx;
+            renderUnitsTab();
+          });
+          deckSlotsGrid.appendChild(slotBtn);
+        });
+
+        // Render all owned units
+        ownedUnitsGrid.innerHTML = '';
+        ownedIds.forEach(unitId => {
+          const def = TOWER_TYPES[unitId];
+          const rank = progress.ownedUnits[unitId] || 1;
+          const rarity = RARITY_META[def.rarity];
+          const inDeckIdx = progress.deck.indexOf(unitId);
+          const dmgWithRank = Math.round(def.damage * getUnitRankMultiplier(unitId));
+
+          const card = document.createElement('div');
+          card.className = `p-2.5 rounded-xl border ${rarity.border} ${rarity.bg} flex items-center justify-between gap-2`;
+          card.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="text-xl shrink-0">${def.icon}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display text-xs font-bold text-white truncate">${def.name}</span>
+                  <span class="text-[10px] px-1 rounded bg-slate-900/90 text-amber-300 font-bold">Ранг ${rank}</span>
+                </div>
+                <div class="text-[10px] font-semibold" style="color:${rarity.color}">${rarity.label} · ${def.cost}⚡</div>
+                <div class="text-[10px] text-slate-300">Шкода: ${dmgWithRank} · Макс. рів: ${def.maxLevel}</div>
+              </div>
+            </div>
+            <button type="button" class="equip-unit-btn shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold transition ${
+              inDeckIdx !== -1
+                ? 'bg-emerald-500/20 border border-emerald-400/60 text-emerald-300'
+                : 'bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 hover:bg-cyan-500/30 active:scale-95'
+            }">
+              ${inDeckIdx !== -1 ? `Слот ${inDeckIdx + 1}` : `В слот ${selectedDeckSlot + 1}`}
+            </button>
+          `;
+          const eqBtn = card.querySelector('.equip-unit-btn');
+          eqBtn.addEventListener('click', () => {
+            if (inDeckIdx !== -1) {
+              // Swap slots if already in deck
+              const temp = progress.deck[selectedDeckSlot];
+              progress.deck[selectedDeckSlot] = unitId;
+              progress.deck[inDeckIdx] = temp;
+            } else {
+              progress.deck[selectedDeckSlot] = unitId;
+            }
+            saveProgress(progress);
+            renderDeckPalette();
+            renderUnitsTab();
+            showToast(`${def.name} у колоді!`);
+          });
+          ownedUnitsGrid.appendChild(card);
+        });
+      }
+
+      function rollSummonUnit() {
+        const pool = Object.values(TOWER_TYPES);
+        const totalWeight = pool.reduce((acc, u) => acc + RARITY_META[u.rarity].weight, 0);
+        let r = Math.random() * totalWeight;
+        for (const u of pool) {
+          r -= RARITY_META[u.rarity].weight;
+          if (r <= 0) return u;
+        }
+        return pool[0];
+      }
+
+      function performSummon(count) {
+        const cost = count === 5 ? 225 : 50;
+        if (progress.crystals < cost) {
+          showToast(`Потрібно ${cost}💎 кристалів!`);
+          return;
+        }
+        sound.unlock();
+        sound.play('summon');
+        progress.crystals -= cost;
+
+        const pulls = [];
+        for (let i = 0; i < count; i++) {
+          const unit = rollSummonUnit();
+          const isNew = !progress.ownedUnits[unit.id];
+          if (isNew) {
+            progress.ownedUnits[unit.id] = 1;
+          } else {
+            progress.ownedUnits[unit.id] += 1;
+          }
+          pulls.push({ unit, isNew, rank: progress.ownedUnits[unit.id] });
+        }
+
+        saveProgress(progress);
+        updateHUD();
+
+        summonResults.classList.remove('hidden');
+        summonResultsGrid.innerHTML = '';
+        pulls.forEach(({ unit, isNew, rank }) => {
+          const rarity = RARITY_META[unit.rarity];
+          const el = document.createElement('div');
+          el.className = `p-2.5 rounded-xl border ${rarity.border} ${rarity.bg} flex items-center justify-between gap-2`;
+          el.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${unit.icon}</span>
+              <div>
+                <div class="font-display text-xs font-bold text-white">${unit.name}</div>
+                <div class="text-[10px] font-semibold" style="color:${rarity.color}">${rarity.label}</div>
+              </div>
+            </div>
+            <span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${
+              isNew ? 'bg-emerald-500/25 text-emerald-300' : 'bg-amber-500/25 text-amber-300'
+            }">
+              ${isNew ? 'НОВИЙ!' : `РАНГ ${rank}`}
+            </span>
+          `;
+          summonResultsGrid.appendChild(el);
+        });
+      }
+
+      function openHubModal(defaultTab = 'arenas', resultState = null, rewardCrystals = 0) {
+        levelsGrid.innerHTML = '';
+        LEVELS.forEach(lvl => {
+          const unlocked = lvl.id <= progress.unlockedLevel;
+          const completed = progress.completedLevels.includes(lvl.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = !unlocked;
+          btn.className = `p-2.5 rounded-xl border text-left transition flex items-center justify-between ${
+            unlocked
+              ? 'border-cyan-500/40 bg-slate-900/90 hover:bg-cyan-500/15 active:scale-[0.98]'
+              : 'border-slate-800 bg-slate-950/60 opacity-45 cursor-not-allowed'
+          }`;
+          btn.innerHTML = `
+            <div>
+              <div class="font-display text-xs sm:text-sm font-bold text-white">${lvl.id}. ${lvl.name}</div>
+              <div class="text-[11px] text-slate-400">${lvl.waves} хвиль · ${lvl.startEnergy}⚡</div>
+            </div>
+            <div class="text-sm">${completed ? '⭐' : unlocked ? '▶' : '🔒'}</div>
+          `;
+          if (unlocked) {
+            btn.addEventListener('click', () => {
+              sound.unlock();
+              startGame('level', lvl.id);
+            });
+          }
+          levelsGrid.appendChild(btn);
+        });
+
+        endlessBestText.textContent = `${progress.endlessBest} хв.`;
+        modalCrystalsText.textContent = progress.crystals;
+
+        if (resultState) {
+          modalResult.classList.remove('hidden');
+          if (resultState === 'win') {
+            modalResult.className = 'mb-3 p-2.5 rounded-xl border border-emerald-400/50 bg-emerald-950/50 text-center shrink-0';
+            modalResultTitle.className = 'font-display text-sm sm:text-base font-bold text-emerald-300';
+            modalResultTitle.textContent = `ПЕРЕМОГА! +${rewardCrystals}💎`;
+            modalResultDesc.textContent = `Рівень ${state.levelId} пройдено! Наступна арена відкрита.`;
+          } else {
+            modalResult.className = 'mb-3 p-2.5 rounded-xl border border-rose-500/50 bg-rose-950/50 text-center shrink-0';
+            modalResultTitle.className = 'font-display text-sm sm:text-base font-bold text-rose-300';
+            modalResultTitle.textContent = `ПРОРИВ ЗАХИСТУ · +${rewardCrystals}💎`;
+            modalResultDesc.textContent = state.mode === 'endless'
+              ? `Пройдено ${state.wave} хвиль у нескінченному режимі!`
+              : `Отримано кристали за бій — використай їх у Саммоні!`;
+          }
+        } else {
+          modalResult.classList.add('hidden');
+        }
+
+        switchModalTab(defaultTab);
+        modalOverlay.classList.remove('hidden');
+      }
+
+      function resizeCanvas() {
+        const rect = canvasContainer.getBoundingClientRect();
+        const availW = Math.max(240, rect.width - 8);
+        const availH = Math.max(180, rect.height - 8);
+        cellSize = Math.floor(Math.min(availW / COLS, availH / ROWS));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const cssW = cellSize * COLS;
+        const cssH = cellSize * ROWS;
+
+        canvas.style.width = `${cssW}px`;
+        canvas.style.height = `${cssH}px`;
+        canvas.width = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      function spawnParticles(x, y, color, count = 8) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 2.8;
+          state.particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0.35 + Math.random() * 0.25,
+            maxLife: 0.6,
+            color,
+            size: 1.5 + Math.random() * 2.5
+          });
+        }
+      }
+
+      function addFloatingText(x, y, text, color) {
+        state.floatingTexts.push({ x, y, text, color, life: 0.85, maxLife: 0.85 });
+      }
+
+      function stepSimulation(dt) {
+        state.time += dt;
+        if (state.empCooldown > 0) {
+          const prevSec = Math.ceil(state.empCooldown);
+          state.empCooldown = Math.max(0, state.empCooldown - dt);
+          if (Math.ceil(state.empCooldown) !== prevSec) updateHUD();
+        }
+        if (state.empFlash > 0) {
+          state.empFlash = Math.max(0, state.empFlash - dt);
+        }
+
+        if (!state.waveActive && !state.gameOver && !state.victory && state.autoSkip) {
+          if (state.mode === 'endless' || state.wave < state.maxWaves) {
+            state.autoSkipTimer += dt;
+            if (state.autoSkipTimer >= 0.9) {
+              launchNextWave();
+            }
+          }
+        }
+
+        if (state.waveActive && state.spawnQueue.length > 0) {
+          state.spawnTimer -= dt;
+          if (state.spawnTimer <= 0) {
+            const next = state.spawnQueue.shift();
+            const def = ENEMY_TYPES[next.type];
+            const start = state.pathWaypoints[0];
+            state.enemies.push({
+              id: Math.random(),
+              type: next.type,
+              x: start[0] + 0.5,
+              y: start[1] + 0.5,
+              wpIndex: 1,
+              hp: Math.round(def.hp * next.hpScale),
+              maxHp: Math.round(def.hp * next.hpScale),
+              speed: def.speed,
+              reward: def.reward,
+              radius: def.radius,
+              color: def.color,
+              shape: def.shape,
+              slowTimer: 0,
+              slowFactor: 0
+            });
+            state.spawnTimer = state.spawnQueue.length > 0 ? state.spawnQueue[0].delay : 0;
+          }
+        }
+
+        for (let i = state.enemies.length - 1; i >= 0; i--) {
+          const e = state.enemies[i];
+          if (e.slowTimer > 0) {
+            e.slowTimer -= dt;
+            if (e.slowTimer <= 0) e.slowFactor = 0;
+          }
+
+          const targetWp = state.pathWaypoints[e.wpIndex];
+          if (!targetWp) {
+            state.lives -= e.type === 'boss' ? 5 : 1;
+            state.enemies.splice(i, 1);
+            spawnParticles(e.x, e.y, '#ff2a55', 14);
+            updateHUD();
+            if (state.lives <= 0) {
+              triggerGameOver();
+              return;
+            }
+            continue;
+          }
+
+          const tx = targetWp[0] + 0.5;
+          const ty = targetWp[1] + 0.5;
+          const dx = tx - e.x;
+          const dy = ty - e.y;
+          const dist = Math.hypot(dx, dy);
+          const curSpeed = e.speed * (1 - e.slowFactor);
+          const step = curSpeed * dt;
+
+          if (dist <= step) {
+            e.x = tx;
+            e.y = ty;
+            e.wpIndex += 1;
+          } else {
+            e.x += (dx / dist) * step;
+            e.y += (dy / dist) * step;
+          }
+        }
+
+        for (const t of state.towers) {
+          t.cooldown = Math.max(0, t.cooldown - dt);
+          if (t.cooldown > 0) continue;
+
+          let best = null;
+          let bestScore = -Infinity;
+          const mode = t.targetMode || 'first';
+          for (const e of state.enemies) {
+            const dist = Math.hypot(e.x - (t.col + 0.5), e.y - (t.row + 0.5));
+            if (dist <= t.range) {
+              let score = e.wpIndex;
+              if (mode === 'strong') score = e.hp;
+              else if (mode === 'close') score = -dist;
+              if (score > bestScore) {
+                bestScore = score;
+                best = e;
+              }
+            }
+          }
+
+          if (best) {
+            t.angle = Math.atan2(best.y - (t.row + 0.5), best.x - (t.col + 0.5));
+            t.cooldown = 1 / t.fireRate;
+            const def = TOWER_TYPES[t.type];
+            state.projectiles.push({
+              x: t.col + 0.5,
+              y: t.row + 0.5,
+              target: best,
+              damage: t.damage,
+              speed: def.projSpeed,
+              color: def.color,
+              splash: def.splash,
+              slow: def.slow,
+              type: t.type
+            });
+            sound.play(t.type);
+          }
+        }
+
+        for (let i = state.projectiles.length - 1; i >= 0; i--) {
+          const p = state.projectiles[i];
+          if (!state.enemies.includes(p.target)) {
+            state.projectiles.splice(i, 1);
+            continue;
+          }
+
+          const dx = p.target.x - p.x;
+          const dy = p.target.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          const step = p.speed * dt;
+
+          if (dist <= step + 0.15) {
+            if (p.splash > 0) {
+              for (const e of state.enemies) {
+                if (Math.hypot(e.x - p.target.x, e.y - p.target.y) <= p.splash) {
+                  e.hp -= p.damage;
+                  if (p.slow > 0) {
+                    e.slowFactor = Math.max(e.slowFactor, p.slow);
+                    e.slowTimer = 2.2;
+                  }
+                }
+              }
+              spawnParticles(p.target.x, p.target.y, p.color, 12);
+            } else {
+              p.target.hp -= p.damage;
+              spawnParticles(p.target.x, p.target.y, p.color, 5);
+            }
+            state.projectiles.splice(i, 1);
+          } else {
+            p.x += (dx / dist) * step;
+            p.y += (dy / dist) * step;
+          }
+        }
+
+        let energyChanged = false;
+        for (let i = state.enemies.length - 1; i >= 0; i--) {
+          const e = state.enemies[i];
+          if (e.hp <= 0) {
+            state.energy += e.reward;
+            energyChanged = true;
+            sound.play('kill');
+            spawnParticles(e.x, e.y, e.color, 14);
+            addFloatingText(e.x, e.y - 0.2, `+${e.reward}⚡`, '#facc15');
+            state.enemies.splice(i, 1);
+          }
+        }
+
+        if (state.waveActive && state.spawnQueue.length === 0 && state.enemies.length === 0) {
+          state.waveActive = false;
+          const waveBonus = 15 + state.wave * 3;
+          state.energy += waveBonus;
+          energyChanged = true;
+          addFloatingText(COLS / 2, ROWS / 2, `Хвиля ${state.wave} пройдена! +${waveBonus}⚡`, '#22ff88');
+
+          if (state.mode === 'endless' && state.wave > progress.endlessBest) {
+            progress.endlessBest = state.wave;
+            saveProgress(progress);
+          }
+
+          if (state.mode === 'level' && state.wave >= state.maxWaves) {
+            triggerVictory();
+          }
+        }
+
+        if (energyChanged) updateHUD();
+
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const pt = state.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) state.particles.splice(i, 1);
+        }
+
+        for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+          const ft = state.floatingTexts[i];
+          ft.y -= 0.7 * dt;
+          ft.life -= dt;
+          if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+        }
+      }
+
+      function triggerGameOver() {
+        state.gameOver = true;
+        state.waveActive = false;
+        const reward = state.mode === 'endless' ? 15 + state.wave * 5 : 10 + state.wave * 3;
+        progress.crystals += reward;
+        if (state.mode === 'endless' && state.wave > progress.endlessBest) {
+          progress.endlessBest = state.wave;
+        }
+        saveProgress(progress);
+        updateHUD();
+        openHubModal('arenas', 'lose', reward);
+      }
+
+      function triggerVictory() {
+        state.victory = true;
+        const reward = 60 + state.levelId * 15;
+        progress.crystals += reward;
+        if (!progress.completedLevels.includes(state.levelId)) {
+          progress.completedLevels.push(state.levelId);
+        }
+        if (state.levelId >= progress.unlockedLevel && state.levelId < LEVELS.length) {
+          progress.unlockedLevel = state.levelId + 1;
+        }
+        saveProgress(progress);
+        updateHUD();
+        openHubModal('arenas', 'win', reward);
+      }
+
+      function draw() {
+        const w = COLS * cellSize;
+        const h = ROWS * cellSize;
+
+        ctx.fillStyle = '#070a17';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(0, 243, 255, 0.08)';
+        ctx.lineWidth = 1;
+        for (let c = 0; c <= COLS; c++) {
+          ctx.beginPath();
+          ctx.moveTo(c * cellSize, 0);
+          ctx.lineTo(c * cellSize, h);
+          ctx.stroke();
+        }
+        for (let r = 0; r <= ROWS; r++) {
+          ctx.beginPath();
+          ctx.moveTo(0, r * cellSize);
+          ctx.lineTo(w, r * cellSize);
+          ctx.stroke();
+        }
+
+        if (state.pathWaypoints.length > 1) {
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.beginPath();
+          state.pathWaypoints.forEach(([x, y], idx) => {
+            const px = (x + 0.5) * cellSize;
+            const py = (y + 0.5) * cellSize;
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.strokeStyle = 'rgba(255, 0, 170, 0.16)';
+          ctx.lineWidth = cellSize * 0.72;
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(0, 243, 255, 0.45)';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([8, 10]);
+          ctx.lineDashOffset = -state.time * 28;
+          ctx.stroke();
+          ctx.restore();
+
+          const start = state.pathWaypoints[0];
+          const end = state.pathWaypoints[state.pathWaypoints.length - 1];
+
+          ctx.fillStyle = 'rgba(34, 255, 136, 0.25)';
+          ctx.fillRect(start[0] * cellSize + 3, start[1] * cellSize + 3, cellSize - 6, cellSize - 6);
+          ctx.fillStyle = 'rgba(255, 42, 85, 0.3)';
+          ctx.fillRect(end[0] * cellSize + 3, end[1] * cellSize + 3, cellSize - 6, cellSize - 6);
+        }
+
+        if (state.hoverCell && !state.selectedPlacedTower) {
+          const { col, row } = state.hoverCell;
+          const key = `${col},${row}`;
+          const occupied = state.pathCells.has(key) || state.towers.some(t => t.col === col && t.row === row);
+          const def = TOWER_TYPES[state.selectedTowerType];
+          const canPlace = !occupied && state.energy >= def.cost;
+
+          ctx.fillStyle = canPlace ? 'rgba(0, 243, 255, 0.18)' : 'rgba(255, 42, 85, 0.22)';
+          ctx.fillRect(col * cellSize + 2, row * cellSize + 2, cellSize - 4, cellSize - 4);
+
+          if (canPlace) {
+            ctx.beginPath();
+            ctx.arc((col + 0.5) * cellSize, (row + 0.5) * cellSize, def.range * cellSize, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.3)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+        }
+
+        if (state.selectedPlacedTower) {
+          const t = state.selectedPlacedTower;
+          ctx.beginPath();
+          ctx.arc((t.col + 0.5) * cellSize, (t.row + 0.5) * cellSize, t.range * cellSize, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 243, 255, 0.08)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(0, 243, 255, 0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        for (const t of state.towers) {
+          const def = TOWER_TYPES[t.type];
+          const cx = (t.col + 0.5) * cellSize;
+          const cy = (t.row + 0.5) * cellSize;
+          const r = cellSize * 0.34;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = '#0f172a';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = def.color;
+          ctx.shadowColor = def.color;
+          ctx.shadowBlur = 10;
+          ctx.stroke();
+
+          ctx.rotate(t.angle);
+          ctx.fillStyle = def.color;
+          ctx.fillRect(0, -3, r * 1.15, 6);
+
+          ctx.rotate(-t.angle);
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#facc15';
+          for (let lv = 0; lv < t.level; lv++) {
+            ctx.beginPath();
+            ctx.arc(-((t.level - 1) * 4) / 2 + lv * 4, r + 5, 1.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        for (const e of state.enemies) {
+          const ex = e.x * cellSize;
+          const ey = e.y * cellSize;
+          const er = e.radius * cellSize;
+
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.shadowColor = e.slowTimer > 0 ? '#38bdf8' : e.color;
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = e.slowTimer > 0 ? '#38bdf8' : e.color;
+
+          ctx.beginPath();
+          if (e.shape === 'circle') {
+            ctx.arc(0, 0, er, 0, Math.PI * 2);
+          } else if (e.shape === 'square') {
+            ctx.rect(-er, -er, er * 2, er * 2);
+          } else if (e.shape === 'triangle') {
+            ctx.moveTo(0, -er);
+            ctx.lineTo(er, er);
+            ctx.lineTo(-er, er);
+            ctx.closePath();
+          } else {
+            const sides = e.shape === 'boss' ? 8 : 6;
+            for (let s = 0; s < sides; s++) {
+              const a = (s / sides) * Math.PI * 2;
+              const px = Math.cos(a) * er;
+              const py = Math.sin(a) * er;
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+          }
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          if (e.hp < e.maxHp) {
+            const bw = er * 2.2;
+            const bh = 3.5;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+            ctx.fillRect(-bw / 2, -er - 8, bw, bh);
+            ctx.fillStyle = '#22ff88';
+            ctx.fillRect(-bw / 2, -er - 8, bw * Math.max(0, e.hp / e.maxHp), bh);
+          }
+          ctx.restore();
+        }
+
+        for (const p of state.projectiles) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x * cellSize, p.y * cellSize, p.splash > 0 ? 4.5 : 3, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (const pt of state.particles) {
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x * cellSize, pt.y * cellSize, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (state.empFlash > 0) {
+          ctx.save();
+          ctx.fillStyle = `rgba(0, 243, 255, ${state.empFlash * 0.45})`;
+          ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+        }
+
+        ctx.font = `bold ${Math.max(11, Math.floor(cellSize * 0.26))}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        for (const ft of state.floatingTexts) {
+          ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x * cellSize, ft.y * cellSize);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function getGridCoords(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const col = Math.floor((clientX - rect.left) / cellSize);
+        const row = Math.floor((clientY - rect.top) / cellSize);
+        if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return null;
+        return { col, row };
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse') {
+          state.hoverCell = getGridCoords(e.clientX, e.clientY);
+        }
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        state.hoverCell = null;
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        sound.unlock();
+        if (state.gameOver || state.victory) return;
+
+        const cell = getGridCoords(e.clientX, e.clientY);
+        if (!cell) return;
+
+        const existing = state.towers.find(t => t.col === cell.col && t.row === cell.row);
+        if (existing) {
+          state.selectedPlacedTower = existing;
+          refreshUpgradePanel();
+          return;
+        }
+
+        if (state.selectedPlacedTower) {
+          state.selectedPlacedTower = null;
+          upgradePanel.classList.add('hidden');
+          return;
+        }
+
+        if (state.pathCells.has(`${cell.col},${cell.row}`)) {
+          showToast('Неможливо будувати на шляху!');
+          return;
+        }
+
+        const def = TOWER_TYPES[state.selectedTowerType];
+        if (state.energy < def.cost) {
+          showToast(`Потрібно ${def.cost}⚡ енергії!`);
+          return;
+        }
+
+        state.energy -= def.cost;
+        state.towers.push({
+          col: cell.col,
+          row: cell.row,
+          type: def.id,
+          level: 1,
+          damage: def.damage * getUnitRankMultiplier(def.id),
+          range: def.range,
+          fireRate: def.fireRate,
+          cooldown: 0,
+          angle: 0,
+          targetMode: 'first',
+          totalSpent: def.cost
+        });
+        sound.play('build');
+        spawnParticles(cell.col + 0.5, cell.row + 0.5, def.color, 10);
+        updateHUD();
+      });
+
+      upBtn.addEventListener('click', () => {
+        const t = state.selectedPlacedTower;
+        if (!t) return;
+        const def = TOWER_TYPES[t.type];
+        if (t.level >= (def.maxLevel || 5)) return;
+        const cost = Math.round(def.upgradeCostBase * Math.pow(1.45, t.level - 1));
+        if (state.energy < cost) return;
+
+        state.energy -= cost;
+        t.totalSpent += cost;
+        t.level += 1;
+        t.damage *= 1.38;
+        t.range += 0.2;
+        t.fireRate *= 1.08;
+        sound.play('build');
+        spawnParticles(t.col + 0.5, t.row + 0.5, '#facc15', 12);
+        updateHUD();
+      });
+
+      upMaxBtn.addEventListener('click', () => {
+        const t = state.selectedPlacedTower;
+        if (!t) return;
+        const def = TOWER_TYPES[t.type];
+        const maxLv = def.maxLevel || 5;
+        if (t.level >= maxLv) return;
+        let upgraded = 0;
+        while (t.level < maxLv) {
+          const cost = Math.round(def.upgradeCostBase * Math.pow(1.45, t.level - 1));
+          if (state.energy < cost) break;
+          state.energy -= cost;
+          t.totalSpent += cost;
+          t.level += 1;
+          t.damage *= 1.38;
+          t.range += 0.2;
+          t.fireRate *= 1.08;
+          upgraded++;
+        }
+        if (upgraded > 0) {
+          sound.play('build');
+          spawnParticles(t.col + 0.5, t.row + 0.5, '#facc15', 22);
+          showToast(`${def.name} покращено до Рів. ${t.level}!`);
+          updateHUD();
+        }
+      });
+
+      targetModeBtn.addEventListener('click', () => {
+        const t = state.selectedPlacedTower;
+        if (!t) return;
+        const order = ['first', 'strong', 'close'];
+        const curIdx = order.indexOf(t.targetMode || 'first');
+        t.targetMode = order[(curIdx + 1) % order.length];
+        refreshUpgradePanel();
+      });
+
+      empBtn.addEventListener('click', () => {
+        if (state.empCooldown > 0 || state.enemies.length === 0 || state.gameOver || state.victory) return;
+        sound.unlock();
+        sound.play('plasma');
+        const empDmg = 45 + state.wave * 12;
+        for (const e of state.enemies) {
+          e.hp -= empDmg;
+          e.slowFactor = Math.max(e.slowFactor, 0.6);
+          e.slowTimer = Math.max(e.slowTimer, 3.0);
+          spawnParticles(e.x, e.y, '#00f3ff', 6);
+        }
+        state.empCooldown = 20;
+        state.empFlash = 0.45;
+        showToast(`⚡ EMP-Імпульс! -${empDmg} HP всім`);
+        updateHUD();
+      });
+
+      sellBtn.addEventListener('click', () => {
+        const t = state.selectedPlacedTower;
+        if (!t) return;
+        const refund = Math.round(t.totalSpent * 0.7);
+        state.energy += refund;
+        state.towers = state.towers.filter(item => item !== t);
+        state.selectedPlacedTower = null;
+        upgradePanel.classList.add('hidden');
+        addFloatingText(t.col + 0.5, t.row + 0.5, `+${refund}⚡`, '#facc15');
+        updateHUD();
+      });
+
+      upCloseBtn.addEventListener('click', () => {
+        state.selectedPlacedTower = null;
+        upgradePanel.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sound.unlock();
+          state.speed = Number(btn.dataset.speed);
+          document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          showToast(`Швидкість: ${state.speed}x`);
+        });
+      });
+
+      autoSkipBtn.addEventListener('click', () => {
+        sound.unlock();
+        state.autoSkip = !state.autoSkip;
+        autoSkipBtn.classList.toggle('active', state.autoSkip);
+        showToast(state.autoSkip ? 'Авто-скіп хвиль: УВІМК' : 'Авто-скіп хвиль: ВИМК');
+      });
+
+      soundBtn.addEventListener('click', () => {
+        sound.muted = !sound.muted;
+        soundBtn.textContent = sound.muted ? '🔇' : '🔊';
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        state.paused = !state.paused;
+        pauseBtn.textContent = state.paused ? '▶' : '⏸';
+        showToast(state.paused ? 'Пауза' : 'Гру відновлено');
+      });
+
+      waveBtn.addEventListener('click', launchNextWave);
+
+      menuBtn.addEventListener('click', () => openHubModal('arenas', null));
+      unitsBtn.addEventListener('click', () => openHubModal('units', null));
+      crystalsBtn.addEventListener('click', () => openHubModal('summon', null));
+      accountBtn.addEventListener('click', () => openHubModal('account', null));
+
+      accRegisterBtn.addEventListener('click', () => {
+        const uname = accUserInput.value.trim();
+        const pass = accPassInput.value;
+        if (uname.length < 2) {
+          showAccountMsg('Нікнейм має містити щонайменше 2 символи', true);
+          return;
+        }
+        if (pass.length < 3) {
+          showAccountMsg('Пароль має містити щонайменше 3 символи', true);
+          return;
+        }
+        if (accountStore.accounts[uname]) {
+          showAccountMsg('Такий акаунт уже існує! Натисни «Увійти»', true);
+          return;
+        }
+        const initialProg = accMigrateCheck.checked ? JSON.parse(JSON.stringify(progress)) : defaultProgress();
+        accountStore.accounts[uname] = { password: pass, createdAt: Date.now(), progress: initialProg };
+        accountStore.activeUser = uname;
+        saveAccountStore(accountStore);
+        accUserInput.value = '';
+        accPassInput.value = '';
+        applyAccountSwitch();
+        showAccountMsg(`Акаунт «${uname}» створено!`, false);
+      });
+
+      accLoginBtn.addEventListener('click', () => {
+        const uname = accUserInput.value.trim();
+        const pass = accPassInput.value;
+        const acc = accountStore.accounts[uname];
+        if (!acc) {
+          showAccountMsg('Акаунт не знайдено', true);
+          return;
+        }
+        if (acc.password !== pass) {
+          showAccountMsg('Невірний пароль', true);
+          return;
+        }
+        accountStore.activeUser = uname;
+        saveAccountStore(accountStore);
+        accUserInput.value = '';
+        accPassInput.value = '';
+        applyAccountSwitch();
+        showAccountMsg(`Вітаємо, ${uname}!`, false);
+      });
+
+      accLogoutBtn.addEventListener('click', () => {
+        accountStore.activeUser = null;
+        saveAccountStore(accountStore);
+        applyAccountSwitch();
+        showAccountMsg('Ви перейшли в режим Гостя', false);
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        modalOverlay.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.modal-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchModalTab(btn.dataset.tab));
+      });
+
+      summon1Btn.addEventListener('click', () => performSummon(1));
+      summon5Btn.addEventListener('click', () => performSummon(5));
+
+      startEndlessBtn.addEventListener('click', () => {
+        sound.unlock();
+        startGame('endless');
+      });
+
+      let lastTime = 0;
+      function gameLoop(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const rawDt = Math.min(0.05, (timestamp - lastTime) / 1000);
+        lastTime = timestamp;
+
+        if (!state.paused && !state.gameOver && !state.victory && modalOverlay.classList.contains('hidden')) {
+          const subSteps = state.speed;
+          for (let s = 0; s < subSteps; s++) {
+            stepSimulation(rawDt);
+            if (state.gameOver || state.victory) break;
+          }
+        }
+
+        draw();
+        requestAnimationFrame(gameLoop);
+      }
+
+      window.onload = () => {
+        resizeCanvas();
+        renderDeckPalette();
+        updateHUD();
+        openHubModal('arenas', null);
+        requestAnimationFrame(gameLoop);
+      };
+    })();
+  </script>
+</body>
+</html>
