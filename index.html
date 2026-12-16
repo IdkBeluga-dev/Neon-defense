@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#050814" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -548,11 +549,11 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="font-display text-sm font-bold text-amber-300">🎫 СЕЗОННИЙ БАТЛ ПАСС</div>
-              <div class="text-[10px] text-slate-300">+15 XP за кожну хвилю · +60 XP за перемогу</div>
+              <div class="text-[10px] text-slate-300">+12 XP за хвилю · +50 XP за перемогу · 50 рівнів</div>
             </div>
             <div class="text-right shrink-0">
-              <div class="font-display text-sm font-extrabold text-white">Рів. <span id="bpLevelText">0</span>/20</div>
-              <div class="text-[10px] text-amber-300"><span id="bpXpText">0</span>/100 XP</div>
+              <div class="font-display text-sm font-extrabold text-white">Рів. <span id="bpLevelText">0</span>/50</div>
+              <div class="text-[10px] text-amber-300"><span id="bpXpText">0</span>/<span id="bpNextXpText">120</span> XP</div>
             </div>
           </div>
           <div class="h-2 rounded-full bg-slate-950 border border-slate-700 overflow-hidden">
@@ -688,8 +689,8 @@
           desc: 'Не атакує, але генерує енергію щохвилі та кожні 5с під час бою.'
         },
         cryo: {
-          id: 'cryo', name: 'Кріо', icon: '❄️', color: '#38bdf8', rarity: 'rare', maxLevel: 3,
-          cost: 110, range: 2.6, damage: 12, fireRate: 1.45, projSpeed: 11, splash: 1.0, slow: 0.45, upgradeCostBase: 85,
+          id: 'cryo', name: 'Кріо', icon: '❄️', color: '#38bdf8', rarity: 'rare', maxLevel: 4,
+          cost: 110, range: 2.7, damage: 15, fireRate: 1.45, projSpeed: 11, splash: 1.0, slow: 0.45, upgradeCostBase: 85,
           desc: 'Заморожує ворогів по площі, сповільнюючи їхній рух на 45%.'
         },
         prism: {
@@ -709,7 +710,7 @@
         },
         venom: {
           id: 'venom', name: 'Токсин', icon: '🧪', color: '#a3e635', rarity: 'epic', maxLevel: 6,
-          cost: 210, range: 2.9, damage: 32, fireRate: 1.4, projSpeed: 12, splash: 1.15, slow: 0.35, upgradeCostBase: 155,
+          cost: 210, range: 3.0, damage: 36, fireRate: 1.4, projSpeed: 12, splash: 1.25, slow: 0.35, upgradeCostBase: 155,
           desc: 'Розпилює кислотну хмару — завдає AoE-шкоди і сповільнює на 35%.'
         },
         gravity: {
@@ -779,13 +780,18 @@
           desc: 'Ексклюзив Космічного Кейса: затягує ворогів у чорну діру (-65% швидкості) та знищує все навколо.'
         },
         archon: {
-          id: 'archon', name: 'Хроно-Архонт', icon: '👑', color: '#facc15', rarity: 'mythic', maxLevel: 10, cosmicOnly: true,
-          cost: 680, range: 4.8, damage: 220, fireRate: 1.6, projSpeed: 24, splash: 1.75, slow: 0.55, upgradeCostBase: 460,
-          desc: 'Ексклюзив 20-го рівня Батл Пасу: неон-король зі сплешем і 55% контролем часу.'
+          id: 'archon', name: 'Хроно-Архонт', icon: '👑', color: '#facc15', rarity: 'mythic', maxLevel: 10, cosmicOnly: true, bpOnly: true,
+          cost: 680, range: 4.8, damage: 230, fireRate: 1.6, projSpeed: 24, splash: 1.75, slow: 0.55, upgradeCostBase: 460,
+          desc: 'Ексклюзив 25-го рівня Батл Пасу: неон-король зі сплешем і 55% контролем часу.'
+        },
+        absolut: {
+          id: 'absolut', name: 'Неон-Абсолют', icon: '🔱', color: '#ff00e5', rarity: 'mythic', maxLevel: 10, cosmicOnly: true, bpOnly: true,
+          cost: 820, range: 5.8, damage: 340, fireRate: 1.85, projSpeed: 32, splash: 2.1, slow: 0.65, upgradeCostBase: 550,
+          desc: 'Ультра-ексклюзив 50-го рівня Батл Пасу: вершина кібер-зброї з 65% сповільненням і гігантським променем.'
         },
         spark: {
           id: 'spark', name: 'Іскра', icon: '✨', color: '#67e8f9', rarity: 'common', maxLevel: 5,
-          cost: 55, range: 2.5, damage: 19, fireRate: 2.7, projSpeed: 17, splash: 0, slow: 0, upgradeCostBase: 45,
+          cost: 55, range: 2.7, damage: 21, fireRate: 2.8, projSpeed: 17, splash: 0, slow: 0, upgradeCostBase: 45,
           desc: 'Компактний розрядник — швидко збиває перші хвилі розвідників.'
         },
         magnetar: {
@@ -822,10 +828,10 @@
         splitter: { name: 'Дільник', color: '#ec4899', hp: 290, speed: 1.65, reward: 24, radius: 0.31, shape: 'star', splitType: 'swarm', splitCount: 2 },
         tank: { name: 'Танк', color: '#ff2a55', hp: 315, speed: 1.05, reward: 20, radius: 0.34, shape: 'square' },
         carrier: { name: 'Авіаносець', color: '#a855f7', hp: 440, speed: 1.15, reward: 32, radius: 0.36, shape: 'carrier', splitType: 'drone', splitCount: 2 },
-        juggernaut: { name: 'Джаггернаут', color: '#f97316', hp: 520, speed: 0.9, reward: 28, radius: 0.37, shape: 'octagon' },
+        juggernaut: { name: 'Джаггернаут', color: '#f97316', hp: 560, speed: 0.9, reward: 28, radius: 0.37, shape: 'octagon' },
         boss: { name: 'Неон-Бос', color: '#ff0055', hp: 1380, speed: 0.84, reward: 75, radius: 0.42, shape: 'boss' },
-        titan: { name: 'Титановий Бос', color: '#e11d48', hp: 2700, speed: 0.72, reward: 115, radius: 0.45, shape: 'boss' },
-        overlord: { name: 'Оверлорд', color: '#c026d3', hp: 4400, speed: 0.65, reward: 175, radius: 0.48, shape: 'boss' }
+        titan: { name: 'Титановий Бос', color: '#e11d48', hp: 2850, speed: 0.72, reward: 115, radius: 0.45, shape: 'boss' },
+        overlord: { name: 'Оверлорд', color: '#c026d3', hp: 4700, speed: 0.65, reward: 175, radius: 0.48, shape: 'boss' }
       };
 
       const LEVELS = [
@@ -1232,6 +1238,7 @@
       const tabPass = document.getElementById('tabPass');
       const bpLevelText = document.getElementById('bpLevelText');
       const bpXpText = document.getElementById('bpXpText');
+      const bpNextXpText = document.getElementById('bpNextXpText');
       const bpProgressBar = document.getElementById('bpProgressBar');
       const bpTiersList = document.getElementById('bpTiersList');
 
@@ -1718,6 +1725,9 @@
         base.ownedUnits = mergedUnits;
         base.unlockedLevel = Math.max(localP?.unlockedLevel || 1, cloudP?.unlockedLevel || 1);
         base.endlessBest = Math.max(localP?.endlessBest || 0, cloudP?.endlessBest || 0);
+        base.bpXp = Math.max(localP?.bpXp || 0, cloudP?.bpXp || 0);
+        base.bpClaimed = Array.from(new Set([...(localP?.bpClaimed || []), ...(cloudP?.bpClaimed || [])]));
+        base.bossRushWins = Math.max(localP?.bossRushWins || 0, cloudP?.bossRushWins || 0);
         base.completedLevels = Array.from(new Set([...(localP?.completedLevels || []), ...(cloudP?.completedLevels || [])]));
         base.usedCodes = Array.from(new Set([...(localP?.usedCodes || []), ...(cloudP?.usedCodes || [])]));
         return base;
@@ -1987,44 +1997,78 @@
         if (shouldSave) saveProgress(progress);
       }
 
-      const BP_TIERS = Array.from({ length: 20 }, (_, idx) => {
+      const BP_MAX_LEVEL = 50;
+      function bpXpNeeded(lvl) {
+        return 120 + (lvl - 1) * 15;
+      }
+      function bpCumXpForLevel(lvl) {
+        let sum = 0;
+        for (let i = 1; i <= lvl; i++) sum += bpXpNeeded(i);
+        return sum;
+      }
+      const BP_TOTAL_MAX_XP = bpCumXpForLevel(BP_MAX_LEVEL);
+
+      function getBpState(totalXp) {
+        let rem = Math.max(0, totalXp || 0);
+        let level = 0;
+        while (level < BP_MAX_LEVEL) {
+          const need = bpXpNeeded(level + 1);
+          if (rem >= need) {
+            rem -= need;
+            level += 1;
+          } else {
+            return { level, curXp: rem, nextXp: need };
+          }
+        }
+        const cap = bpXpNeeded(BP_MAX_LEVEL);
+        return { level: BP_MAX_LEVEL, curXp: cap, nextXp: cap };
+      }
+
+      const BP_TIERS = Array.from({ length: BP_MAX_LEVEL }, (_, idx) => {
         const lvl = idx + 1;
-        if (lvl === 20) return { lvl, type: 'unit', unitId: 'archon', label: '👑 Хроно-Архонт (Ексклюзив)' };
+        if (lvl === 25) return { lvl, type: 'unit', unitId: 'archon', label: '👑 Хроно-Архонт (Ексклюзив БП)' };
+        if (lvl === 50) return { lvl, type: 'unit', unitId: 'absolut', label: '🔱 Неон-Абсолют (Ультра-Ексклюзив)' };
+        if (lvl === 10) return { lvl, type: 'crystals', amount: 120, label: '+120💎 Скриня Кристалів' };
+        if (lvl === 20) return { lvl, type: 'coins', amount: 150, label: '+150 Чорних Дір' };
+        if (lvl === 30) return { lvl, type: 'crystals', amount: 200, label: '+200💎 Скриня Кристалів' };
+        if (lvl === 40) return { lvl, type: 'coins', amount: 280, label: '+280 Чорних Дір' };
         if (lvl % 2 === 1) {
-          const gems = 30 + Math.floor(lvl / 2) * 5;
+          const gems = 35 + Math.floor(lvl / 2) * 5;
           return { lvl, type: 'crystals', amount: gems, label: `+${gems}💎 Кристалів` };
         }
-        const bh = 40 + (lvl / 2) * 10;
+        const bh = 45 + (lvl / 2) * 8;
         return { lvl, type: 'coins', amount: bh, label: `+${bh} Чорних Дір` };
       });
 
       function addBattlePassXp(xp) {
-        progress.bpXp = Math.min(2000, (progress.bpXp || 0) + xp);
+        progress.bpXp = Math.min(BP_TOTAL_MAX_XP, (progress.bpXp || 0) + xp);
       }
 
       function renderBattlePassTab() {
-        const xp = progress.bpXp || 0;
-        const bpLvl = Math.min(20, Math.floor(xp / 100));
-        const curXp = bpLvl >= 20 ? 100 : (xp % 100);
+        const bp = getBpState(progress.bpXp || 0);
+        const bpLvl = bp.level;
         bpLevelText.textContent = bpLvl;
-        bpXpText.textContent = curXp;
-        bpProgressBar.style.width = `${curXp}%`;
+        bpXpText.textContent = bp.curXp;
+        if (bpNextXpText) bpNextXpText.textContent = bp.nextXp;
+        bpProgressBar.style.width = `${Math.min(100, Math.round((bp.curXp / bp.nextXp) * 100))}%`;
 
         const claimed = progress.bpClaimed || [];
         bpTiersList.innerHTML = '';
         BP_TIERS.forEach(tier => {
           const unlocked = bpLvl >= tier.lvl;
           const isClaimed = claimed.includes(tier.lvl);
+          const isMilestone = tier.lvl === 25 || tier.lvl === 50;
           const card = document.createElement('div');
           card.className = `p-2 rounded-xl border flex items-center justify-between gap-2 ${
-            tier.lvl === 20 ? 'border-amber-400/70 bg-amber-950/30' :
+            tier.lvl === 50 ? 'border-fuchsia-400/80 bg-gradient-to-r from-fuchsia-950/50 to-amber-950/35' :
+            tier.lvl === 25 ? 'border-amber-400/70 bg-amber-950/30' :
             isClaimed ? 'border-slate-800 bg-slate-950/60 opacity-65' :
             unlocked ? 'border-emerald-400/60 bg-emerald-950/25' : 'border-slate-700/80 bg-slate-900/75'
           }`;
           const rewardHtml = tier.type === 'coins' ? `${tier.label} <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg>` : tier.label;
           card.innerHTML = `
             <div class="flex items-center gap-2 min-w-0">
-              <span class="font-display text-xs font-extrabold w-8 text-center py-1 rounded-lg ${unlocked ? 'bg-amber-500/25 text-amber-300' : 'bg-slate-800 text-slate-400'}">${tier.lvl}</span>
+              <span class="font-display text-xs font-extrabold w-8 text-center py-1 rounded-lg ${isMilestone ? 'bg-fuchsia-500/30 text-amber-200' : unlocked ? 'bg-amber-500/25 text-amber-300' : 'bg-slate-800 text-slate-400'}">${tier.lvl}</span>
               <div class="text-xs font-bold text-white truncate">${rewardHtml}</div>
             </div>
             <button type="button" class="bp-claim shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
@@ -2032,7 +2076,7 @@
               unlocked ? 'bg-emerald-500/25 border border-emerald-400 text-emerald-200 hover:bg-emerald-500/35 active:scale-95' :
               'bg-slate-800/80 text-slate-500'
             }" ${(!unlocked || isClaimed) ? 'disabled' : ''}>
-              ${isClaimed ? 'Отримано' : unlocked ? 'Забрати' : `${tier.lvl * 100} XP`}
+              ${isClaimed ? 'Отримано' : unlocked ? 'Забрати' : `${bpCumXpForLevel(tier.lvl)} XP`}
             </button>
           `;
           const btn = card.querySelector('.bp-claim');
@@ -2680,7 +2724,7 @@
 
           const targetWp = state.pathWaypoints[e.wpIndex];
           if (!targetWp) {
-            state.lives -= e.type === 'boss' ? 5 : 1;
+            state.lives -= e.type === 'overlord' ? 10 : e.type === 'titan' ? 8 : e.type === 'boss' ? 5 : 1;
             state.enemies.splice(i, 1);
             spawnParticles(e.x, e.y, '#ff2a55', 14);
             updateHUD();
@@ -2750,7 +2794,7 @@
             const isMax = t.level >= (def.maxLevel || 5);
             const isCrit = isMax && Math.random() < 0.25;
             const shotDmg = isCrit ? t.damage * 2.2 : t.damage;
-            const isBeam = ['laser', 'sniper', 'prism', 'photon', 'tesla', 'hyperion'].includes(t.type);
+            const isBeam = ['laser', 'sniper', 'prism', 'photon', 'tesla', 'hyperion', 'celestial', 'absolut'].includes(t.type);
             if (isBeam) {
               state.beams.push({
                 x1: t.col + 0.5,
@@ -2759,19 +2803,27 @@
                 y2: best.y,
                 color: isCrit ? '#facc15' : def.color,
                 zigzag: t.type === 'tesla',
-                width: (t.type === 'sniper' || t.type === 'photon' || t.type === 'hyperion') ? 3.4 : 2.0,
-                life: 0.12,
-                maxLife: 0.12
+                width: (t.type === 'absolut') ? 4.4 : (t.type === 'sniper' || t.type === 'photon' || t.type === 'hyperion' || t.type === 'celestial') ? 3.4 : 2.0,
+                life: 0.13,
+                maxLife: 0.13
               });
               if (def.splash > 0) {
                 for (const e of state.enemies) {
                   if (Math.hypot(e.x - best.x, e.y - best.y) <= def.splash) {
                     e.hp -= shotDmg;
+                    if (def.slow > 0) {
+                      e.slowFactor = Math.max(e.slowFactor, def.slow);
+                      e.slowTimer = 2.2;
+                    }
                   }
                 }
                 state.rings.push({ x: best.x, y: best.y, radius: def.splash, color: isCrit ? '#facc15' : def.color, life: 0.25, maxLife: 0.25 });
               } else {
                 best.hp -= shotDmg;
+                if (def.slow > 0) {
+                  best.slowFactor = Math.max(best.slowFactor, def.slow);
+                  best.slowTimer = 2.2;
+                }
               }
               if (isCrit) addFloatingText(best.x, best.y - 0.25, 'CRIT!', '#facc15');
               spawnParticles(best.x, best.y, isCrit ? '#facc15' : def.color, 5);
@@ -2821,6 +2873,10 @@
               state.rings.push({ x: p.target.x, y: p.target.y, radius: p.splash, color: p.color, life: 0.28, maxLife: 0.28 });
             } else {
               p.target.hp -= p.damage;
+              if (p.slow > 0) {
+                p.target.slowFactor = Math.max(p.target.slowFactor, p.slow);
+                p.target.slowTimer = 2.2;
+              }
               spawnParticles(p.target.x, p.target.y, p.color, 5);
             }
             state.projectiles.splice(i, 1);
@@ -2859,7 +2915,7 @@
                   shape: childDef.shape,
                   regenRate: childDef.regenRate || 0,
                   slowTimer: 0,
-                  slowFactor: 1
+                  slowFactor: 0
                 });
               }
             }
@@ -2870,7 +2926,7 @@
         if (state.waveActive && state.spawnQueue.length === 0 && state.enemies.length === 0) {
           state.waveActive = false;
           if (state.wave > 0) {
-            addBattlePassXp(15);
+            addBattlePassXp(12);
             addQuestProgress('waves', 1, true);
           }
           let farmBonus = 0;
@@ -2959,7 +3015,7 @@
           ? (state.mode === 'endless' ? 15 + state.wave * 5 : (state.mode === 'boss_rush' ? 20 + state.wave * 6 : 10 + state.wave * 3))
           : 0;
         progress.crystals += reward;
-        if (state.placedAnyTower) { addBattlePassXp(20); addQuestProgress('games', 1, false); }
+        if (state.placedAnyTower) { addBattlePassXp(15); addQuestProgress('games', 1, false); }
         if (state.mode === 'endless' && state.wave > progress.endlessBest) {
           progress.endlessBest = state.wave;
         }
@@ -2975,10 +3031,10 @@
         const reward = isBossRush ? 120 : (60 + state.levelId * 15);
         progress.crystals += reward;
         progress.coins = (progress.coins || 0) + (isBossRush ? 20 : 25);
-        addBattlePassXp(60);
+        addBattlePassXp(50);
         addQuestProgress('games', 1, false);
         if (isBossRush) {
-          progress.bossRushWins = (progress.bossRushWins || 0) + 1;
+          progress.bossRushWins = Math.max(progress.bossRushWins || 0, state.wave);
         } else {
           if (!progress.completedLevels.includes(state.levelId)) {
             progress.completedLevels.push(state.levelId);
@@ -3242,9 +3298,9 @@
             ctx.fillText(def.icon, 0, 1);
           } else {
             ctx.rotate(t.angle);
-            const isSniper = ['sniper', 'photon', 'hyperion', 'celestial', 'quasar'].includes(t.type);
+            const isSniper = ['sniper', 'photon', 'hyperion', 'celestial', 'quasar', 'absolut'].includes(t.type);
             const isTwin = ['pulse', 'vulcan', 'tesla', 'spark', 'valkyrie'].includes(t.type);
-            const isHeavy = ['plasma', 'nova', 'supernova', 'omega', 'eclipse', 'voidlord', 'singularity', 'archon'].includes(t.type);
+            const isHeavy = ['plasma', 'nova', 'supernova', 'omega', 'eclipse', 'voidlord', 'singularity', 'archon', 'absolut'].includes(t.type);
 
             if (isSniper) {
               // Long rail barrel + glowing muzzle
@@ -4006,6 +4062,12 @@
         requestAnimationFrame(gameLoop);
       };
     })();
-  </script>
+  
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
 </body>
 </html>
