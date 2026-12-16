@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050814" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NEON DEFENSE" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050814'/%3E%3Ccircle cx='64' cy='64' r='44' fill='%230b1224' stroke='%2300f3ff' stroke-width='6'/%3E%3Ccircle cx='64' cy='64' r='22' fill='%23ff00aa'/%3E%3Crect x='60' y='16' width='8' height='36' rx='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050814'/%3E%3Ccircle cx='64' cy='64' r='44' fill='%230b1224' stroke='%2300f3ff' stroke-width='6'/%3E%3Ccircle cx='64' cy='64' r='22' fill='%23ff00aa'/%3E%3Crect x='60' y='16' width='8' height='36' rx='4' fill='%23ffffff'/%3E%3C/svg%3E" />
   <title>NEON DEFENSE — Кіберпанк Тавер Дефенс</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -129,6 +136,12 @@
           <span id="crystalsText" class="font-display text-[11px] sm:text-xs">100</span>
         </button>
 
+        <button id="coinsHudBtn" type="button" title="Магазин"
+          class="flex items-center gap-1 text-amber-300 bg-amber-950/50 px-1.5 sm:px-2 py-1 rounded-lg border border-amber-400/35 hover:bg-amber-500/20 active:scale-95 transition">
+          <span><svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg></span>
+          <span id="coinsHudText" class="font-display text-[11px] sm:text-xs">0</span>
+        </button>
+
         <button id="accountBtn" type="button" title="Акаунт та збереження"
           class="flex items-center gap-1 text-emerald-300 bg-emerald-950/50 px-1.5 sm:px-2 py-1 rounded-lg border border-emerald-400/35 hover:bg-emerald-500/20 active:scale-95 transition">
           <span class="text-xs">👤</span>
@@ -160,6 +173,11 @@
         <button id="pauseBtn" type="button" title="Пауза"
           class="px-2 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-200 text-xs sm:text-sm hover:border-cyan-400/50 transition active:scale-95">
           ⏸
+        </button>
+
+        <button id="settingsHudBtn" type="button" title="Налаштування"
+          class="px-2 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-200 text-xs sm:text-sm hover:border-cyan-400/50 transition active:scale-95">
+          ⚙️
         </button>
       </div>
     </div>
@@ -240,10 +258,14 @@
         <h1 class="font-display text-base sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-300 neon-text-cyan">
           NEON DEFENSE
         </h1>
-        <div class="flex items-center gap-2">
-          <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-950/70 border border-cyan-400/40 text-cyan-200 font-display text-xs font-bold">
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-cyan-950/70 border border-cyan-400/40 text-cyan-200 font-display text-xs font-bold">
             <span>💎</span>
             <span id="modalCrystalsText">100</span>
+          </div>
+          <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-950/70 border border-amber-400/40 text-amber-200 font-display text-xs font-bold">
+            <span><svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg></span>
+            <span id="modalCoinsText">0</span>
           </div>
           <button id="closeModalBtn" type="button" class="hidden w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">✕</button>
         </div>
@@ -256,7 +278,7 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <div class="grid grid-cols-5 gap-1 sm:gap-1.5 mb-3 shrink-0">
+      <div class="grid grid-cols-3 gap-1 sm:gap-1.5 mb-3 shrink-0">
         <button type="button" data-tab="arenas" class="modal-tab active py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
           🗺 Арени
         </button>
@@ -266,11 +288,23 @@
         <button type="button" data-tab="units" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
           🛡 Юніти
         </button>
+        <button type="button" data-tab="quests" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          📜 Квести
+        </button>
+        <button type="button" data-tab="shop" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          🛒 Магазин
+        </button>
+        <button type="button" data-tab="pass" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          🎫 Пасс
+        </button>
         <button type="button" data-tab="leaders" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
           🏆 Лідери
         </button>
         <button type="button" data-tab="account" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
           👤 Акаунт
+        </button>
+        <button type="button" data-tab="settings" class="modal-tab py-1.5 px-1 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-[10px] sm:text-xs font-bold transition truncate">
+          ⚙️ Налашт.
         </button>
       </div>
 
@@ -278,7 +312,7 @@
       <div id="tabArenas" class="modal-scroll pr-1 space-y-3">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-300">Кампанія · 15 Рівнів</h2>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-300">Кампанія · 50 Рівнів</h2>
             <span class="text-[11px] text-slate-400">Нагорода 💎 за бій</span>
           </div>
           <div id="levelsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
@@ -299,31 +333,72 @@
               <div id="endlessBestText" class="font-display text-sm font-bold text-amber-300">0 хв.</div>
             </div>
           </button>
+
+          <button id="startBossRushBtn" type="button"
+            class="mt-2 w-full p-3 rounded-xl border border-rose-500/60 bg-gradient-to-r from-rose-950/75 to-amber-950/60 hover:from-rose-900/75 hover:to-amber-900/65 flex items-center justify-between transition active:scale-[0.99]">
+            <div class="text-left">
+              <div class="font-display text-sm sm:text-base font-bold text-rose-300 flex items-center gap-2">
+                <span>👹</span>
+                <span>Бос-Раш (Boss Rush)</span>
+              </div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Безкінечні хвилі босів · Старт 1500⚡ · Кожні 5 хв. +25💎 і +10 Чорних Дір</div>
+            </div>
+            <div class="text-right shrink-0 ml-2">
+              <div class="text-[10px] uppercase text-slate-400">Рекорд</div>
+              <div id="bossRushWinsText" class="font-display text-sm font-bold text-rose-300">0</div>
+            </div>
+          </button>
         </div>
       </div>
 
       <!-- TAB 2: SUMMON -->
-      <div id="tabSummon" class="hidden modal-scroll pr-1 space-y-3">
-        <div class="p-3 rounded-xl border border-fuchsia-500/40 bg-gradient-to-br from-slate-900/95 via-fuchsia-950/35 to-cyan-950/40 text-center">
-          <div class="font-display text-sm sm:text-base font-bold text-fuchsia-300 mb-1">НЕОНОВИЙ ПРИЗОВ ЮНІТІВ</div>
-          <p class="text-[11px] sm:text-xs text-slate-300 mb-3">
-            Витрачай 💎 кристали, щоб відкрити нових юнітів або підвищити ранг уже відкритих (+12% шкоди за дублікат).
-          </p>
-          <div class="grid grid-cols-2 gap-2">
+      <div id="tabSummon" class="hidden modal-scroll pr-1 space-y-2.5">
+        <div class="p-2 rounded-xl border border-amber-400/45 bg-amber-950/25 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-amber-300">🎁 Щоденний неоновий бонус</div>
+            <div id="dailyBonusStatus" class="text-[10px] text-slate-300">Отримай +80💎 раз на 24 години</div>
+          </div>
+          <button id="dailyBonusBtn" type="button"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/25 border border-amber-400/70 text-amber-200 font-display text-xs font-bold hover:bg-amber-500/35 active:scale-95 transition disabled:opacity-45 disabled:pointer-events-none">
+            +80💎
+          </button>
+        </div>
+
+        <div class="p-2 rounded-xl border border-cyan-500/35 bg-slate-900/90 flex items-center gap-2">
+          <input id="promoInput" type="text" maxlength="20" placeholder="🎟 Промокод (напр. NEON2026)"
+            class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 uppercase focus:outline-none focus:border-cyan-400" />
+          <button id="promoBtn" type="button"
+            class="shrink-0 px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 text-xs font-bold hover:bg-cyan-500/30 active:scale-95 transition">
+            Активувати
+          </button>
+        </div>
+
+        <!-- Hourly Rotating Summon Banner (Photo 2 style) -->
+        <div class="p-3 rounded-2xl border-2 border-sky-400/60 bg-gradient-to-b from-sky-950/80 via-slate-900/95 to-indigo-950/85 space-y-2.5 shadow-[0_0_24px_rgba(56,189,248,0.2)]">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-display text-sm sm:text-base font-extrabold text-white tracking-wide">✨ SUMMON · ПОТОЧНИЙ БАНЕР</div>
+              <div class="text-[10px] text-sky-300">Наведи або натисни на юніта, щоб переглянути вигляд і стати</div>
+            </div>
+            <div class="text-right shrink-0 px-2 py-1 rounded-lg bg-slate-950/80 border border-sky-400/40">
+              <div class="text-[9px] uppercase text-slate-400">Оновлення</div>
+              <div id="summonTimerText" class="font-display text-xs font-bold text-amber-300">59:59</div>
+            </div>
+          </div>
+
+          <div id="summonBannerList" class="space-y-1.5"></div>
+
+          <div id="summonInspector" class="hidden p-2 rounded-xl border border-sky-400/40 bg-slate-950/90"></div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
             <button id="summon1Btn" type="button"
-              class="py-2.5 px-3 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 font-display text-xs sm:text-sm font-bold hover:bg-cyan-500/30 active:scale-95 transition">
+              class="py-2 px-3 rounded-xl bg-sky-500/25 border border-sky-400/70 text-sky-100 font-display text-xs sm:text-sm font-bold hover:bg-sky-500/35 active:scale-95 transition">
               Призов x1 · 50💎
             </button>
             <button id="summon5Btn" type="button"
-              class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-fuchsia-500/30 to-amber-500/30 border border-fuchsia-400/70 text-amber-200 font-display text-xs sm:text-sm font-bold hover:brightness-110 active:scale-95 transition">
+              class="py-2 px-3 rounded-xl bg-gradient-to-r from-fuchsia-500/35 to-amber-500/35 border border-fuchsia-400/70 text-amber-100 font-display text-xs sm:text-sm font-bold hover:brightness-110 active:scale-95 transition">
               Призов x5 · 225💎
             </button>
-          </div>
-          <div class="flex flex-wrap justify-center gap-2 mt-2.5 text-[10px] text-slate-400">
-            <span class="text-slate-300">Звичайний 50%</span> ·
-            <span class="text-sky-400">Рідкісний 30%</span> ·
-            <span class="text-fuchsia-400">Епічний 15%</span> ·
-            <span class="text-amber-300">Легендарний 5%</span>
           </div>
         </div>
 
@@ -333,46 +408,208 @@
         </div>
       </div>
 
-      <!-- TAB 3: YOUR UNITS & DECK BUILDER -->
+      <!-- TAB 3: YOUR UNITS & DECK BUILDER + INDEX -->
       <div id="tabUnits" class="hidden modal-scroll pr-1 space-y-3">
-        <div class="p-2.5 rounded-xl border border-cyan-500/40 bg-slate-900/90">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Активна колода (4 слоти)</span>
-            <span id="deckHintText" class="text-[11px] text-slate-400">Обери слот або юніта нижче</span>
-          </div>
-          <div id="deckSlotsGrid" class="grid grid-cols-4 gap-1.5 sm:gap-2"></div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="subTabDeckBtn" type="button" class="py-1.5 rounded-xl border border-cyan-400/70 bg-cyan-500/20 text-cyan-200 text-xs font-bold transition">🛡 Мої юніти</button>
+          <button id="subTabIndexBtn" type="button" class="py-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-xs font-bold transition">📖 Індекс юнітів</button>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-300">Твої юніти</span>
-            <span id="ownedCountText" class="text-[11px] text-slate-400">4 / 10</span>
-          </div>
-          <div id="ownedUnitsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div id="unitInspector" class="p-2.5 rounded-xl border border-fuchsia-500/40 bg-slate-950/90 text-xs transition">
+          <div class="text-[11px] text-slate-400 text-center">Наведи або натисни на юніта, щоб побачити вигляд та характеристики</div>
         </div>
+
+        <div id="unitsDeckSection" class="space-y-3">
+          <div class="p-2.5 rounded-xl border border-cyan-500/40 bg-slate-900/90">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Активна колода (4 слоти)</span>
+              <span id="deckHintText" class="text-[11px] text-slate-400">Обери слот або юніта нижче</span>
+            </div>
+            <div id="deckSlotsGrid" class="grid grid-cols-4 gap-1.5 sm:gap-2"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-300">Твої юніти</span>
+              <span id="ownedCountText" class="text-[11px] text-slate-400">4 / 23</span>
+            </div>
+            <div id="ownedUnitsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <div id="unitsIndexSection" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">📖 Індекс усіх юнітів</span>
+            <span id="indexCountText" class="text-[11px] text-slate-400">0 / 23</span>
+          </div>
+          <div id="unitsIndexGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB: DAILY QUESTS -->
+      <div id="tabQuests" class="hidden modal-scroll pr-1 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <div id="questsHeaderTitle" class="text-xs font-bold uppercase tracking-wider text-amber-300">📜 Щоденні квести (5 на день)</div>
+            <div id="questsHeaderSub" class="text-[10px] text-slate-400">Кожен квест дає +10💎 та +50 <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg> Чорних Дір</div>
+          </div>
+          <span id="questsDateBadge" class="text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">Сьогодні</span>
+        </div>
+        <div id="questsList" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB: SHOP (CASES) -->
+      <div id="tabShop" class="hidden modal-scroll pr-1 space-y-3">
+        <div class="p-2.5 rounded-xl border border-purple-500/45 bg-purple-950/25 flex items-center justify-between">
+          <div>
+            <div id="shopBalanceTitle" class="text-xs font-bold text-purple-200"><svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg> Чорні Діри (Космічна валюта)</div>
+            <div id="shopBalanceSub" class="text-[10px] text-slate-300">Заробляй у щоденних квестах та відкривай космічні кейси!</div>
+          </div>
+          <div class="font-display text-sm font-bold text-purple-200 flex items-center gap-1"><span id="shopCoinsText">0</span> <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg></div>
+        </div>
+
+        <!-- Cosmic Crate Banner (Photo 1 style) -->
+        <div class="relative overflow-hidden p-3.5 rounded-2xl border-2 border-purple-400/70 bg-gradient-to-br from-[#1a0b2e] via-[#2e1065]/80 to-[#0f172a] shadow-[0_0_28px_rgba(168,85,247,0.35)] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-display text-[10px] font-extrabold tracking-wider">COSMIC</span>
+            <div id="caseBasicTitle" class="font-display text-sm sm:text-base font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-purple-300 text-center flex-1">
+              🌌 Космічний Кейс Безодні
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3">
+            <!-- Crate Visual -->
+            <div class="w-20 h-20 shrink-0 rounded-2xl border border-purple-400/60 bg-slate-950/80 flex items-center justify-center shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+              <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
+                <rect x="8" y="20" width="48" height="34" rx="6" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/>
+                <path d="M6 22 L32 10 L58 22 Z" fill="#312e81" stroke="#38bdf8" stroke-width="2.2"/>
+                <circle cx="32" cy="37" r="10" fill="#020617" stroke="#e879f9" stroke-width="2.5"/>
+                <ellipse cx="32" cy="37" rx="15" ry="5" transform="rotate(-20 32 37)" stroke="#22d3ee" stroke-width="1.8"/>
+              </svg>
+            </div>
+
+            <!-- 3 Featured Cosmic Units with % -->
+            <div id="cosmicFeaturedGrid" class="grid grid-cols-3 gap-2 flex-1 w-full"></div>
+          </div>
+
+          <div id="shopInspector" class="hidden p-2 rounded-xl border border-purple-400/50 bg-slate-950/90"></div>
+
+          <!-- Buy 1 / Buy 3 / Buy 10 -->
+          <div class="grid grid-cols-3 gap-2">
+            <button id="buyCosmic1Btn" type="button"
+              class="py-2 px-1 rounded-xl bg-sky-600/80 hover:bg-sky-500 border border-sky-300/70 text-white font-display text-[11px] sm:text-xs font-bold active:scale-95 transition flex flex-col items-center">
+              <span>Buy 1</span>
+              <span class="text-[10px] text-purple-100 flex items-center gap-0.5">100 <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg></span>
+            </button>
+            <button id="buyCosmic3Btn" type="button"
+              class="py-2 px-1 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 border border-indigo-300/70 text-white font-display text-[11px] sm:text-xs font-bold active:scale-95 transition flex flex-col items-center">
+              <span>Buy 3</span>
+              <span class="text-[10px] text-purple-100 flex items-center gap-0.5">300 <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg></span>
+            </button>
+            <button id="buyCosmic10Btn" type="button"
+              class="py-2 px-1 rounded-xl bg-fuchsia-600/80 hover:bg-fuchsia-500 border border-fuchsia-300/70 text-white font-display text-[11px] sm:text-xs font-bold active:scale-95 transition flex flex-col items-center">
+              <span>Buy 10</span>
+              <span class="text-[10px] text-purple-100 flex items-center gap-0.5">1000 <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg></span>
+            </button>
+          </div>
+        </div>
+
+        <div id="shopResultBox" class="hidden p-2.5 rounded-xl border border-emerald-400/50 bg-emerald-950/25 space-y-2">
+          <div id="shopResultTitle" class="text-xs font-bold text-emerald-300">Результат відкриття кейса:</div>
+          <div id="shopResultCard" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB: SETTINGS -->
+      <div id="tabSettings" class="hidden modal-scroll pr-1 space-y-3">
+        <div class="p-3 rounded-xl border border-cyan-500/40 bg-slate-900/90 space-y-2">
+          <div id="setLangTitle" class="text-xs font-bold uppercase tracking-wider text-cyan-300">🌐 Мова інтерфейсу</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-lang="uk" class="lang-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-bold text-slate-200 transition">🇺🇦 Українська</button>
+            <button type="button" data-lang="en" class="lang-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-bold text-slate-200 transition">🇬🇧 English</button>
+            <button type="button" data-lang="es" class="lang-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-bold text-slate-200 transition">🇪🇸 Español</button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl border border-fuchsia-500/40 bg-slate-900/90 space-y-2">
+          <div id="setGfxTitle" class="text-xs font-bold uppercase tracking-wider text-fuchsia-300">🎨 Якість графіки</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-gfx="low" class="gfx-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-bold text-slate-200 transition">Низька</button>
+            <button type="button" data-gfx="medium" class="gfx-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-bold text-slate-200 transition">Середня</button>
+            <button type="button" data-gfx="high" class="gfx-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-bold text-slate-200 transition">Висока</button>
+          </div>
+          <p id="setGfxHint" class="text-[10px] text-slate-400">Низька графіка вимикає світіння (shadowBlur) і зменшує кількість частинок для максимального FPS на телефоні.</p>
+        </div>
+      </div>
+
+      <!-- TAB: BATTLE PASS -->
+      <div id="tabPass" class="hidden modal-scroll pr-1 space-y-3">
+        <div class="p-3 rounded-xl border border-amber-400/50 bg-gradient-to-r from-amber-950/40 via-fuchsia-950/35 to-slate-900/90 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-display text-sm font-bold text-amber-300">🎫 СЕЗОННИЙ БАТЛ ПАСС</div>
+              <div class="text-[10px] text-slate-300">+15 XP за кожну хвилю · +60 XP за перемогу</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display text-sm font-extrabold text-white">Рів. <span id="bpLevelText">0</span>/20</div>
+              <div class="text-[10px] text-amber-300"><span id="bpXpText">0</span>/100 XP</div>
+            </div>
+          </div>
+          <div class="h-2 rounded-full bg-slate-950 border border-slate-700 overflow-hidden">
+            <div id="bpProgressBar" class="h-full bg-gradient-to-r from-amber-400 via-fuchsia-400 to-cyan-400 transition-all" style="width:0%"></div>
+          </div>
+        </div>
+        <div id="bpTiersList" class="space-y-1.5"></div>
       </div>
 
       <!-- TAB 5: LEADERBOARD -->
       <div id="tabLeaders" class="hidden modal-scroll pr-1 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🏆 Таблиця лідерів</span>
-          <span class="text-[11px] text-slate-400">Нескінченні хвилі · Рівні</span>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🏆 Онлайн-лідери</span>
+            <div id="leaderboardStatus" class="text-[10px] text-slate-400">Нескінченні хвилі · Рівні</div>
+          </div>
+          <button id="refreshLeadersBtn" type="button"
+            class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 text-[11px] font-bold hover:bg-cyan-500/25 active:scale-95 transition">
+            🔄 Оновити
+          </button>
         </div>
         <div id="leaderboardList" class="space-y-1.5"></div>
       </div>
 
       <!-- TAB 4: ACCOUNT SYSTEM -->
       <div id="tabAccount" class="hidden modal-scroll pr-1 space-y-3">
-        <div class="p-3 rounded-xl border border-emerald-400/40 bg-emerald-950/25 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-[11px] uppercase text-slate-400">Активний профіль</div>
-            <div id="accCurrentName" class="font-display text-sm sm:text-base font-bold text-emerald-300">Гість</div>
-            <div id="accCurrentStats" class="text-[11px] text-slate-300 mt-0.5">Рівнів: 1/15 · Юнітів: 4/10 · Рекорд: 0 хв.</div>
+        <div class="p-3 rounded-xl border border-emerald-400/40 bg-emerald-950/25 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase text-slate-400">Активний профіль</div>
+              <div id="accCurrentName" class="font-display text-sm sm:text-base font-bold text-emerald-300 truncate">Гість</div>
+              <div id="accCurrentStats" class="text-[11px] text-slate-300 mt-0.5">Рівнів: 1/20 · Юнітів: 5/20 · Рекорд: 0 хв.</div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 shrink-0">
+              <button id="accLogoutBtn" type="button"
+                class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-slate-200 hover:bg-slate-700 active:scale-95 transition">
+                Вийти
+              </button>
+              <button id="accDeleteSelfBtn" type="button"
+                class="hidden px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/50 text-xs font-bold text-rose-300 hover:bg-rose-500/25 active:scale-95 transition">
+                Видалити акаунт
+              </button>
+            </div>
           </div>
-          <button id="accLogoutBtn" type="button"
-            class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-slate-200 hover:bg-slate-700 active:scale-95 transition">
-            Вийти
-          </button>
+          <div id="accDeleteConfirmRow" class="hidden pt-2 border-t border-rose-500/30 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-rose-200 font-semibold">Видалити профіль назавжди?</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="accDeleteConfirmBtn" type="button"
+                class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-500 active:scale-95 transition">
+                Підтвердити
+              </button>
+              <button id="accDeleteCancelBtn" type="button"
+                class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-300 text-xs font-bold hover:bg-slate-700 active:scale-95 transition">
+                Скасувати
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="p-3 rounded-xl border border-cyan-500/35 bg-slate-900/90 space-y-2.5">
@@ -418,77 +655,230 @@
       const RARITY_META = {
         common: { label: 'Звичайний', color: '#94a3b8', border: 'border-slate-500/50', bg: 'bg-slate-800/70', weight: 50 },
         rare: { label: 'Рідкісний', color: '#38bdf8', border: 'border-sky-400/60', bg: 'bg-sky-950/50', weight: 30 },
-        epic: { label: 'Епічний', color: '#e879f9', border: 'border-fuchsia-400/60', bg: 'bg-fuchsia-950/50', weight: 15 },
-        legendary: { label: 'Легендарний', color: '#facc15', border: 'border-amber-400/75', bg: 'bg-amber-950/45', weight: 5 }
+        epic: { label: 'Епічний', color: '#e879f9', border: 'border-fuchsia-400/60', bg: 'bg-fuchsia-950/50', weight: 16 },
+        legendary: { label: 'Легендарний', color: '#facc15', border: 'border-amber-400/75', bg: 'bg-amber-950/45', weight: 3 },
+        mythic: { label: 'Міфічний', color: '#ff3366', border: 'border-rose-500/80 shadow-[0_0_14px_rgba(255,51,102,0.35)]', bg: 'bg-gradient-to-br from-rose-950/75 to-fuchsia-950/60', weight: 1 }
       };
 
       const TOWER_TYPES = {
         laser: {
           id: 'laser', name: 'Лазер', icon: '💠', color: '#00f3ff', rarity: 'common', maxLevel: 4,
-          cost: 50, range: 2.8, damage: 20, fireRate: 2.2, projSpeed: 14, splash: 0, slow: 0, upgradeCostBase: 45
-        },
-        plasma: {
-          id: 'plasma', name: 'Плазма', icon: '🔮', color: '#ff00aa', rarity: 'common', maxLevel: 4,
-          cost: 90, range: 2.4, damage: 34, fireRate: 0.95, projSpeed: 8.5, splash: 1.25, slow: 0, upgradeCostBase: 75
+          cost: 50, range: 2.9, damage: 22, fireRate: 2.3, projSpeed: 15, splash: 0, slow: 0, upgradeCostBase: 40,
+          desc: 'Швидкий точковий лазер — дешевий та надійний захист на старті.'
         },
         pulse: {
           id: 'pulse', name: 'Імпульс', icon: '🟢', color: '#22ff88', rarity: 'common', maxLevel: 5,
-          cost: 60, range: 2.6, damage: 15, fireRate: 3.1, projSpeed: 16, splash: 0, slow: 0, upgradeCostBase: 50
+          cost: 65, range: 2.7, damage: 16, fireRate: 3.2, projSpeed: 16, splash: 0, slow: 0, upgradeCostBase: 50,
+          desc: 'Скорострільна гармата з високим темпом вогню по одній цілі.'
+        },
+        vulcan: {
+          id: 'vulcan', name: 'Вулкан', icon: '🌋', color: '#f97316', rarity: 'common', maxLevel: 5,
+          cost: 75, range: 2.6, damage: 14, fireRate: 4.0, projSpeed: 18, splash: 0, slow: 0, upgradeCostBase: 60,
+          desc: 'Ультра-швидкий кулемет для добивання швидких роїв і розвідників.'
+        },
+        plasma: {
+          id: 'plasma', name: 'Плазма', icon: '🔮', color: '#ff00aa', rarity: 'common', maxLevel: 4,
+          cost: 90, range: 2.5, damage: 36, fireRate: 1.0, projSpeed: 9, splash: 1.3, slow: 0, upgradeCostBase: 75,
+          desc: 'Вибухає по площі, ефективно знищує скупчення дрібних ворогів.'
+        },
+        farm: {
+          id: 'farm', name: 'Неон-Ферма', icon: '🌱', color: '#4ade80', rarity: 'common', maxLevel: 5,
+          isFarm: true, cost: 100, range: 0.7, damage: 0, fireRate: 0, projSpeed: 0, splash: 0, slow: 0,
+          incomeWave: 20, incomeTick: 3, upgradeCostBase: 85,
+          desc: 'Не атакує, але генерує енергію щохвилі та кожні 5с під час бою.'
         },
         cryo: {
           id: 'cryo', name: 'Кріо', icon: '❄️', color: '#38bdf8', rarity: 'rare', maxLevel: 3,
-          cost: 75, range: 2.5, damage: 10, fireRate: 1.4, projSpeed: 10, splash: 0.9, slow: 0.45, upgradeCostBase: 60
+          cost: 110, range: 2.6, damage: 12, fireRate: 1.45, projSpeed: 11, splash: 1.0, slow: 0.45, upgradeCostBase: 85,
+          desc: 'Заморожує ворогів по площі, сповільнюючи їхній рух на 45%.'
         },
-        sniper: {
-          id: 'sniper', name: 'Рейка', icon: '⚡', color: '#facc15', rarity: 'rare', maxLevel: 6,
-          cost: 120, range: 4.6, damage: 78, fireRate: 0.65, projSpeed: 22, splash: 0, slow: 0, upgradeCostBase: 95
+        prism: {
+          id: 'prism', name: 'Призма', icon: '🔷', color: '#e879f9', rarity: 'rare', maxLevel: 5,
+          cost: 135, range: 3.2, damage: 28, fireRate: 1.75, projSpeed: 16, splash: 0.8, slow: 0, upgradeCostBase: 100,
+          desc: 'Збалансований лазер із середньою дальністю та невеликим сплешем.'
         },
         tesla: {
           id: 'tesla', name: 'Тесла', icon: '🌩', color: '#818cf8', rarity: 'rare', maxLevel: 5,
-          cost: 110, range: 2.7, damage: 28, fireRate: 1.45, projSpeed: 13, splash: 1.35, slow: 0, upgradeCostBase: 85
+          cost: 155, range: 2.8, damage: 30, fireRate: 1.5, projSpeed: 14, splash: 1.4, slow: 0, upgradeCostBase: 115,
+          desc: 'Блискавичний розряд, що бʼє одразу по групі ворогів у радіусі.'
+        },
+        sniper: {
+          id: 'sniper', name: 'Рейка', icon: '⚡', color: '#facc15', rarity: 'rare', maxLevel: 6,
+          cost: 175, range: 4.8, damage: 82, fireRate: 0.7, projSpeed: 24, splash: 0, slow: 0, upgradeCostBase: 130,
+          desc: 'Далекобійна снайперка — пробиває броньованих ворогів через пів карти.'
         },
         venom: {
           id: 'venom', name: 'Токсин', icon: '🧪', color: '#a3e635', rarity: 'epic', maxLevel: 6,
-          cost: 105, range: 2.8, damage: 30, fireRate: 1.35, projSpeed: 11, splash: 1.1, slow: 0.35, upgradeCostBase: 85
+          cost: 210, range: 2.9, damage: 32, fireRate: 1.4, projSpeed: 12, splash: 1.15, slow: 0.35, upgradeCostBase: 155,
+          desc: 'Розпилює кислотну хмару — завдає AoE-шкоди і сповільнює на 35%.'
+        },
+        gravity: {
+          id: 'gravity', name: 'Гравітон', icon: '🌀', color: '#6366f1', rarity: 'epic', maxLevel: 6,
+          cost: 240, range: 3.1, damage: 40, fireRate: 1.25, projSpeed: 11, splash: 1.6, slow: 0.55, upgradeCostBase: 175,
+          desc: 'Гравітаційна пастка — сильний сплеш і 55% сповільнення натовпу.'
         },
         nova: {
           id: 'nova', name: 'Нова', icon: '☄️', color: '#fb923c', rarity: 'epic', maxLevel: 7,
-          cost: 140, range: 2.9, damage: 55, fireRate: 0.95, projSpeed: 9.5, splash: 1.75, slow: 0, upgradeCostBase: 110
+          cost: 265, range: 3.0, damage: 58, fireRate: 1.0, projSpeed: 10, splash: 1.8, slow: 0, upgradeCostBase: 190,
+          desc: 'Потужна плазмова гармата з величезним радіусом вибуху.'
+        },
+        photon: {
+          id: 'photon', name: 'Фотон', icon: '☀️', color: '#fde047', rarity: 'epic', maxLevel: 6,
+          cost: 290, range: 5.0, damage: 94, fireRate: 0.9, projSpeed: 25, splash: 0, slow: 0, upgradeCostBase: 210,
+          desc: 'Елітна далекобійна гармата з високою шкодою та швидким променем.'
+        },
+        reactor: {
+          id: 'reactor', name: 'Кібер-Реактор', icon: '🔋', color: '#22d3ee', rarity: 'epic', maxLevel: 6,
+          isFarm: true, cost: 320, range: 0.7, damage: 0, fireRate: 0, projSpeed: 0, splash: 0, slow: 0,
+          incomeWave: 46, incomeTick: 6, upgradeCostBase: 230,
+          desc: 'Потужна економічна станція: великий дохід щохвилі та кожні 5с.'
         },
         chrono: {
           id: 'chrono', name: 'Хроно', icon: '⏳', color: '#c084fc', rarity: 'legendary', maxLevel: 4,
-          cost: 160, range: 3.5, damage: 42, fireRate: 1.4, projSpeed: 13, splash: 1.4, slow: 0.65, upgradeCostBase: 125
+          cost: 360, range: 3.6, damage: 46, fireRate: 1.45, projSpeed: 14, splash: 1.45, slow: 0.65, upgradeCostBase: 255,
+          desc: 'Найсильніше сповільнення у грі (65%) по площі — зупиняє навіть босів.'
+        },
+        quantum: {
+          id: 'quantum', name: 'Квантум', icon: '⚛️', color: '#2dd4bf', rarity: 'legendary', maxLevel: 7,
+          cost: 410, range: 3.9, damage: 78, fireRate: 1.7, projSpeed: 17, splash: 1.5, slow: 0.3, upgradeCostBase: 290,
+          desc: 'Універсальний контроль: швидкий AoE-вогонь плюс 30% сповільнення.'
         },
         omega: {
           id: 'omega', name: 'Омега', icon: '🔥', color: '#ff2a55', rarity: 'legendary', maxLevel: 8,
-          cost: 200, range: 4.0, damage: 95, fireRate: 1.3, projSpeed: 18, splash: 1.3, slow: 0, upgradeCostBase: 150
+          cost: 460, range: 4.1, damage: 105, fireRate: 1.35, projSpeed: 19, splash: 1.35, slow: 0, upgradeCostBase: 325,
+          desc: 'Легендарний винищувач із нищівною шкодою та широким вибухом.'
+        },
+        eclipse: {
+          id: 'eclipse', name: 'Затемнення', icon: '🌑', color: '#f43f5e', rarity: 'legendary', maxLevel: 9,
+          cost: 520, range: 4.4, damage: 138, fireRate: 1.25, projSpeed: 21, splash: 1.65, slow: 0.4, upgradeCostBase: 365,
+          desc: 'Темний промінь для пізніх хвиль: висока шкода, сплеш і 40% контроль.'
+        },
+        singularity: {
+          id: 'singularity', name: 'Сингулярність', icon: '🕳️', color: '#ff0066', rarity: 'mythic', maxLevel: 10,
+          cost: 650, range: 4.3, damage: 165, fireRate: 1.55, projSpeed: 17, splash: 1.85, slow: 0.6, upgradeCostBase: 440,
+          desc: 'Міфічна чорна діра — величезний радіус, 60% сповільнення та шалений DPS.'
+        },
+        hyperion: {
+          id: 'hyperion', name: 'Гіперіон', icon: '🌟', color: '#00ffcc', rarity: 'mythic', maxLevel: 10,
+          cost: 780, range: 5.3, damage: 255, fireRate: 1.4, projSpeed: 28, splash: 1.25, slow: 0, upgradeCostBase: 520,
+          desc: 'Абсолютна міфічна зброя: бʼє майже по всій карті з руйнівною силою.'
+        },
+        pulsar: {
+          id: 'pulsar', name: 'Пульсар', icon: '🪐', color: '#38bdf8', rarity: 'rare', maxLevel: 6, cosmicOnly: true,
+          cost: 165, range: 3.4, damage: 42, fireRate: 2.1, projSpeed: 18, splash: 0.9, slow: 0, upgradeCostBase: 120,
+          desc: 'Космічний випромінювач з кейса: швидкі зоряні імпульси зі сплешем.'
+        },
+        quasar: {
+          id: 'quasar', name: 'Квазар', icon: '🌌', color: '#d946ef', rarity: 'legendary', maxLevel: 8, cosmicOnly: true,
+          cost: 420, range: 4.5, damage: 130, fireRate: 1.5, projSpeed: 22, splash: 1.6, slow: 0.35, upgradeCostBase: 295,
+          desc: 'Надяскраве галактичне ядро: потужний промінь, сплеш і 35% сповільнення.'
+        },
+        voidlord: {
+          id: 'voidlord', name: 'Володар Безодні', icon: '🕳️', color: '#a855f7', rarity: 'mythic', maxLevel: 10, cosmicOnly: true,
+          cost: 740, range: 4.9, damage: 230, fireRate: 1.65, projSpeed: 24, splash: 2.0, slow: 0.65, upgradeCostBase: 490,
+          desc: 'Ексклюзив Космічного Кейса: затягує ворогів у чорну діру (-65% швидкості) та знищує все навколо.'
+        },
+        archon: {
+          id: 'archon', name: 'Хроно-Архонт', icon: '👑', color: '#facc15', rarity: 'mythic', maxLevel: 10, cosmicOnly: true,
+          cost: 680, range: 4.8, damage: 220, fireRate: 1.6, projSpeed: 24, splash: 1.75, slow: 0.55, upgradeCostBase: 460,
+          desc: 'Ексклюзив 20-го рівня Батл Пасу: неон-король зі сплешем і 55% контролем часу.'
+        },
+        spark: {
+          id: 'spark', name: 'Іскра', icon: '✨', color: '#67e8f9', rarity: 'common', maxLevel: 5,
+          cost: 55, range: 2.5, damage: 19, fireRate: 2.7, projSpeed: 17, splash: 0, slow: 0, upgradeCostBase: 45,
+          desc: 'Компактний розрядник — швидко збиває перші хвилі розвідників.'
+        },
+        magnetar: {
+          id: 'magnetar', name: 'Магнетар', icon: '🧲', color: '#60a5fa', rarity: 'rare', maxLevel: 5,
+          cost: 125, range: 3.1, damage: 24, fireRate: 1.4, projSpeed: 13, splash: 1.2, slow: 0.4, upgradeCostBase: 95,
+          desc: 'Магнітне поле бʼє по площі та гальмує ворогів на 40%.'
+        },
+        valkyrie: {
+          id: 'valkyrie', name: 'Валькірія', icon: '⚔️', color: '#f472b6', rarity: 'epic', maxLevel: 7,
+          cost: 250, range: 3.8, damage: 74, fireRate: 1.3, projSpeed: 20, splash: 1.1, slow: 0, upgradeCostBase: 185,
+          desc: 'Штурмовий промінь високої точності зі сплешем проти броньованих цілей.'
+        },
+        supernova: {
+          id: 'supernova', name: 'Супернова', icon: '💥', color: '#fb7185', rarity: 'legendary', maxLevel: 8,
+          cost: 490, range: 4.2, damage: 145, fireRate: 1.15, projSpeed: 16, splash: 2.0, slow: 0.25, upgradeCostBase: 345,
+          desc: 'Величезний термоядерний вибух, що накриває одразу кілька поворотів маршруту.'
+        },
+        celestial: {
+          id: 'celestial', name: 'Целестіал', icon: '🌠', color: '#38bdf8', rarity: 'mythic', maxLevel: 10,
+          cost: 850, range: 5.5, damage: 290, fireRate: 1.5, projSpeed: 30, splash: 1.6, slow: 0.5, upgradeCostBase: 560,
+          desc: 'Небесна міфічна артилерія: максимальна дальність, шалений урон і 50% сповільнення.'
         }
       };
 
       const ENEMY_TYPES = {
-        scout: { name: 'Розвідник', color: '#22ff88', hp: 52, speed: 2.55, reward: 9, radius: 0.24, shape: 'triangle' },
-        drone: { name: 'Дрон', color: '#ff8800', hp: 105, speed: 1.78, reward: 12, radius: 0.28, shape: 'hex' },
-        swarm: { name: 'Рій', color: '#c084fc', hp: 36, speed: 3.0, reward: 6, radius: 0.19, shape: 'circle' },
-        tank: { name: 'Танк', color: '#ff2a55', hp: 295, speed: 1.05, reward: 22, radius: 0.34, shape: 'square' },
-        boss: { name: 'Неон-Бос', color: '#ff0055', hp: 1250, speed: 0.82, reward: 85, radius: 0.42, shape: 'boss' }
+        scout: { name: 'Розвідник', color: '#22ff88', hp: 54, speed: 2.6, reward: 8, radius: 0.24, shape: 'triangle' },
+        drone: { name: 'Дрон', color: '#ff8800', hp: 112, speed: 1.82, reward: 11, radius: 0.28, shape: 'hex' },
+        swarm: { name: 'Рій', color: '#c084fc', hp: 38, speed: 3.05, reward: 5, radius: 0.19, shape: 'circle' },
+        sprinter: { name: 'Спринтер', color: '#fde047', hp: 62, speed: 3.9, reward: 10, radius: 0.21, shape: 'arrow' },
+        phantom: { name: 'Фантом', color: '#38bdf8', hp: 74, speed: 3.25, reward: 11, radius: 0.23, shape: 'diamond' },
+        regen: { name: 'Регенератор', color: '#4ade80', hp: 195, speed: 1.55, reward: 17, radius: 0.29, shape: 'cross', regenRate: 0.04 },
+        vampire: { name: 'Неон-Вампір', color: '#10b981', hp: 225, speed: 2.0, reward: 20, radius: 0.28, shape: 'hex', regenRate: 0.065 },
+        shielder: { name: 'Щитоносець', color: '#06b6d4', hp: 275, speed: 1.4, reward: 22, radius: 0.32, shape: 'shield' },
+        splitter: { name: 'Дільник', color: '#ec4899', hp: 290, speed: 1.65, reward: 24, radius: 0.31, shape: 'star', splitType: 'swarm', splitCount: 2 },
+        tank: { name: 'Танк', color: '#ff2a55', hp: 315, speed: 1.05, reward: 20, radius: 0.34, shape: 'square' },
+        carrier: { name: 'Авіаносець', color: '#a855f7', hp: 440, speed: 1.15, reward: 32, radius: 0.36, shape: 'carrier', splitType: 'drone', splitCount: 2 },
+        juggernaut: { name: 'Джаггернаут', color: '#f97316', hp: 520, speed: 0.9, reward: 28, radius: 0.37, shape: 'octagon' },
+        boss: { name: 'Неон-Бос', color: '#ff0055', hp: 1380, speed: 0.84, reward: 75, radius: 0.42, shape: 'boss' },
+        titan: { name: 'Титановий Бос', color: '#e11d48', hp: 2700, speed: 0.72, reward: 115, radius: 0.45, shape: 'boss' },
+        overlord: { name: 'Оверлорд', color: '#c026d3', hp: 4400, speed: 0.65, reward: 175, radius: 0.48, shape: 'boss' }
       };
 
       const LEVELS = [
-        { id: 1, name: 'Неоновий вхід', waves: 8, startEnergy: 150, startLives: 18, path: [[0,2],[3,2],[3,6],[8,6],[8,2],[11,2]] },
-        { id: 2, name: 'Кібер-петля', waves: 10, startEnergy: 165, startLives: 18, path: [[0,1],[9,1],[9,4],[2,4],[2,7],[11,7]] },
-        { id: 3, name: 'Матриця', waves: 12, startEnergy: 180, startLives: 16, path: [[0,4],[2,4],[2,1],[5,1],[5,7],[8,7],[8,2],[11,2]] },
-        { id: 4, name: 'Спіраль ядра', waves: 14, startEnergy: 200, startLives: 16, path: [[0,1],[10,1],[10,7],[1,7],[1,3],[7,3],[7,5],[4,5]] },
-        { id: 5, name: 'Синтез-бос', waves: 16, startEnergy: 220, startLives: 15, path: [[0,7],[2,7],[2,1],[4,1],[4,7],[6,7],[6,1],[9,1],[9,5],[11,5]] },
-        { id: 6, name: 'Сектор Зеро', waves: 18, startEnergy: 240, startLives: 15, path: [[0,0],[5,0],[5,4],[1,4],[1,8],[9,8],[9,2],[11,2]] },
-        { id: 7, name: 'Лабіринт даних', waves: 20, startEnergy: 255, startLives: 14, path: [[0,6],[3,6],[3,2],[6,2],[6,6],[9,6],[9,1],[11,1]] },
-        { id: 8, name: 'Гіпер-вузол', waves: 22, startEnergy: 270, startLives: 14, path: [[0,4],[4,4],[4,1],[8,1],[8,7],[3,7],[3,5],[11,5]] },
-        { id: 9, name: 'Цитадель', waves: 25, startEnergy: 290, startLives: 12, path: [[0,1],[2,1],[2,7],[5,7],[5,1],[7,1],[7,7],[10,7],[10,3],[11,3]] },
-        { id: 10, name: 'Омега-Прорив', waves: 28, startEnergy: 310, startLives: 12, path: [[0,8],[1,8],[1,1],[4,1],[4,8],[7,8],[7,1],[10,1],[10,8],[11,8]] },
-        { id: 11, name: 'Неоновий шторм', waves: 32, startEnergy: 330, startLives: 12, path: [[0,0],[11,0],[11,3],[2,3],[2,6],[10,6],[10,8],[0,8]] },
-        { id: 12, name: 'Квантовий розлом', waves: 35, startEnergy: 350, startLives: 10, path: [[0,4],[2,4],[2,0],[5,0],[5,8],[8,8],[8,0],[11,0]] },
-        { id: 13, name: 'Сингулярність', waves: 38, startEnergy: 370, startLives: 10, path: [[0,2],[8,2],[8,0],[10,0],[10,7],[1,7],[1,5],[6,5]] },
-        { id: 14, name: 'Чорна діра', waves: 42, startEnergy: 390, startLives: 10, path: [[0,1],[3,1],[3,8],[6,8],[6,2],[9,2],[9,7],[11,7]] },
-        { id: 15, name: 'Фінал: Абсолют', waves: 50, startEnergy: 420, startLives: 10, path: [[0,7],[1,7],[1,1],[3,1],[3,7],[5,7],[5,1],[8,1],[8,7],[11,7]] }
+        { id: 1, name: 'Неоновий вхід', waves: 5, startEnergy: 100, startLives: 25, path: [[0,2],[3,2],[3,6],[8,6],[8,2],[11,2]] },
+        { id: 2, name: 'Кібер-петля', waves: 7, startEnergy: 100, startLives: 22, path: [[0,1],[9,1],[9,4],[2,4],[2,7],[11,7]] },
+        { id: 3, name: 'Матриця', waves: 9, startEnergy: 100, startLives: 20, path: [[0,4],[2,4],[2,1],[5,1],[5,7],[8,7],[8,2],[11,2]] },
+        { id: 4, name: 'Спіраль ядра', waves: 12, startEnergy: 100, startLives: 18, path: [[0,1],[10,1],[10,7],[1,7],[1,3],[7,3],[7,5],[4,5]] },
+        { id: 5, name: 'Синтез-бос', waves: 14, startEnergy: 100, startLives: 16, path: [[0,7],[2,7],[2,1],[4,1],[4,7],[6,7],[6,1],[9,1],[9,5],[11,5]] },
+        { id: 6, name: 'Сектор Зеро', waves: 16, startEnergy: 100, startLives: 16, path: [[0,0],[5,0],[5,4],[1,4],[1,8],[9,8],[9,2],[11,2]] },
+        { id: 7, name: 'Лабіринт даних', waves: 18, startEnergy: 100, startLives: 15, path: [[0,6],[3,6],[3,2],[6,2],[6,6],[9,6],[9,1],[11,1]] },
+        { id: 8, name: 'Гіпер-вузол', waves: 20, startEnergy: 100, startLives: 15, path: [[0,4],[4,4],[4,1],[8,1],[8,7],[3,7],[3,5],[11,5]] },
+        { id: 9, name: 'Цитадель', waves: 22, startEnergy: 100, startLives: 14, path: [[0,1],[2,1],[2,7],[5,7],[5,1],[7,1],[7,7],[10,7],[10,3],[11,3]] },
+        { id: 10, name: 'Омега-Прорив', waves: 24, startEnergy: 100, startLives: 14, path: [[0,8],[1,8],[1,1],[4,1],[4,8],[7,8],[7,1],[10,1],[10,8],[11,8]] },
+        { id: 11, name: 'Неоновий шторм', waves: 26, startEnergy: 200, startLives: 13, path: [[0,0],[11,0],[11,3],[2,3],[2,6],[10,6],[10,8],[0,8]] },
+        { id: 12, name: 'Квантовий розлом', waves: 28, startEnergy: 200, startLives: 13, path: [[0,4],[2,4],[2,0],[5,0],[5,8],[8,8],[8,0],[11,0]] },
+        { id: 13, name: 'Сингулярність', waves: 30, startEnergy: 200, startLives: 12, path: [[0,2],[8,2],[8,0],[10,0],[10,7],[1,7],[1,5],[6,5]] },
+        { id: 14, name: 'Чорна діра', waves: 32, startEnergy: 200, startLives: 12, path: [[0,1],[3,1],[3,8],[6,8],[6,2],[9,2],[9,7],[11,7]] },
+        { id: 15, name: 'Абсолют', waves: 34, startEnergy: 200, startLives: 12, path: [[0,7],[1,7],[1,1],[3,1],[3,7],[5,7],[5,1],[8,1],[8,7],[11,7]] },
+        { id: 16, name: 'Кібер-фортеця', waves: 36, startEnergy: 200, startLives: 12, path: [[0,0],[3,0],[3,5],[0,5],[0,8],[7,8],[7,2],[11,2]] },
+        { id: 17, name: 'Неоновий лабіринт', waves: 40, startEnergy: 200, startLives: 11, path: [[0,3],[5,3],[5,0],[9,0],[9,8],[3,8],[3,6],[11,6]] },
+        { id: 18, name: 'Ядро системи', waves: 44, startEnergy: 200, startLives: 11, path: [[0,8],[2,8],[2,2],[6,2],[6,6],[10,6],[10,1],[11,1]] },
+        { id: 19, name: 'Пекло даних', waves: 48, startEnergy: 200, startLives: 10, path: [[0,1],[11,1],[11,4],[1,4],[1,7],[10,7],[10,8],[11,8]] },
+        { id: 20, name: 'Апокаліпсис: Омега', waves: 55, startEnergy: 200, startLives: 10, path: [[0,7],[2,7],[2,1],[4,1],[4,7],[7,7],[7,1],[9,1],[9,7],[11,7]] },
+        { id: 21, name: 'Термінал Х', waves: 56, startEnergy: 300, startLives: 10, path: [[0, 1], [10, 1], [10, 4], [2, 4], [2, 7], [11, 7]] },
+        { id: 22, name: 'Кібер-безодня', waves: 58, startEnergy: 300, startLives: 10, path: [[0, 7], [4, 7], [4, 2], [8, 2], [8, 6], [11, 6]] },
+        { id: 23, name: 'Імпульсний розлом', waves: 60, startEnergy: 300, startLives: 10, path: [[0, 4], [3, 4], [3, 1], [7, 1], [7, 7], [11, 7]] },
+        { id: 24, name: 'Сектор Тінь', waves: 62, startEnergy: 300, startLives: 10, path: [[0, 0], [4, 0], [4, 5], [1, 5], [1, 8], [9, 8], [9, 3], [11, 3]] },
+        { id: 25, name: 'Нейро-шторм', waves: 64, startEnergy: 300, startLives: 9, path: [[0, 6], [2, 6], [2, 1], [5, 1], [5, 7], [8, 7], [8, 2], [11, 2]] },
+        { id: 26, name: 'Протокол Змія', waves: 65, startEnergy: 300, startLives: 9, path: [[0, 1], [11, 1], [11, 3], [1, 3], [1, 5], [11, 5], [11, 7], [0, 7]] },
+        { id: 27, name: 'Хроно-петля', waves: 66, startEnergy: 300, startLives: 9, path: [[0, 2], [8, 2], [8, 6], [3, 6], [3, 4], [11, 4]] },
+        { id: 28, name: 'Дезінтегратор', waves: 68, startEnergy: 300, startLives: 9, path: [[0, 8], [3, 8], [3, 1], [6, 1], [6, 7], [9, 7], [9, 1], [11, 1]] },
+        { id: 29, name: 'Плазмовий рів', waves: 70, startEnergy: 300, startLives: 9, path: [[0, 3], [5, 3], [5, 7], [1, 7], [1, 1], [9, 1], [9, 5], [11, 5]] },
+        { id: 30, name: 'Титаніум-30', waves: 72, startEnergy: 300, startLives: 8, path: [[0, 0], [2, 0], [2, 8], [5, 8], [5, 0], [8, 0], [8, 8], [11, 8]] },
+        { id: 31, name: 'Фантомна мережа', waves: 73, startEnergy: 400, startLives: 8, path: [[0, 5], [4, 5], [4, 1], [9, 1], [9, 7], [2, 7], [2, 3], [11, 3]] },
+        { id: 32, name: 'Вихор даних', waves: 74, startEnergy: 400, startLives: 8, path: [[0, 1], [9, 1], [9, 7], [1, 7], [1, 3], [7, 3], [7, 5], [11, 5]] },
+        { id: 33, name: 'Критичний збій', waves: 75, startEnergy: 400, startLives: 8, path: [[0, 7], [3, 7], [3, 2], [6, 2], [6, 6], [10, 6], [10, 1], [11, 1]] },
+        { id: 34, name: 'Гіпер-матриця', waves: 76, startEnergy: 400, startLives: 8, path: [[0, 2], [2, 2], [2, 6], [5, 6], [5, 1], [8, 1], [8, 7], [11, 7]] },
+        { id: 35, name: 'Бос-кластер', waves: 78, startEnergy: 400, startLives: 7, path: [[0, 4], [6, 4], [6, 1], [10, 1], [10, 7], [2, 7], [2, 2], [11, 2]] },
+        { id: 36, name: 'Темний каскад', waves: 79, startEnergy: 400, startLives: 7, path: [[0, 0], [6, 0], [6, 4], [2, 4], [2, 8], [9, 8], [9, 2], [11, 2]] },
+        { id: 37, name: 'Синтез-пекло', waves: 80, startEnergy: 400, startLives: 7, path: [[0, 8], [5, 8], [5, 2], [1, 2], [1, 5], [8, 5], [8, 1], [11, 1]] },
+        { id: 38, name: 'Квантова пастка', waves: 82, startEnergy: 400, startLives: 7, path: [[0, 3], [4, 3], [4, 7], [8, 7], [8, 1], [2, 1], [2, 5], [11, 5]] },
+        { id: 39, name: 'Овердрайв', waves: 83, startEnergy: 400, startLives: 7, path: [[0, 6], [3, 6], [3, 1], [7, 1], [7, 7], [10, 7], [10, 3], [11, 3]] },
+        { id: 40, name: 'Колапс ядра', waves: 85, startEnergy: 400, startLives: 6, path: [[0, 1], [3, 1], [3, 7], [6, 7], [6, 1], [9, 1], [9, 7], [11, 7]] },
+        { id: 41, name: 'Астральний шлюз', waves: 86, startEnergy: 500, startLives: 6, path: [[0, 4], [2, 4], [2, 8], [7, 8], [7, 2], [4, 2], [4, 6], [11, 6]] },
+        { id: 42, name: 'Електро-армагедон', waves: 88, startEnergy: 500, startLives: 6, path: [[0, 0], [10, 0], [10, 3], [2, 3], [2, 6], [10, 6], [10, 8], [11, 8]] },
+        { id: 43, name: 'Нульова точка', waves: 90, startEnergy: 500, startLives: 6, path: [[0, 7], [6, 7], [6, 2], [2, 2], [2, 5], [9, 5], [9, 1], [11, 1]] },
+        { id: 44, name: 'Супернова', waves: 91, startEnergy: 500, startLives: 6, path: [[0, 2], [5, 2], [5, 7], [1, 7], [1, 4], [8, 4], [8, 1], [11, 1]] },
+        { id: 45, name: 'Безодня Омега', waves: 93, startEnergy: 500, startLives: 5, path: [[0, 8], [2, 8], [2, 1], [5, 1], [5, 7], [8, 7], [8, 2], [11, 2]] },
+        { id: 46, name: 'Хронос-Фінал', waves: 94, startEnergy: 500, startLives: 5, path: [[0, 1], [7, 1], [7, 6], [2, 6], [2, 3], [10, 3], [10, 8], [11, 8]] },
+        { id: 47, name: 'Ультра-розлом', waves: 96, startEnergy: 500, startLives: 5, path: [[0, 5], [3, 5], [3, 1], [8, 1], [8, 7], [4, 7], [4, 3], [11, 3]] },
+        { id: 48, name: 'Вічний шторм', waves: 97, startEnergy: 500, startLives: 5, path: [[0, 0], [4, 0], [4, 7], [1, 7], [1, 3], [9, 3], [9, 6], [11, 6]] },
+        { id: 49, name: 'Трон Титана', waves: 99, startEnergy: 500, startLives: 5, path: [[0, 7], [2, 7], [2, 2], [6, 2], [6, 6], [9, 6], [9, 1], [11, 1]] },
+        { id: 50, name: 'Абсолютний Кінець', waves: 100, startEnergy: 500, startLives: 5, path: [[0, 4], [3, 4], [3, 1], [6, 1], [6, 7], [9, 7], [9, 2], [11, 2]] }
       ];
 
       const ENDLESS_PATH = [[0,2],[3,2],[3,7],[6,7],[6,1],[9,1],[9,6],[11,6]];
@@ -516,7 +906,7 @@
             osc.connect(gain);
             gain.connect(this.ctx.destination);
 
-            if (type === 'laser' || type === 'pulse') {
+            if (type === 'laser' || type === 'pulse' || type === 'vulcan') {
               osc.type = 'triangle';
               osc.frequency.setValueAtTime(760, now);
               osc.frequency.exponentialRampToValueAtTime(220, now + 0.06);
@@ -524,7 +914,7 @@
               gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
               osc.start(now);
               osc.stop(now + 0.065);
-            } else if (type === 'plasma' || type === 'nova' || type === 'omega') {
+            } else if (type === 'plasma' || type === 'nova' || type === 'omega' || type === 'eclipse') {
               osc.type = 'sawtooth';
               osc.frequency.setValueAtTime(240, now);
               osc.frequency.exponentialRampToValueAtTime(70, now + 0.14);
@@ -532,7 +922,7 @@
               gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
               osc.start(now);
               osc.stop(now + 0.15);
-            } else if (type === 'cryo' || type === 'chrono' || type === 'venom') {
+            } else if (type === 'cryo' || type === 'chrono' || type === 'venom' || type === 'gravity' || type === 'quantum' || type === 'singularity') {
               osc.type = 'sine';
               osc.frequency.setValueAtTime(980, now);
               osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
@@ -540,7 +930,7 @@
               gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
               osc.start(now);
               osc.stop(now + 0.1);
-            } else if (type === 'sniper' || type === 'tesla') {
+            } else if (type === 'sniper' || type === 'tesla' || type === 'prism' || type === 'photon' || type === 'hyperion') {
               osc.type = 'square';
               osc.frequency.setValueAtTime(1100, now);
               osc.frequency.exponentialRampToValueAtTime(140, now + 0.11);
@@ -586,12 +976,96 @@
           completedLevels: [],
           endlessBest: 0,
           crystals: 100,
+          coins: 0,
+          bpXp: 0,
+          bpClaimed: [],
+          bossRushWins: 0,
+          dailyQuests: null,
           ownedUnits: { laser: 1, plasma: 1, cryo: 1, sniper: 1 },
-          deck: ['laser', 'plasma', 'cryo', 'sniper']
+          deck: ['laser', 'plasma', 'cryo', 'sniper'],
+          usedCodes: []
         };
       }
 
       const ACCOUNTS_KEY = 'neon_td_accounts_v1';
+      const SETTINGS_KEY = 'neon_td_settings_v1';
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') return { lang: p.lang || 'uk', graphics: p.graphics || 'high' };
+          }
+        } catch (_) {}
+        return { lang: 'uk', graphics: 'high' };
+      }
+
+      function saveSettings() {
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (_) {}
+      }
+
+      const settings = loadSettings();
+
+      const I18N = {
+        uk: {
+          menu: 'Рівні', units: 'Юніти', auto: 'Авто', start: 'Старт', nextWave: 'Хвиля', waveActive: 'Хвиля',
+          tab_arenas: '🗺 Арени', tab_summon: '✨ Саммон', tab_units: '🛡 Юніти', tab_quests: '📜 Квести',
+          tab_shop: '🛒 Магазин', tab_pass: '🎫 Пасс', tab_leaders: '🏆 Лідери', tab_account: '👤 Акаунт', tab_settings: '⚙️ Налашт.',
+          setLangTitle: '🌐 Мова інтерфейсу', setGfxTitle: '🎨 Якість графіки',
+          gfxLow: 'Низька', gfxMed: 'Середня', gfxHigh: 'Висока',
+          setGfxHint: 'Низька графіка вимикає світіння (shadowBlur) і зменшує кількість частинок для максимального FPS на телефоні.',
+          questsTitle: '📜 Щоденні квести (5 на день)', questsSub: 'Кожен квест дає +10💎 та +50 <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg> Чорних Дір',
+          today: 'Сьогодні', claim: 'Забрати', claimed: 'Отримано',
+          shopTitle: '<svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg> Чорні Діри (Космічна валюта)', shopSub: 'Виконуй щоденні квести та відкривай кейси!',
+          caseBasicTitle: '📦 Неон-Кейс', caseBasicBtn: 'Відкрити · 100🪙',
+          caseEliteTitle: '🌟 Елітний Кейс', caseEliteBtn: 'Відкрити · 250🪙',
+          q_kills: 'Знищити 40 ворогів', q_waves: 'Пройти 5 хвиль', q_builds: 'Поставити або покращити 10 веж',
+          q_emp: 'Використати ⚡ EMP 3 рази', q_games: 'Завершити 1 бій (з юнітом)'
+        },
+        en: {
+          menu: 'Levels', units: 'Units', auto: 'Auto', start: 'Start', nextWave: 'Wave', waveActive: 'Wave',
+          tab_arenas: '🗺 Arenas', tab_summon: '✨ Summon', tab_units: '🛡 Units', tab_quests: '📜 Quests',
+          tab_shop: '🛒 Shop', tab_pass: '🎫 Pass', tab_leaders: '🏆 Leaders', tab_account: '👤 Account', tab_settings: '⚙️ Settings',
+          setLangTitle: '🌐 Interface Language', setGfxTitle: '🎨 Graphics Quality',
+          gfxLow: 'Low', gfxMed: 'Medium', gfxHigh: 'High',
+          setGfxHint: 'Low graphics disables glow (shadowBlur) and reduces particles for maximum mobile FPS.',
+          questsTitle: '📜 Daily Quests (5 per day)', questsSub: 'Each quest gives +10💎 and +50 <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg> Black Holes',
+          today: 'Today', claim: 'Claim', claimed: 'Claimed',
+          shopTitle: '<svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg> Black Holes (Cosmic Currency)', shopSub: 'Complete daily quests and open cosmic cases!',
+          caseBasicTitle: '🌌 Cosmic Void Case', caseBasicBtn: 'Open · 100🪙',
+          caseEliteTitle: '🌟 Elite Case', caseEliteBtn: 'Open · 250🪙',
+          q_kills: 'Destroy 40 enemies', q_waves: 'Clear 5 waves', q_builds: 'Build or upgrade 10 towers',
+          q_emp: 'Use ⚡ EMP 3 times', q_games: 'Finish 1 battle (with a unit)'
+        },
+        es: {
+          menu: 'Niveles', units: 'Unidades', auto: 'Auto', start: 'Iniciar', nextWave: 'Oleada', waveActive: 'Oleada',
+          tab_arenas: '🗺 Arenas', tab_summon: '✨ Invocar', tab_units: '🛡 Unidades', tab_quests: '📜 Misiones',
+          tab_shop: '🛒 Tienda', tab_pass: '🎫 Pase', tab_leaders: '🏆 Ranking', tab_account: '👤 Cuenta', tab_settings: '⚙️ Ajustes',
+          setLangTitle: '🌐 Idioma de la interfaz', setGfxTitle: '🎨 Calidad gráfica',
+          gfxLow: 'Baja', gfxMed: 'Media', gfxHigh: 'Alta',
+          setGfxHint: 'Gráficos bajos desactiva el brillo (shadowBlur) y reduce partículas para máximo FPS.',
+          questsTitle: '📜 Misiones Diarias (5 al día)', questsSub: 'Cada misión da +10💎 y +50 <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg> Agujeros Negros',
+          today: 'Hoy', claim: 'Reclamar', claimed: 'Reclamado',
+          shopTitle: '<svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg> Agujeros Negros (Moneda Cósmica)', shopSub: '¡Completa misiones diarias y abre cajas!',
+          caseBasicTitle: '🌌 Caja Cósmica del Vacío', caseBasicBtn: 'Abrir · 100🪙',
+          caseEliteTitle: '🌟 Caja Élite', caseEliteBtn: 'Abrir · 250🪙',
+          q_kills: 'Destruir 40 enemigos', q_waves: 'Superar 5 oleadas', q_builds: 'Construir o mejorar 10 torres',
+          q_emp: 'Usar ⚡ EMP 3 veces', q_games: 'Terminar 1 batalla (con unidad)'
+        }
+      };
+
+      function tr(key) {
+        const dict = I18N[settings.lang] || I18N.uk;
+        return dict[key] || I18N.uk[key] || key;
+      }
+
+      function getShadowBlur(val) {
+        if (settings.graphics === 'low') return 0;
+        if (settings.graphics === 'medium') return Math.round(val * 0.4);
+        return val;
+      }
+      const FIREBASE_DB_URL = 'https://neon-defense-8cab6-default-rtdb.europe-west1.firebasedatabase.app';
 
       function loadAccountStore() {
         try {
@@ -619,19 +1093,31 @@
       let accountStore = loadAccountStore();
 
       function getActiveProgress() {
-        if (accountStore.activeUser && accountStore.accounts[accountStore.activeUser]) {
-          return { ...defaultProgress(), ...accountStore.accounts[accountStore.activeUser].progress };
+        const raw = (accountStore.activeUser && accountStore.accounts[accountStore.activeUser])
+          ? accountStore.accounts[accountStore.activeUser].progress
+          : (accountStore.guest || {});
+        const merged = { ...defaultProgress(), ...raw };
+        merged.ownedUnits = { ...defaultProgress().ownedUnits, ...(merged.ownedUnits || {}) };
+        const validDeck = (merged.deck || []).filter(id => TOWER_TYPES[id]);
+        const uniqueDeck = [...new Set(validDeck)];
+        for (const fallback of Object.keys(merged.ownedUnits)) {
+          if (uniqueDeck.length >= 4) break;
+          if (!uniqueDeck.includes(fallback) && TOWER_TYPES[fallback]) uniqueDeck.push(fallback);
         }
-        return { ...defaultProgress(), ...(accountStore.guest || {}) };
+        merged.deck = uniqueDeck.slice(0, 4);
+        return merged;
       }
 
       function saveProgress(data) {
         if (accountStore.activeUser && accountStore.accounts[accountStore.activeUser]) {
           accountStore.accounts[accountStore.activeUser].progress = data;
+          accountStore.accounts[accountStore.activeUser].updatedAt = Date.now();
+          saveAccountStore(accountStore);
+          syncAccountToFirebase(accountStore.activeUser);
         } else {
           accountStore.guest = data;
+          saveAccountStore(accountStore);
         }
-        saveAccountStore(accountStore);
       }
 
       let progress = getActiveProgress();
@@ -658,11 +1144,14 @@
         enemies: [],
         projectiles: [],
         particles: [],
+        beams: [],
+        rings: [],
         floatingTexts: [],
         spawnQueue: [],
         spawnTimer: 0,
         waveActive: false,
         autoSkipTimer: 0,
+        placedAnyTower: false,
         empCooldown: 0,
         empFlash: 0,
         time: 0
@@ -678,6 +1167,31 @@
       const energyText = document.getElementById('energyText');
       const crystalsText = document.getElementById('crystalsText');
       const modalCrystalsText = document.getElementById('modalCrystalsText');
+      const modalCoinsText = document.getElementById('modalCoinsText');
+      const coinsHudBtn = document.getElementById('coinsHudBtn');
+      const coinsHudText = document.getElementById('coinsHudText');
+      const settingsHudBtn = document.getElementById('settingsHudBtn');
+      const tabQuests = document.getElementById('tabQuests');
+      const tabShop = document.getElementById('tabShop');
+      const tabSettings = document.getElementById('tabSettings');
+      const questsList = document.getElementById('questsList');
+      const shopCoinsText = document.getElementById('shopCoinsText');
+      const buyCosmic1Btn = document.getElementById('buyCosmic1Btn');
+      const buyCosmic3Btn = document.getElementById('buyCosmic3Btn');
+      const buyCosmic10Btn = document.getElementById('buyCosmic10Btn');
+      const cosmicFeaturedGrid = document.getElementById('cosmicFeaturedGrid');
+      const shopInspector = document.getElementById('shopInspector');
+      const summonBannerList = document.getElementById('summonBannerList');
+      const summonTimerText = document.getElementById('summonTimerText');
+      const summonInspector = document.getElementById('summonInspector');
+      const subTabDeckBtn = document.getElementById('subTabDeckBtn');
+      const subTabIndexBtn = document.getElementById('subTabIndexBtn');
+      const unitsDeckSection = document.getElementById('unitsDeckSection');
+      const unitsIndexSection = document.getElementById('unitsIndexSection');
+      const unitsIndexGrid = document.getElementById('unitsIndexGrid');
+      const indexCountText = document.getElementById('indexCountText');
+      const shopResultBox = document.getElementById('shopResultBox');
+      const shopResultCard = document.getElementById('shopResultCard');
       const waveBtn = document.getElementById('waveBtn');
       const autoSkipBtn = document.getElementById('autoSkipBtn');
       const soundBtn = document.getElementById('soundBtn');
@@ -713,6 +1227,13 @@
       const levelsGrid = document.getElementById('levelsGrid');
       const startEndlessBtn = document.getElementById('startEndlessBtn');
       const endlessBestText = document.getElementById('endlessBestText');
+      const startBossRushBtn = document.getElementById('startBossRushBtn');
+      const bossRushWinsText = document.getElementById('bossRushWinsText');
+      const tabPass = document.getElementById('tabPass');
+      const bpLevelText = document.getElementById('bpLevelText');
+      const bpXpText = document.getElementById('bpXpText');
+      const bpProgressBar = document.getElementById('bpProgressBar');
+      const bpTiersList = document.getElementById('bpTiersList');
 
       const tabArenas = document.getElementById('tabArenas');
       const tabSummon = document.getElementById('tabSummon');
@@ -720,10 +1241,16 @@
       const tabLeaders = document.getElementById('tabLeaders');
       const tabAccount = document.getElementById('tabAccount');
       const leaderboardList = document.getElementById('leaderboardList');
+      const leaderboardStatus = document.getElementById('leaderboardStatus');
+      const refreshLeadersBtn = document.getElementById('refreshLeadersBtn');
 
       const accCurrentName = document.getElementById('accCurrentName');
       const accCurrentStats = document.getElementById('accCurrentStats');
       const accLogoutBtn = document.getElementById('accLogoutBtn');
+      const accDeleteSelfBtn = document.getElementById('accDeleteSelfBtn');
+      const accDeleteConfirmRow = document.getElementById('accDeleteConfirmRow');
+      const accDeleteConfirmBtn = document.getElementById('accDeleteConfirmBtn');
+      const accDeleteCancelBtn = document.getElementById('accDeleteCancelBtn');
       const accUserInput = document.getElementById('accUserInput');
       const accPassInput = document.getElementById('accPassInput');
       const accMigrateCheck = document.getElementById('accMigrateCheck');
@@ -734,14 +1261,20 @@
 
       const summon1Btn = document.getElementById('summon1Btn');
       const summon5Btn = document.getElementById('summon5Btn');
+      const dailyBonusBtn = document.getElementById('dailyBonusBtn');
+      const dailyBonusStatus = document.getElementById('dailyBonusStatus');
+      const promoInput = document.getElementById('promoInput');
+      const promoBtn = document.getElementById('promoBtn');
       const summonResults = document.getElementById('summonResults');
       const summonResultsGrid = document.getElementById('summonResultsGrid');
 
       const deckSlotsGrid = document.getElementById('deckSlotsGrid');
       const ownedUnitsGrid = document.getElementById('ownedUnitsGrid');
+      const unitInspector = document.getElementById('unitInspector');
       const ownedCountText = document.getElementById('ownedCountText');
 
       let cellSize = 48;
+      let currentDpr = 1;
       let toastTimeout = null;
 
       function showToast(msg) {
@@ -771,11 +1304,11 @@
           btn.dataset.tower = def.id;
           const isActive = state.selectedTowerType === def.id;
           const canAfford = state.energy >= def.cost;
-          btn.className = `tower-btn ${isActive ? 'active' : ''} ${canAfford ? '' : 'opacity-45'} flex flex-col items-center justify-center py-1 px-1 sm:px-2 rounded-xl border border-slate-700/80 bg-slate-900/80 transition`;
+          btn.className = `tower-btn ${isActive ? 'active' : ''} ${canAfford ? '' : 'opacity-45'} min-w-0 overflow-hidden flex flex-col items-center justify-center py-1 px-1 sm:px-2 rounded-xl border border-slate-700/80 bg-slate-900/80 transition`;
           btn.innerHTML = `
-            <div class="flex items-center gap-1">
-              <span class="w-2.5 h-2.5 rounded-full" style="background:${def.color};box-shadow:0 0 8px ${def.color}"></span>
-              <span class="text-[11px] sm:text-xs font-bold text-slate-100 truncate">${def.name}</span>
+            <div class="flex items-center justify-center gap-1 w-full min-w-0">
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0" style="background:${def.color};box-shadow:0 0 8px ${def.color}"></span>
+              <span class="text-[10px] sm:text-xs font-bold text-slate-100 truncate">${def.name}</span>
             </div>
             <span class="text-[10px] sm:text-xs font-semibold text-amber-300">${def.cost}⚡</span>
           `;
@@ -811,28 +1344,71 @@
 
       function generateWaveQueue(waveNum, isEndless) {
         const queue = [];
-        const scale = isEndless ? Math.pow(1.19, waveNum - 1) : Math.pow(1.16, waveNum - 1);
-        const count = Math.min(55, 7 + Math.floor(waveNum * 2.5));
+        if (state.mode === 'boss_rush') {
+          const bossCount = Math.min(12, 2 + Math.floor(waveNum * 0.8));
+          const hpScale = 0.75 * Math.pow(1.24, waveNum - 1);
+          for (let i = 0; i < bossCount; i++) {
+            const isOverlord = waveNum >= 7 && i === bossCount - 1;
+            const isTitan = !isOverlord && ((waveNum >= 3 && i % 2 === 1) || waveNum >= 6);
+            queue.push({
+              type: isOverlord ? 'overlord' : (isTitan ? 'titan' : 'boss'),
+              hpScale,
+              delay: 1.1
+            });
+          }
+          return queue;
+        }
+        const isEarlyLevel = !isEndless && state.levelId <= 3;
+        const lvlDiffMult = isEarlyLevel ? 1 : (isEndless ? 1 : 1 + Math.max(0, state.levelId - 4) * 0.08);
+        const waveExp = isEarlyLevel ? 1.10 : (isEndless ? 1.20 : 1.17 + Math.min(0.05, Math.max(0, state.levelId - 4) * 0.0011));
+        const scale = isEarlyLevel
+          ? 0.85 * Math.pow(1.10, waveNum - 1)
+          : lvlDiffMult * Math.pow(waveExp, waveNum - 1);
+        const count = isEarlyLevel
+          ? Math.min(30, 6 + Math.floor(waveNum * 2.0))
+          : Math.min(80, 8 + Math.floor(waveNum * 2.7) + (isEndless ? 0 : Math.floor(Math.max(0, state.levelId - 10) * 0.4)));
 
+        const highTier = !isEndless && state.levelId >= 21;
         for (let i = 0; i < count; i++) {
           let typeKey = 'scout';
-          if (waveNum >= 2 && i % 3 === 1) typeKey = 'drone';
-          if (waveNum >= 3 && i % 4 === 2) typeKey = 'swarm';
-          if (waveNum >= 4 && i % 4 === 3) typeKey = 'tank';
+          if ((waveNum >= 2 || highTier) && i % 3 === 1) typeKey = 'drone';
+          if ((waveNum >= 3 || highTier) && i % 5 === 2) typeKey = 'swarm';
+          if ((waveNum >= 3 || highTier) && i % 9 === 4) typeKey = 'sprinter';
+          if ((waveNum >= 4 || (highTier && waveNum >= 2)) && i % 6 === 3) typeKey = 'phantom';
+          if ((waveNum >= 5 || (highTier && waveNum >= 2)) && i % 4 === 3) typeKey = 'tank';
+          if ((waveNum >= 5 || (highTier && waveNum >= 3)) && i % 10 === 6) typeKey = 'shielder';
+          if ((waveNum >= 6 || (highTier && waveNum >= 3)) && i % 7 === 4) typeKey = 'juggernaut';
+          if ((waveNum >= 7 || (highTier && waveNum >= 4)) && i % 8 === 5) typeKey = 'regen';
+          if ((waveNum >= 8 || (highTier && waveNum >= 4)) && i % 11 === 7) typeKey = 'splitter';
+          if ((waveNum >= 9 || (highTier && waveNum >= 5)) && i % 13 === 8) typeKey = 'vampire';
+          if ((waveNum >= 11 || (highTier && waveNum >= 6)) && i % 15 === 9) typeKey = 'carrier';
           queue.push({
             type: typeKey,
             hpScale: scale,
-            delay: typeKey === 'swarm' ? 0.3 : 0.58
+            delay: (typeKey === 'swarm' || typeKey === 'phantom') ? 0.25 : 0.48
           });
         }
 
-        if (waveNum % 5 === 0 || (!isEndless && waveNum === state.maxWaves)) {
-          const bossCount = waveNum >= 20 ? 2 : 1;
+        const bossInterval = (!isEndless && state.levelId >= 10) ? 3 : 5;
+        if (waveNum % bossInterval === 0 || (!isEndless && waveNum === state.maxWaves)) {
+          const isFinalWave = !isEndless && waveNum === state.maxWaves;
+          const isTitanWave = waveNum % 10 === 0 || (isFinalWave && state.levelId >= 8);
+          let bossCount = 1;
+          if (isEndless) {
+            bossCount = waveNum >= 20 ? 3 : (waveNum >= 10 ? 2 : 1);
+          } else if (state.levelId >= 31) {
+            bossCount = isFinalWave ? 5 : 4;
+          } else if (state.levelId >= 15) {
+            bossCount = isFinalWave ? 4 : 3;
+          } else if (state.levelId >= 4) {
+            bossCount = isFinalWave ? 3 : 2;
+          }
           for (let b = 0; b < bossCount; b++) {
+            const useTitan = isTitanWave || (state.levelId >= 20 && b % 2 === 1);
             queue.push({
-              type: 'boss',
-              hpScale: scale * (isEndless ? 1.2 : 1.05),
-              delay: 1.0
+              type: (b === bossCount - 1 && (waveNum >= 15 || (!isEndless && state.levelId >= 25 && isFinalWave))) ? 'overlord' : (useTitan ? 'titan' : 'boss'),
+              hpScale: scale * (isEndless ? 1.22 : 1.08),
+              delay: 0.85
             });
           }
         }
@@ -847,15 +1423,20 @@
         state.gameOver = false;
         state.victory = false;
         state.selectedPlacedTower = null;
+        state.hoverCell = null;
         state.towers = [];
         state.enemies = [];
         state.projectiles = [];
         state.particles = [];
+        state.beams = [];
+        state.rings = [];
         state.floatingTexts = [];
         state.spawnQueue = [];
         state.spawnTimer = 0;
         state.waveActive = false;
+        state.autoSkip = false;
         state.autoSkipTimer = 0;
+        state.placedAnyTower = false;
         state.empCooldown = 0;
         state.empFlash = 0;
 
@@ -866,9 +1447,15 @@
           state.lives = lvl.startLives;
           state.pathWaypoints = lvl.path;
           modeBadge.textContent = `Рівень ${lvl.id}`;
+        } else if (mode === 'boss_rush') {
+          state.maxWaves = Infinity;
+          state.energy = 1500;
+          state.lives = 15;
+          state.pathWaypoints = [[0,1],[10,1],[10,4],[1,4],[1,7],[11,7]];
+          modeBadge.textContent = 'Бос-Раш';
         } else {
           state.maxWaves = Infinity;
-          state.energy = 200;
+          state.energy = 350;
           state.lives = 20;
           state.pathWaypoints = ENDLESS_PATH;
           modeBadge.textContent = 'Нескінченний';
@@ -880,6 +1467,7 @@
         modalResult.classList.add('hidden');
         closeModalBtn.classList.remove('hidden');
         pauseBtn.textContent = '⏸';
+        autoSkipBtn.classList.toggle('active', state.autoSkip);
         renderDeckPalette();
         updateHUD();
       }
@@ -907,6 +1495,10 @@
         energyText.textContent = Math.floor(state.energy);
         crystalsText.textContent = progress.crystals;
         modalCrystalsText.textContent = progress.crystals;
+        const coinsVal = progress.coins || 0;
+        if (coinsHudText) coinsHudText.textContent = coinsVal;
+        if (modalCoinsText) modalCoinsText.textContent = coinsVal;
+        if (shopCoinsText) shopCoinsText.textContent = coinsVal;
         accountBadge.textContent = accountStore.activeUser || 'Гість';
 
         renderDeckPalette();
@@ -952,11 +1544,16 @@
         upIcon.textContent = def.icon;
         upName.textContent = def.name;
         upLevel.textContent = `Рів. ${t.level}/${maxLv}`;
-        upStats.textContent = `Шкода: ${Math.round(t.damage)} · Дальн: ${t.range.toFixed(1)}`;
+        if (def.isFarm) {
+          upStats.textContent = `Дохід: +${Math.round(t.incomeWave)}⚡/хв. (+${Math.round(t.incomeTick)}⚡/5с)`;
+          targetModeBtn.classList.add('hidden');
+        } else {
+          upStats.textContent = `Шкода: ${Math.round(t.damage)} · Дальн: ${t.range.toFixed(1)}`;
+          targetModeBtn.classList.remove('hidden');
+          const modeLabels = { first: '🎯 Перший', strong: '🎯 Сильний', close: '🎯 Близький' };
+          targetModeBtn.textContent = modeLabels[t.targetMode || 'first'];
+        }
         sellValue.textContent = `+${refund}⚡`;
-
-        const modeLabels = { first: '🎯 Перший', strong: '🎯 Сильний', close: '🎯 Близький' };
-        targetModeBtn.textContent = modeLabels[t.targetMode || 'first'];
 
         if (t.level >= maxLv) {
           upCost.textContent = 'MAX';
@@ -996,53 +1593,219 @@
         tabArenas.classList.toggle('hidden', tabName !== 'arenas');
         tabSummon.classList.toggle('hidden', tabName !== 'summon');
         tabUnits.classList.toggle('hidden', tabName !== 'units');
+        tabQuests.classList.toggle('hidden', tabName !== 'quests');
+        tabShop.classList.toggle('hidden', tabName !== 'shop');
         tabLeaders.classList.toggle('hidden', tabName !== 'leaders');
         tabAccount.classList.toggle('hidden', tabName !== 'account');
+        tabPass.classList.toggle('hidden', tabName !== 'pass');
+        tabSettings.classList.toggle('hidden', tabName !== 'settings');
 
+        if (tabName === 'summon') { refreshDailyBonusUI(); renderSummonBanner(); }
         if (tabName === 'units') renderUnitsTab();
+        if (tabName === 'quests') renderQuestsTab();
+        if (tabName === 'shop') renderShopTab();
         if (tabName === 'leaders') renderLeaderboard();
         if (tabName === 'account') renderAccountTab();
+        if (tabName === 'pass') renderBattlePassTab();
+        if (tabName === 'settings') renderSettingsTab();
       }
 
-      function renderLeaderboard() {
-        const cyberRivals = [
-          { name: 'CyberValkyrie', endless: 42, levels: 15, isPlayer: false, isActive: false },
-          { name: 'NeonGhost', endless: 31, levels: 13, isPlayer: false, isActive: false },
-          { name: 'ZeroCool_UA', endless: 24, levels: 11, isPlayer: false, isActive: false },
-          { name: 'SynthRunner', endless: 15, levels: 8, isPlayer: false, isActive: false },
-          { name: 'ByteGuard', endless: 9, levels: 5, isPlayer: false, isActive: false }
-        ];
+      function refreshDailyBonusUI() {
+        const now = Date.now();
+        const last = progress.lastDailyClaim || 0;
+        const diff = now - last;
+        const dayMs = 24 * 60 * 60 * 1000;
+        if (diff >= dayMs) {
+          dailyBonusBtn.disabled = false;
+          dailyBonusBtn.textContent = 'Забрати +80💎';
+          dailyBonusStatus.textContent = 'Нагорода готова!';
+        } else {
+          const leftHrs = Math.ceil((dayMs - diff) / (60 * 60 * 1000));
+          dailyBonusBtn.disabled = true;
+          dailyBonusBtn.textContent = 'Отримано';
+          dailyBonusStatus.textContent = `Наступний бонус через ~${leftHrs} год.`;
+        }
+      }
 
-        const entries = [...cyberRivals];
-        const activeName = accountStore.activeUser;
+      function getGuestTag() {
+        if (!accountStore.guestTag) {
+          accountStore.guestTag = 'Гість#' + Math.floor(1000 + Math.random() * 9000);
+          saveAccountStore(accountStore);
+        }
+        return accountStore.guestTag;
+      }
 
-        // Add Guest if active or has any progress
-        const guestProg = accountStore.guest || defaultProgress();
-        if (!activeName || guestProg.endlessBest > 0 || guestProg.completedLevels.length > 0) {
-          entries.push({
-            name: 'Гість',
-            endless: guestProg.endlessBest || 0,
-            levels: (guestProg.completedLevels || []).length,
-            isPlayer: true,
-            isActive: !activeName
+      function sanitizeFbKey(name) {
+        return encodeURIComponent(name).replace(/[.#$\[\]]/g, '_');
+      }
+
+      async function syncScoreToFirebase() {
+        try {
+          const playerName = accountStore.activeUser || getGuestTag();
+          const key = sanitizeFbKey(playerName);
+          const payload = {
+            name: playerName,
+            endless: progress.endlessBest || 0,
+            levels: (progress.completedLevels || []).length,
+            updatedAt: Date.now()
+          };
+          await fetch(`${FIREBASE_DB_URL}/leaderboard/${key}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {}
+      }
+
+      async function deleteScoreFromFirebase(playerName) {
+        if (!playerName) return;
+        try {
+          const key = sanitizeFbKey(playerName);
+          await fetch(`${FIREBASE_DB_URL}/leaderboard/${key}.json`, {
+            method: 'DELETE'
+          });
+        } catch (_) {}
+      }
+
+      async function syncAccountToFirebase(uname) {
+        if (!uname || !accountStore.accounts[uname]) return;
+        try {
+          const acc = accountStore.accounts[uname];
+          const key = sanitizeFbKey(uname.toLowerCase());
+          await fetch(`${FIREBASE_DB_URL}/accounts/${key}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: uname,
+              password: acc.password,
+              createdAt: acc.createdAt || Date.now(),
+              updatedAt: acc.updatedAt || Date.now(),
+              progress: acc.progress || defaultProgress()
+            })
+          });
+        } catch (_) {}
+      }
+
+      async function fetchAccountFromFirebase(uname) {
+        if (!uname) return null;
+        try {
+          const key = sanitizeFbKey(uname.toLowerCase());
+          const res = await fetch(`${FIREBASE_DB_URL}/accounts/${key}.json`);
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data && typeof data === 'object' && data.password) return data;
+        } catch (_) {}
+        return null;
+      }
+
+      async function deleteAccountFromFirebase(uname) {
+        if (!uname) return;
+        try {
+          const key = sanitizeFbKey(uname.toLowerCase());
+          await fetch(`${FIREBASE_DB_URL}/accounts/${key}.json`, {
+            method: 'DELETE'
+          });
+        } catch (_) {}
+      }
+
+      function mergeAccountProgress(localP, cloudP, cloudIsNewer) {
+        const base = cloudIsNewer ? { ...defaultProgress(), ...cloudP } : { ...defaultProgress(), ...localP };
+        const mergedUnits = { ...defaultProgress().ownedUnits };
+        const allUnitKeys = new Set([...Object.keys(localP?.ownedUnits || {}), ...Object.keys(cloudP?.ownedUnits || {})]);
+        allUnitKeys.forEach(k => {
+          mergedUnits[k] = Math.max(localP?.ownedUnits?.[k] || 0, cloudP?.ownedUnits?.[k] || 0);
+        });
+        base.ownedUnits = mergedUnits;
+        base.unlockedLevel = Math.max(localP?.unlockedLevel || 1, cloudP?.unlockedLevel || 1);
+        base.endlessBest = Math.max(localP?.endlessBest || 0, cloudP?.endlessBest || 0);
+        base.completedLevels = Array.from(new Set([...(localP?.completedLevels || []), ...(cloudP?.completedLevels || [])]));
+        base.usedCodes = Array.from(new Set([...(localP?.usedCodes || []), ...(cloudP?.usedCodes || [])]));
+        return base;
+      }
+
+      async function syncAllLocalAccountsToFirebase() {
+        const names = Object.keys(accountStore.accounts || {});
+        let activeUpdated = false;
+        for (const uname of names) {
+          const localAcc = accountStore.accounts[uname];
+          if (!localAcc) continue;
+          const cloudAcc = await fetchAccountFromFirebase(uname);
+          if (!cloudAcc) {
+            await syncAccountToFirebase(uname);
+          } else {
+            const cloudIsNewer = (cloudAcc.updatedAt || 0) >= (localAcc.updatedAt || 0);
+            const merged = mergeAccountProgress(localAcc.progress || {}, cloudAcc.progress || {}, cloudIsNewer);
+            accountStore.accounts[uname] = {
+              password: cloudAcc.password || localAcc.password,
+              createdAt: cloudAcc.createdAt || localAcc.createdAt || Date.now(),
+              updatedAt: Math.max(localAcc.updatedAt || 0, cloudAcc.updatedAt || 0),
+              progress: merged
+            };
+            saveAccountStore(accountStore);
+            if (!cloudIsNewer) await syncAccountToFirebase(uname);
+            if (accountStore.activeUser === uname) activeUpdated = true;
+          }
+        }
+        if (activeUpdated && typeof progress !== 'undefined') {
+          progress = getActiveProgress();
+          if (typeof renderDeckPalette === 'function') renderDeckPalette();
+          if (typeof updateHUD === 'function') updateHUD();
+          if (typeof renderUnitsTab === 'function' && !tabUnits.classList.contains('hidden')) renderUnitsTab();
+          if (typeof renderAccountTab === 'function' && !tabAccount.classList.contains('hidden')) renderAccountTab();
+        }
+      }
+      syncAllLocalAccountsToFirebase();
+
+      function buildLeaderboardRows(onlineMap) {
+        const merged = new Map();
+        const activePlayerName = accountStore.activeUser || getGuestTag();
+
+        // 1. Add online entries from Firebase
+        if (onlineMap && typeof onlineMap === 'object') {
+          Object.values(onlineMap).forEach(item => {
+            if (!item || !item.name) return;
+            merged.set(item.name, {
+              name: item.name,
+              endless: Number(item.endless) || 0,
+              levels: Number(item.levels) || 0,
+              isOnline: true,
+              isActive: item.name === activePlayerName
+            });
           });
         }
 
-        // Add all registered local accounts
+        // 2. Merge local active player & local accounts (keep highest score)
+        const localProfiles = [];
+        const guestProg = accountStore.guest || defaultProgress();
+        if (!accountStore.activeUser || guestProg.endlessBest > 0 || (guestProg.completedLevels || []).length > 0) {
+          localProfiles.push({ name: getGuestTag(), prog: guestProg });
+        }
         Object.keys(accountStore.accounts).forEach(uname => {
-          const p = accountStore.accounts[uname].progress || defaultProgress();
-          entries.push({
-            name: uname,
-            endless: p.endlessBest || 0,
-            levels: (p.completedLevels || []).length,
-            isPlayer: true,
-            isActive: activeName === uname
+          localProfiles.push({ name: uname, prog: accountStore.accounts[uname].progress || defaultProgress() });
+        });
+
+        localProfiles.forEach(({ name, prog }) => {
+          const prev = merged.get(name);
+          const endless = Math.max(prev ? prev.endless : 0, prog.endlessBest || 0);
+          const levels = Math.max(prev ? prev.levels : 0, (prog.completedLevels || []).length);
+          merged.set(name, {
+            name,
+            endless,
+            levels,
+            isOnline: prev ? prev.isOnline : false,
+            isActive: name === activePlayerName
           });
         });
 
+        const entries = Array.from(merged.values());
         entries.sort((a, b) => (b.endless - a.endless) || (b.levels - a.levels));
 
         leaderboardList.innerHTML = '';
+        if (entries.length === 0) {
+          leaderboardList.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">Поки що немає рекордів. Зіграй бій!</div>';
+          return;
+        }
+
         entries.forEach((row, idx) => {
           const rank = idx + 1;
           const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
@@ -1050,18 +1813,28 @@
           el.className = `p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
             row.isActive
               ? 'border-cyan-400/70 bg-cyan-950/40 shadow-[0_0_12px_rgba(0,243,255,0.2)]'
-              : row.isPlayer
-                ? 'border-emerald-500/40 bg-emerald-950/20'
-                : 'border-slate-800 bg-slate-900/70'
+              : 'border-emerald-500/35 bg-slate-900/80'
           }`;
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'text-xs sm:text-sm font-bold text-white truncate';
+          nameEl.textContent = row.name + ' ';
+          if (row.isActive) {
+            const tag = document.createElement('span');
+            tag.className = 'text-[10px] text-cyan-300 ml-1';
+            tag.textContent = '(Ти)';
+            nameEl.appendChild(tag);
+          } else if (row.isOnline) {
+            const tag = document.createElement('span');
+            tag.className = 'text-[10px] text-emerald-300 ml-1';
+            tag.textContent = '🌐';
+            nameEl.appendChild(tag);
+          }
+
           el.innerHTML = `
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="font-display text-xs sm:text-sm font-bold w-7 text-center shrink-0 ${rank <= 3 ? 'text-amber-300' : 'text-slate-400'}">${medal}</span>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold text-white truncate">
-                  ${row.name}
-                  ${row.isActive ? '<span class="text-[10px] text-cyan-300 ml-1">(Ти)</span>' : row.isPlayer ? '<span class="text-[10px] text-emerald-300 ml-1">(Профіль)</span>' : ''}
-                </div>
+              <div class="min-w-0 js-name-slot">
                 <div class="text-[10px] text-slate-400">Пройдено рівнів: ${row.levels}/${LEVELS.length}</div>
               </div>
             </div>
@@ -1070,8 +1843,24 @@
               <div class="text-[9px] uppercase text-slate-500">∞ режим</div>
             </div>
           `;
+          el.querySelector('.js-name-slot').prepend(nameEl);
           leaderboardList.appendChild(el);
         });
+      }
+
+      async function renderLeaderboard() {
+        leaderboardStatus.textContent = '🔄 Синхронізація з сервером...';
+        buildLeaderboardRows(null);
+        try {
+          await syncScoreToFirebase();
+          const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          buildLeaderboardRows(data);
+          leaderboardStatus.textContent = '🟢 Онлайн (Firebase синхронізовано)';
+        } catch (_) {
+          leaderboardStatus.textContent = '🟡 Офлайн-режим (показано локальні рекорди)';
+        }
       }
 
       function showAccountMsg(msg, isErr = false) {
@@ -1083,6 +1872,11 @@
       }
 
       function applyAccountSwitch() {
+        state.gameOver = true;
+        state.waveActive = false;
+        state.towers = [];
+        state.enemies = [];
+        state.projectiles = [];
         progress = getActiveProgress();
         renderDeckPalette();
         updateHUD();
@@ -1094,8 +1888,11 @@
         const activeName = accountStore.activeUser;
         accCurrentName.textContent = activeName ? activeName : 'Гість (локально)';
         const ownedCount = Object.keys(progress.ownedUnits).length;
-        accCurrentStats.textContent = `Рівнів: ${progress.unlockedLevel}/${LEVELS.length} · Юнітів: ${ownedCount}/10 · 💎 ${progress.crystals} · Рекорд: ${progress.endlessBest} хв.`;
+        const totalUnitsCount = Object.keys(TOWER_TYPES).length;
+        accCurrentStats.textContent = `Рівнів: ${progress.unlockedLevel}/${LEVELS.length} · Юнітів: ${ownedCount}/${totalUnitsCount} · 💎 ${progress.crystals} · Рекорд: ${progress.endlessBest} хв.`;
         accLogoutBtn.classList.toggle('hidden', !activeName);
+        accDeleteSelfBtn.classList.toggle('hidden', !activeName);
+        accDeleteConfirmRow.classList.add('hidden');
 
         accSavedList.innerHTML = '';
         const usernames = Object.keys(accountStore.accounts);
@@ -1126,18 +1923,444 @@
             swBtn.addEventListener('click', () => {
               accountStore.activeUser = uname;
               saveAccountStore(accountStore);
+              syncAccountToFirebase(uname);
               applyAccountSwitch();
               showToast(`Акаунт: ${uname}`);
             });
           }
-          row.querySelector('.acc-del').addEventListener('click', () => {
+          const delBtn = row.querySelector('.acc-del');
+          delBtn.addEventListener('click', () => {
+            if (delBtn.dataset.armed !== '1') {
+              delBtn.dataset.armed = '1';
+              delBtn.textContent = 'Підтвердити';
+              delBtn.className = 'acc-del px-2 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold';
+              setTimeout(() => {
+                if (delBtn.isConnected && delBtn.dataset.armed === '1') {
+                  delBtn.dataset.armed = '';
+                  delBtn.textContent = '✕';
+                  delBtn.className = 'acc-del px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[10px] font-bold';
+                }
+              }, 3500);
+              return;
+            }
             delete accountStore.accounts[uname];
             if (accountStore.activeUser === uname) accountStore.activeUser = null;
             saveAccountStore(accountStore);
+            deleteScoreFromFirebase(uname);
+        deleteAccountFromFirebase(uname);
+            deleteAccountFromFirebase(uname);
             applyAccountSwitch();
             showToast(`Акаунт ${uname} видалено`);
           });
           accSavedList.appendChild(row);
+        });
+      }
+
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function ensureDailyQuests() {
+        const today = getTodayKey();
+        if (!progress.dailyQuests || progress.dailyQuests.date !== today || !Array.isArray(progress.dailyQuests.items)) {
+          progress.dailyQuests = {
+            date: today,
+            items: [
+              { id: 'kills', target: 40, progress: 0, claimed: false },
+              { id: 'waves', target: 5, progress: 0, claimed: false },
+              { id: 'builds', target: 10, progress: 0, claimed: false },
+              { id: 'emp', target: 3, progress: 0, claimed: false },
+              { id: 'games', target: 1, progress: 0, claimed: false }
+            ]
+          };
+          saveProgress(progress);
+        }
+        return progress.dailyQuests.items;
+      }
+
+      function addQuestProgress(qId, amount = 1, shouldSave = true) {
+        const items = ensureDailyQuests();
+        const q = items.find(x => x.id === qId);
+        if (!q || q.claimed || q.progress >= q.target) return;
+        q.progress = Math.min(q.target, q.progress + amount);
+        if (shouldSave) saveProgress(progress);
+      }
+
+      const BP_TIERS = Array.from({ length: 20 }, (_, idx) => {
+        const lvl = idx + 1;
+        if (lvl === 20) return { lvl, type: 'unit', unitId: 'archon', label: '👑 Хроно-Архонт (Ексклюзив)' };
+        if (lvl % 2 === 1) {
+          const gems = 30 + Math.floor(lvl / 2) * 5;
+          return { lvl, type: 'crystals', amount: gems, label: `+${gems}💎 Кристалів` };
+        }
+        const bh = 40 + (lvl / 2) * 10;
+        return { lvl, type: 'coins', amount: bh, label: `+${bh} Чорних Дір` };
+      });
+
+      function addBattlePassXp(xp) {
+        progress.bpXp = Math.min(2000, (progress.bpXp || 0) + xp);
+      }
+
+      function renderBattlePassTab() {
+        const xp = progress.bpXp || 0;
+        const bpLvl = Math.min(20, Math.floor(xp / 100));
+        const curXp = bpLvl >= 20 ? 100 : (xp % 100);
+        bpLevelText.textContent = bpLvl;
+        bpXpText.textContent = curXp;
+        bpProgressBar.style.width = `${curXp}%`;
+
+        const claimed = progress.bpClaimed || [];
+        bpTiersList.innerHTML = '';
+        BP_TIERS.forEach(tier => {
+          const unlocked = bpLvl >= tier.lvl;
+          const isClaimed = claimed.includes(tier.lvl);
+          const card = document.createElement('div');
+          card.className = `p-2 rounded-xl border flex items-center justify-between gap-2 ${
+            tier.lvl === 20 ? 'border-amber-400/70 bg-amber-950/30' :
+            isClaimed ? 'border-slate-800 bg-slate-950/60 opacity-65' :
+            unlocked ? 'border-emerald-400/60 bg-emerald-950/25' : 'border-slate-700/80 bg-slate-900/75'
+          }`;
+          const rewardHtml = tier.type === 'coins' ? `${tier.label} <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg>` : tier.label;
+          card.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-display text-xs font-extrabold w-8 text-center py-1 rounded-lg ${unlocked ? 'bg-amber-500/25 text-amber-300' : 'bg-slate-800 text-slate-400'}">${tier.lvl}</span>
+              <div class="text-xs font-bold text-white truncate">${rewardHtml}</div>
+            </div>
+            <button type="button" class="bp-claim shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+              isClaimed ? 'bg-slate-800 text-slate-500' :
+              unlocked ? 'bg-emerald-500/25 border border-emerald-400 text-emerald-200 hover:bg-emerald-500/35 active:scale-95' :
+              'bg-slate-800/80 text-slate-500'
+            }" ${(!unlocked || isClaimed) ? 'disabled' : ''}>
+              ${isClaimed ? 'Отримано' : unlocked ? 'Забрати' : `${tier.lvl * 100} XP`}
+            </button>
+          `;
+          const btn = card.querySelector('.bp-claim');
+          if (unlocked && !isClaimed) {
+            btn.addEventListener('click', () => {
+              progress.bpClaimed = [...(progress.bpClaimed || []), tier.lvl];
+              if (tier.type === 'crystals') progress.crystals += tier.amount;
+              else if (tier.type === 'coins') progress.coins = (progress.coins || 0) + tier.amount;
+              else if (tier.type === 'unit') progress.ownedUnits[tier.unitId] = (progress.ownedUnits[tier.unitId] || 0) + 1;
+              saveProgress(progress);
+              updateHUD();
+              renderBattlePassTab();
+              showToast('🎁 Нагорода Батл Пасу отримана!');
+            });
+          }
+          bpTiersList.appendChild(card);
+        });
+      }
+
+      function renderQuestsTab() {
+        const items = ensureDailyQuests();
+        questsList.innerHTML = '';
+        items.forEach(q => {
+          const done = q.progress >= q.target;
+          const pct = Math.min(100, Math.round((q.progress / q.target) * 100));
+          const card = document.createElement('div');
+          card.className = `p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
+            q.claimed ? 'border-slate-800 bg-slate-950/60 opacity-70' :
+            done ? 'border-emerald-400/60 bg-emerald-950/25' : 'border-slate-700/80 bg-slate-900/80'
+          }`;
+          card.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-white truncate">${tr('q_' + q.id)}</div>
+              <div class="flex items-center gap-2 mt-1">
+                <div class="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-cyan-400 to-amber-400" style="width:${pct}%"></div>
+                </div>
+                <span class="text-[10px] text-slate-300 font-semibold shrink-0">${q.progress}/${q.target}</span>
+              </div>
+              <div class="text-[10px] text-amber-300 mt-1 font-semibold">+10💎 · +50 <svg class="inline-block w-3.5 h-3.5 align-middle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#581c87" opacity="0.45"/><circle cx="12" cy="12" r="7" fill="#7e22ce" opacity="0.65"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)" stroke="#e879f9" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/></svg></div>
+            </div>
+            <button type="button" class="q-claim shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${
+              q.claimed ? 'bg-slate-800 text-slate-500 cursor-default' :
+              done ? 'bg-emerald-500/25 border border-emerald-400 text-emerald-200 hover:bg-emerald-500/35 active:scale-95' :
+              'bg-slate-800/80 border border-slate-700 text-slate-400 cursor-not-allowed'
+            }" ${(!done || q.claimed) ? 'disabled' : ''}>
+              ${q.claimed ? tr('claimed') : tr('claim')}
+            </button>
+          `;
+          const btn = card.querySelector('.q-claim');
+          if (done && !q.claimed) {
+            btn.addEventListener('click', () => {
+              q.claimed = true;
+              progress.crystals += 10;
+              progress.coins = (progress.coins || 0) + 50;
+              saveProgress(progress);
+              updateHUD();
+              renderQuestsTab();
+              showToast('+10💎 +50 Чорних Дір!');
+            });
+          }
+          questsList.appendChild(card);
+        });
+      }
+
+      function renderUnitVisual(def, locked = false, size = 40) {
+        const c = locked ? '#1e293b' : def.color;
+        const stroke = locked ? '#020617' : '#ffffff';
+        const bg = locked ? '#475569' : '#0b1021';
+        return `
+          <div class="relative flex items-center justify-center rounded-full border-2 shrink-0" style="width:${size}px;height:${size}px;background:${bg};border-color:${locked ? '#334155' : c};box-shadow:${locked ? 'none' : '0 0 12px ' + c + '66'}">
+            <svg viewBox="0 0 36 36" class="w-3/4 h-3/4">
+              <circle cx="18" cy="18" r="13" fill="${locked ? '#0f172a' : c + '33'}" stroke="${locked ? '#020617' : c}" stroke-width="2"/>
+              <rect x="16" y="4" width="4" height="12" rx="1.5" fill="${locked ? '#020617' : stroke}"/>
+              <circle cx="18" cy="18" r="6" fill="${locked ? '#020617' : c}"/>
+            </svg>
+            <span class="absolute text-xs sm:text-sm pointer-events-none" style="${locked ? 'filter:brightness(0);opacity:0.85;' : ''}">${def.icon}</span>
+          </div>
+        `;
+      }
+
+      function buildUnitStatsHTML(unitId, locked = false) {
+        const def = TOWER_TYPES[unitId];
+        if (!def) return '';
+        const rarity = RARITY_META[def.rarity];
+        const rank = progress.ownedUnits[unitId] || 1;
+        const dmg = Math.round(def.damage * (progress.ownedUnits[unitId] ? getUnitRankMultiplier(unitId) : 1));
+        const statsBadges = def.isFarm
+          ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">⚡ +${def.incomeWave}/хв.</span>
+             <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-200">⏱ +${def.incomeTick}/5с</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">💥 ${dmg}</span>
+             <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">🎯 ${def.range}</span>
+             <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">⚡ ${def.fireRate}/с</span>
+             ${def.splash > 0 ? `<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300">💣 ${def.splash}</span>` : ''}
+             ${def.slow > 0 ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">❄️ ${Math.round(def.slow * 100)}%</span>` : ''}`;
+
+        return `
+          <div class="flex items-start gap-2.5">
+            ${renderUnitVisual(def, locked, 44)}
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                <span class="font-display text-xs sm:text-sm font-bold text-white">${locked ? '??? (' + def.name + ')' : def.name}</span>
+                <span class="text-[10px] font-semibold" style="color:${rarity.color}">${rarity.label}</span>
+                ${!locked && progress.ownedUnits[unitId] ? `<span class="text-[10px] px-1 rounded bg-slate-800 text-amber-300 font-bold">Ранг ${rank}</span>` : ''}
+                <span class="text-[10px] text-amber-300 font-bold ml-auto">${def.cost}⚡ · Макс. ${def.maxLevel}</span>
+              </div>
+              <p class="text-[11px] text-slate-300 mb-1.5">${locked ? 'Не відкрито — перегляд лише характеристик.' : def.desc}</p>
+              <div class="flex flex-wrap gap-1 text-[10px] font-semibold">${statsBadges}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function getHourlySummonPool() {
+        const hourSeed = Math.floor(Date.now() / 3600000);
+        const pick = (rarity, offset) => {
+          const list = Object.values(TOWER_TYPES).filter(u => !u.cosmicOnly && u.rarity === rarity);
+          if (list.length === 0) return Object.values(TOWER_TYPES)[0];
+          const idx = (hourSeed * 7 + offset * 3) % list.length;
+          return list[idx];
+        };
+        return [
+          { unit: pick('common', 1), chance: 50, bg: 'from-slate-600/80 to-slate-700/80 border-slate-400/60' },
+          { unit: pick('rare', 2), chance: 30, bg: 'from-emerald-600/75 to-sky-700/75 border-emerald-400/70' },
+          { unit: pick('epic', 3), chance: 16, bg: 'from-cyan-600/75 to-blue-700/75 border-cyan-400/70' },
+          { unit: pick('legendary', 4), chance: 3, bg: 'from-fuchsia-600/75 to-purple-700/75 border-fuchsia-400/70' },
+          { unit: pick('mythic', 5), chance: 1, bg: 'from-amber-500/80 to-rose-600/80 border-amber-300/80' }
+        ];
+      }
+
+      function renderSummonBanner() {
+        if (!summonBannerList) return;
+        const pool = getHourlySummonPool();
+        summonBannerList.innerHTML = '';
+        pool.forEach(entry => {
+          const u = entry.unit;
+          const row = document.createElement('div');
+          row.className = `px-2.5 py-1.5 rounded-xl border bg-gradient-to-r ${entry.bg} flex items-center justify-between gap-2 cursor-pointer hover:brightness-110 transition`;
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${renderUnitVisual(u, false, 36)}
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${u.name}</div>
+                <div class="text-[10px] text-slate-200/90">${RARITY_META[u.rarity].label} · ${u.cost}⚡</div>
+              </div>
+            </div>
+            <div class="font-display text-base sm:text-lg font-extrabold text-white shrink-0">${entry.chance}%</div>
+          `;
+          const showInfo = () => {
+            summonInspector.classList.remove('hidden');
+            summonInspector.innerHTML = buildUnitStatsHTML(u.id, false);
+          };
+          row.addEventListener('mouseenter', showInfo);
+          row.addEventListener('click', showInfo);
+          summonBannerList.appendChild(row);
+        });
+        updateSummonCountdown();
+      }
+
+      function updateSummonCountdown() {
+        if (!summonTimerText) return;
+        const now = Date.now();
+        const nextHour = (Math.floor(now / 3600000) + 1) * 3600000;
+        const secLeft = Math.max(0, Math.floor((nextHour - now) / 1000));
+        const mm = String(Math.floor(secLeft / 60)).padStart(2, '0');
+        const ss = String(secLeft % 60).padStart(2, '0');
+        summonTimerText.textContent = `${mm}:${ss}`;
+      }
+      setInterval(() => {
+        updateSummonCountdown();
+        if (!tabSummon.classList.contains('hidden') && summonTimerText && summonTimerText.textContent === '00:00') {
+          renderSummonBanner();
+        }
+      }, 1000);
+
+      const COSMIC_CRATE_POOL = [
+        { id: 'pulsar', chance: '85%', weight: 85 },
+        { id: 'quasar', chance: '14%', weight: 14 },
+        { id: 'voidlord', chance: '1%', weight: 1 }
+      ];
+
+      function renderShopTab() {
+        const coins = progress.coins || 0;
+        shopCoinsText.textContent = coins;
+        buyCosmic1Btn.disabled = coins < 100;
+        buyCosmic3Btn.disabled = coins < 300;
+        buyCosmic10Btn.disabled = coins < 1000;
+
+        cosmicFeaturedGrid.innerHTML = '';
+        COSMIC_CRATE_POOL.forEach(item => {
+          const u = TOWER_TYPES[item.id];
+          const rarity = RARITY_META[u.rarity];
+          const card = document.createElement('div');
+          card.className = `p-1.5 rounded-xl border ${rarity.border} bg-slate-950/75 flex flex-col items-center text-center cursor-pointer hover:scale-[1.03] transition`;
+          card.innerHTML = `
+            ${renderUnitVisual(u, false, 40)}
+            <div class="text-[10px] font-bold text-white truncate w-full mt-1">${u.name}</div>
+            <div class="font-display text-xs font-extrabold" style="color:${rarity.color}">${item.chance}</div>
+          `;
+          const showInfo = () => {
+            shopInspector.classList.remove('hidden');
+            shopInspector.innerHTML = buildUnitStatsHTML(u.id, false);
+          };
+          card.addEventListener('mouseenter', showInfo);
+          card.addEventListener('click', showInfo);
+          cosmicFeaturedGrid.appendChild(card);
+        });
+      }
+
+      function openCosmicCase(count) {
+        const cost = count * 100;
+        if ((progress.coins || 0) < cost) {
+          showToast('Недостатньо Чорних Дір!');
+          return;
+        }
+        sound.unlock();
+        sound.play('summon');
+        progress.coins -= cost;
+
+        const pulls = [];
+        for (let i = 0; i < count; i++) {
+          let r = Math.random() * 100;
+          let chosenId = 'pulsar';
+          for (const item of COSMIC_CRATE_POOL) {
+            r -= item.weight;
+            if (r <= 0) { chosenId = item.id; break; }
+          }
+          const unit = TOWER_TYPES[chosenId];
+          const isNew = !progress.ownedUnits[unit.id];
+          progress.ownedUnits[unit.id] = (progress.ownedUnits[unit.id] || 0) + 1;
+          pulls.push({ unit, isNew, rank: progress.ownedUnits[unit.id] });
+        }
+
+        saveProgress(progress);
+        updateHUD();
+        renderShopTab();
+
+        shopResultBox.classList.remove('hidden');
+        shopResultCard.innerHTML = '';
+        pulls.forEach(({ unit, isNew, rank }) => {
+          const rarity = RARITY_META[unit.rarity];
+          const div = document.createElement('div');
+          div.className = `p-2 rounded-xl border ${rarity.border} ${rarity.bg} flex items-center justify-between gap-2`;
+          div.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              ${renderUnitVisual(unit, false, 32)}
+              <div class="min-w-0">
+                <div class="font-display text-xs font-bold text-white truncate">${unit.name}</div>
+                <div class="text-[10px] font-semibold" style="color:${rarity.color}">${rarity.label}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-900/90 ${isNew ? 'text-emerald-300' : 'text-amber-300'}">
+              ${isNew ? 'НОВИЙ!' : `Ранг ${rank}`}
+            </span>
+          `;
+          shopResultCard.appendChild(div);
+        });
+      }
+
+      function renderUnitsIndex() {
+        const allIds = Object.keys(TOWER_TYPES);
+        const ownedCount = allIds.filter(id => !!progress.ownedUnits[id]).length;
+        indexCountText.textContent = `${ownedCount} / ${allIds.length}`;
+        unitsIndexGrid.innerHTML = '';
+        allIds.forEach(uid => {
+          const def = TOWER_TYPES[uid];
+          const owned = !!progress.ownedUnits[uid];
+          const rarity = RARITY_META[def.rarity];
+          const card = document.createElement('div');
+          card.className = owned
+            ? `p-2 rounded-xl border ${rarity.border} ${rarity.bg} flex flex-col items-center text-center cursor-pointer hover:scale-[1.02] transition`
+            : `p-2 rounded-xl border border-slate-600/70 bg-slate-700/50 flex flex-col items-center text-center cursor-pointer hover:border-slate-400 transition`;
+          card.innerHTML = `
+            ${renderUnitVisual(def, !owned, 40)}
+            <div class="text-[11px] font-bold mt-1 truncate w-full ${owned ? 'text-white' : 'text-slate-300'}">${owned ? def.name : '???'}</div>
+            <div class="text-[9px] font-semibold" style="color:${rarity.color}">${rarity.label}</div>
+          `;
+          const inspect = () => {
+            unitInspector.innerHTML = buildUnitStatsHTML(uid, !owned);
+          };
+          card.addEventListener('mouseenter', inspect);
+          card.addEventListener('click', inspect);
+          unitsIndexGrid.appendChild(card);
+        });
+      }
+
+      function applyLanguage() {
+        document.querySelectorAll('.modal-tab').forEach(btn => {
+          const key = 'tab_' + btn.dataset.tab;
+          btn.textContent = tr(key);
+        });
+        const setTxt = (id, key) => { const el = document.getElementById(id); if (el) el.textContent = tr(key); };
+        setTxt('setLangTitle', 'setLangTitle');
+        setTxt('setGfxTitle', 'setGfxTitle');
+        setTxt('setGfxHint', 'setGfxHint');
+        setTxt('questsHeaderTitle', 'questsTitle');
+        const qSubEl = document.getElementById('questsHeaderSub'); if (qSubEl) qSubEl.innerHTML = tr('questsSub');
+        setTxt('questsDateBadge', 'today');
+        const sTitleEl = document.getElementById('shopBalanceTitle'); if (sTitleEl) sTitleEl.innerHTML = tr('shopTitle');
+        setTxt('shopBalanceSub', 'shopSub');
+        setTxt('caseBasicTitle', 'caseBasicTitle');
+
+        const autoSpan = autoSkipBtn.querySelector('span:last-child');
+        if (autoSpan) autoSpan.textContent = tr('auto');
+        const menuSpan = menuBtn.querySelector('span:last-child');
+        if (menuSpan) menuSpan.textContent = tr('menu');
+        const unitsSpan = unitsBtn.querySelector('span:last-child');
+        if (unitsSpan) unitsSpan.textContent = tr('units');
+
+        document.querySelectorAll('.gfx-btn').forEach(b => {
+          if (b.dataset.gfx === 'low') b.textContent = tr('gfxLow');
+          if (b.dataset.gfx === 'medium') b.textContent = tr('gfxMed');
+          if (b.dataset.gfx === 'high') b.textContent = tr('gfxHigh');
+        });
+      }
+
+      function renderSettingsTab() {
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          const active = b.dataset.lang === settings.lang;
+          b.className = `lang-btn py-2 px-2 rounded-xl border text-xs font-bold transition ${
+            active ? 'border-cyan-400 bg-cyan-500/25 text-cyan-200' : 'border-slate-700 bg-slate-950 text-slate-300'
+          }`;
+        });
+        document.querySelectorAll('.gfx-btn').forEach(b => {
+          const active = b.dataset.gfx === settings.graphics;
+          b.className = `gfx-btn py-2 px-2 rounded-xl border text-xs font-bold transition ${
+            active ? 'border-fuchsia-400 bg-fuchsia-500/25 text-fuchsia-200' : 'border-slate-700 bg-slate-950 text-slate-300'
+          }`;
         });
       }
 
@@ -1163,7 +2386,9 @@
             <div class="text-[10px] sm:text-xs font-bold text-white truncate">${def.name}</div>
             <div class="text-[9px] text-amber-300">${def.cost}⚡</div>
           `;
+          slotBtn.addEventListener('mouseenter', () => showUnitInspector(unitId));
           slotBtn.addEventListener('click', () => {
+            showUnitInspector(unitId);
             selectedDeckSlot = slotIdx;
             renderUnitsTab();
           });
@@ -1190,7 +2415,7 @@
                   <span class="text-[10px] px-1 rounded bg-slate-900/90 text-amber-300 font-bold">Ранг ${rank}</span>
                 </div>
                 <div class="text-[10px] font-semibold" style="color:${rarity.color}">${rarity.label} · ${def.cost}⚡</div>
-                <div class="text-[10px] text-slate-300">Шкода: ${dmgWithRank} · Макс. рів: ${def.maxLevel}</div>
+                <div class="text-[10px] text-slate-300">${def.isFarm ? `Дохід: +${def.incomeWave}⚡/хв.` : `Шкода: ${dmgWithRank}`} · Макс. рів: ${def.maxLevel}</div>
               </div>
             </div>
             <button type="button" class="equip-unit-btn shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold transition ${
@@ -1216,19 +2441,32 @@
             renderUnitsTab();
             showToast(`${def.name} у колоді!`);
           });
+          card.addEventListener('mouseenter', () => showUnitInspector(unitId));
+          card.addEventListener('click', (e) => {
+            if (!e.target.closest('.equip-unit-btn')) showUnitInspector(unitId);
+          });
           ownedUnitsGrid.appendChild(card);
         });
+        if (ownedIds.length > 0 && !unitInspector.dataset.activeId) {
+          showUnitInspector(progress.deck[0] || ownedIds[0]);
+        }
+      }
+
+      function showUnitInspector(unitId) {
+        if (!unitInspector || !TOWER_TYPES[unitId]) return;
+        unitInspector.dataset.activeId = unitId;
+        unitInspector.innerHTML = buildUnitStatsHTML(unitId, false);
       }
 
       function rollSummonUnit() {
-        const pool = Object.values(TOWER_TYPES);
-        const totalWeight = pool.reduce((acc, u) => acc + RARITY_META[u.rarity].weight, 0);
+        const pool = getHourlySummonPool();
+        const totalWeight = pool.reduce((acc, e) => acc + e.chance, 0);
         let r = Math.random() * totalWeight;
-        for (const u of pool) {
-          r -= RARITY_META[u.rarity].weight;
-          if (r <= 0) return u;
+        for (const entry of pool) {
+          r -= entry.chance;
+          if (r <= 0) return entry.unit;
         }
-        return pool[0];
+        return pool[0].unit;
       }
 
       function performSummon(count) {
@@ -1310,22 +2548,26 @@
         });
 
         endlessBestText.textContent = `${progress.endlessBest} хв.`;
+        if (bossRushWinsText) bossRushWinsText.textContent = `${progress.bossRushWins || 0} хв.`;
         modalCrystalsText.textContent = progress.crystals;
 
+        closeModalBtn.classList.toggle('hidden', Boolean(resultState) || state.gameOver || state.victory);
         if (resultState) {
           modalResult.classList.remove('hidden');
           if (resultState === 'win') {
             modalResult.className = 'mb-3 p-2.5 rounded-xl border border-emerald-400/50 bg-emerald-950/50 text-center shrink-0';
             modalResultTitle.className = 'font-display text-sm sm:text-base font-bold text-emerald-300';
             modalResultTitle.textContent = `ПЕРЕМОГА! +${rewardCrystals}💎`;
-            modalResultDesc.textContent = `Рівень ${state.levelId} пройдено! Наступна арена відкрита.`;
+            modalResultDesc.textContent = state.mode === 'boss_rush' ? 'Бос-Раш пройдено! +120💎 та +20 Чорних Дір!' : `Рівень ${state.levelId} пройдено! Наступна арена відкрита.`;
           } else {
             modalResult.className = 'mb-3 p-2.5 rounded-xl border border-rose-500/50 bg-rose-950/50 text-center shrink-0';
             modalResultTitle.className = 'font-display text-sm sm:text-base font-bold text-rose-300';
             modalResultTitle.textContent = `ПРОРИВ ЗАХИСТУ · +${rewardCrystals}💎`;
-            modalResultDesc.textContent = state.mode === 'endless'
-              ? `Пройдено ${state.wave} хвиль у нескінченному режимі!`
-              : `Отримано кристали за бій — використай їх у Саммоні!`;
+            modalResultDesc.textContent = rewardCrystals === 0
+              ? 'Постав хоча б одного юніта на поле, щоб отримувати 💎 за бій!'
+              : state.mode === 'endless'
+                ? `Пройдено ${state.wave} хвиль у нескінченному режимі!`
+                : `Отримано кристали за бій — використай їх у Саммоні!`;
           }
         } else {
           modalResult.classList.add('hidden');
@@ -1340,21 +2582,26 @@
         const availW = Math.max(240, rect.width - 8);
         const availH = Math.max(180, rect.height - 8);
         cellSize = Math.floor(Math.min(availW / COLS, availH / ROWS));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        currentDpr = Math.min(window.devicePixelRatio || 1, 2);
 
         const cssW = cellSize * COLS;
         const cssH = cellSize * ROWS;
 
         canvas.style.width = `${cssW}px`;
         canvas.style.height = `${cssH}px`;
-        canvas.width = Math.floor(cssW * dpr);
-        canvas.height = Math.floor(cssH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.width = Math.floor(cssW * currentDpr);
+        canvas.height = Math.floor(cssH * currentDpr);
+        ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0);
       }
 
       window.addEventListener('resize', resizeCanvas);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => resizeCanvas()).observe(canvasContainer);
+      }
 
       function spawnParticles(x, y, color, count = 8) {
+        if (settings.graphics === 'low') count = Math.min(2, count);
+        else if (settings.graphics === 'medium') count = Math.max(2, Math.ceil(count * 0.5));
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = 1.2 + Math.random() * 2.8;
@@ -1413,6 +2660,7 @@
               radius: def.radius,
               color: def.color,
               shape: def.shape,
+              regenRate: def.regenRate || 0,
               slowTimer: 0,
               slowFactor: 0
             });
@@ -1422,6 +2670,9 @@
 
         for (let i = state.enemies.length - 1; i >= 0; i--) {
           const e = state.enemies[i];
+          if (e.regenRate > 0 && e.hp > 0 && e.hp < e.maxHp) {
+            e.hp = Math.min(e.maxHp, e.hp + e.maxHp * e.regenRate * dt);
+          }
           if (e.slowTimer > 0) {
             e.slowTimer -= dt;
             if (e.slowTimer <= 0) e.slowFactor = 0;
@@ -1459,6 +2710,20 @@
         }
 
         for (const t of state.towers) {
+          const tDef = TOWER_TYPES[t.type];
+          if (tDef.isFarm) {
+            if (state.waveActive) {
+              t.cooldown -= dt;
+              if (t.cooldown <= 0) {
+                t.cooldown = 5.0;
+                const gain = Math.round(t.incomeTick);
+                state.energy += gain;
+                addFloatingText(t.col + 0.5, t.row + 0.3, `+${gain}⚡`, '#4ade80');
+                updateHUD();
+              }
+            }
+            continue;
+          }
           t.cooldown = Math.max(0, t.cooldown - dt);
           if (t.cooldown > 0) continue;
 
@@ -1482,17 +2747,48 @@
             t.angle = Math.atan2(best.y - (t.row + 0.5), best.x - (t.col + 0.5));
             t.cooldown = 1 / t.fireRate;
             const def = TOWER_TYPES[t.type];
-            state.projectiles.push({
-              x: t.col + 0.5,
-              y: t.row + 0.5,
-              target: best,
-              damage: t.damage,
-              speed: def.projSpeed,
-              color: def.color,
-              splash: def.splash,
-              slow: def.slow,
-              type: t.type
-            });
+            const isMax = t.level >= (def.maxLevel || 5);
+            const isCrit = isMax && Math.random() < 0.25;
+            const shotDmg = isCrit ? t.damage * 2.2 : t.damage;
+            const isBeam = ['laser', 'sniper', 'prism', 'photon', 'tesla', 'hyperion'].includes(t.type);
+            if (isBeam) {
+              state.beams.push({
+                x1: t.col + 0.5,
+                y1: t.row + 0.5,
+                x2: best.x,
+                y2: best.y,
+                color: isCrit ? '#facc15' : def.color,
+                zigzag: t.type === 'tesla',
+                width: (t.type === 'sniper' || t.type === 'photon' || t.type === 'hyperion') ? 3.4 : 2.0,
+                life: 0.12,
+                maxLife: 0.12
+              });
+              if (def.splash > 0) {
+                for (const e of state.enemies) {
+                  if (Math.hypot(e.x - best.x, e.y - best.y) <= def.splash) {
+                    e.hp -= shotDmg;
+                  }
+                }
+                state.rings.push({ x: best.x, y: best.y, radius: def.splash, color: isCrit ? '#facc15' : def.color, life: 0.25, maxLife: 0.25 });
+              } else {
+                best.hp -= shotDmg;
+              }
+              if (isCrit) addFloatingText(best.x, best.y - 0.25, 'CRIT!', '#facc15');
+              spawnParticles(best.x, best.y, isCrit ? '#facc15' : def.color, 5);
+            } else {
+              state.projectiles.push({
+                x: t.col + 0.5,
+                y: t.row + 0.5,
+                target: best,
+                damage: shotDmg,
+                isCrit,
+                speed: def.projSpeed,
+                color: isCrit ? '#facc15' : def.color,
+                splash: def.splash,
+                slow: def.slow,
+                type: t.type
+              });
+            }
             sound.play(t.type);
           }
         }
@@ -1510,6 +2806,7 @@
           const step = p.speed * dt;
 
           if (dist <= step + 0.15) {
+            if (p.isCrit) addFloatingText(p.target.x, p.target.y - 0.25, 'CRIT!', '#facc15');
             if (p.splash > 0) {
               for (const e of state.enemies) {
                 if (Math.hypot(e.x - p.target.x, e.y - p.target.y) <= p.splash) {
@@ -1521,6 +2818,7 @@
                 }
               }
               spawnParticles(p.target.x, p.target.y, p.color, 12);
+              state.rings.push({ x: p.target.x, y: p.target.y, radius: p.splash, color: p.color, life: 0.28, maxLife: 0.28 });
             } else {
               p.target.hp -= p.damage;
               spawnParticles(p.target.x, p.target.y, p.color, 5);
@@ -1537,24 +2835,88 @@
           const e = state.enemies[i];
           if (e.hp <= 0) {
             state.energy += e.reward;
+            addQuestProgress('kills', 1, false);
             energyChanged = true;
             sound.play('kill');
             spawnParticles(e.x, e.y, e.color, 14);
             addFloatingText(e.x, e.y - 0.2, `+${e.reward}⚡`, '#facc15');
+            const eDef = ENEMY_TYPES[e.type];
+            if (eDef && eDef.splitType) {
+              const childDef = ENEMY_TYPES[eDef.splitType];
+              const cnt = eDef.splitCount || 2;
+              for (let s = 0; s < cnt; s++) {
+                state.enemies.push({
+                  type: eDef.splitType,
+                  x: e.x + (s - 0.5) * 0.18,
+                  y: e.y + (s - 0.5) * 0.18,
+                  wpIndex: e.wpIndex,
+                  hp: childDef.hp * (e.maxHp / eDef.hp) * 0.55,
+                  maxHp: childDef.hp * (e.maxHp / eDef.hp) * 0.55,
+                  speed: childDef.speed,
+                  reward: Math.max(2, Math.floor(childDef.reward * 0.5)),
+                  radius: childDef.radius,
+                  color: childDef.color,
+                  shape: childDef.shape,
+                  regenRate: childDef.regenRate || 0,
+                  slowTimer: 0,
+                  slowFactor: 1
+                });
+              }
+            }
             state.enemies.splice(i, 1);
           }
         }
 
         if (state.waveActive && state.spawnQueue.length === 0 && state.enemies.length === 0) {
           state.waveActive = false;
-          const waveBonus = 15 + state.wave * 3;
+          if (state.wave > 0) {
+            addBattlePassXp(15);
+            addQuestProgress('waves', 1, true);
+          }
+          let farmBonus = 0;
+          for (const t of state.towers) {
+            if (TOWER_TYPES[t.type].isFarm) {
+              const g = Math.round(t.incomeWave);
+              farmBonus += g;
+              addFloatingText(t.col + 0.5, t.row + 0.3, `+${g}⚡`, '#4ade80');
+            }
+          }
+          const waveBonus = 12 + state.wave * 2 + farmBonus;
           state.energy += waveBonus;
           energyChanged = true;
           addFloatingText(COLS / 2, ROWS / 2, `Хвиля ${state.wave} пройдена! +${waveBonus}⚡`, '#22ff88');
 
-          if (state.mode === 'endless' && state.wave > progress.endlessBest) {
-            progress.endlessBest = state.wave;
-            saveProgress(progress);
+          if (state.mode === 'boss_rush') {
+            if (state.wave % 5 === 0) {
+              progress.crystals += 25;
+              progress.coins = (progress.coins || 0) + 10;
+              saveProgress(progress);
+              updateHUD();
+              addFloatingText(COLS / 2, ROWS / 2 - 0.8, 'Бос-хвиля! +25💎 +10 Чорних Дір', '#fb7185');
+            }
+            if (state.wave > (progress.bossRushWins || 0)) {
+              progress.bossRushWins = state.wave;
+              saveProgress(progress);
+            }
+          }
+
+          if (state.mode === 'endless') {
+            if (state.wave % 5 === 0) {
+              progress.crystals += 10;
+              saveProgress(progress);
+              addFloatingText(COLS / 2, ROWS / 2 - 0.6, 'Бос переможений! +10💎', '#38bdf8');
+            }
+            if (state.wave % 10 === 0) {
+              progress.coins = (progress.coins || 0) + 10;
+              saveProgress(progress);
+              updateHUD();
+              addFloatingText(COLS / 2, ROWS / 2 - 1.1, '10 хвиль! +10 Чорних Дір', '#e879f9');
+            }
+            if (state.wave > progress.endlessBest) {
+              progress.endlessBest = state.wave;
+              saveProgress(progress);
+              syncScoreToFirebase();
+            }
           }
 
           if (state.mode === 'level' && state.wave >= state.maxWaves) {
@@ -1563,6 +2925,16 @@
         }
 
         if (energyChanged) updateHUD();
+
+        for (let i = state.beams.length - 1; i >= 0; i--) {
+          state.beams[i].life -= dt;
+          if (state.beams[i].life <= 0) state.beams.splice(i, 1);
+        }
+
+        for (let i = state.rings.length - 1; i >= 0; i--) {
+          state.rings[i].life -= dt;
+          if (state.rings[i].life <= 0) state.rings.splice(i, 1);
+        }
 
         for (let i = state.particles.length - 1; i >= 0; i--) {
           const pt = state.particles[i];
@@ -1583,38 +2955,57 @@
       function triggerGameOver() {
         state.gameOver = true;
         state.waveActive = false;
-        const reward = state.mode === 'endless' ? 15 + state.wave * 5 : 10 + state.wave * 3;
+        const reward = state.placedAnyTower
+          ? (state.mode === 'endless' ? 15 + state.wave * 5 : (state.mode === 'boss_rush' ? 20 + state.wave * 6 : 10 + state.wave * 3))
+          : 0;
         progress.crystals += reward;
+        if (state.placedAnyTower) { addBattlePassXp(20); addQuestProgress('games', 1, false); }
         if (state.mode === 'endless' && state.wave > progress.endlessBest) {
           progress.endlessBest = state.wave;
         }
         saveProgress(progress);
+        syncScoreToFirebase();
         updateHUD();
         openHubModal('arenas', 'lose', reward);
       }
 
       function triggerVictory() {
         state.victory = true;
-        const reward = 60 + state.levelId * 15;
+        const isBossRush = state.mode === 'boss_rush';
+        const reward = isBossRush ? 120 : (60 + state.levelId * 15);
         progress.crystals += reward;
-        if (!progress.completedLevels.includes(state.levelId)) {
-          progress.completedLevels.push(state.levelId);
-        }
-        if (state.levelId >= progress.unlockedLevel && state.levelId < LEVELS.length) {
-          progress.unlockedLevel = state.levelId + 1;
+        progress.coins = (progress.coins || 0) + (isBossRush ? 20 : 25);
+        addBattlePassXp(60);
+        addQuestProgress('games', 1, false);
+        if (isBossRush) {
+          progress.bossRushWins = (progress.bossRushWins || 0) + 1;
+        } else {
+          if (!progress.completedLevels.includes(state.levelId)) {
+            progress.completedLevels.push(state.levelId);
+          }
+          if (state.levelId >= progress.unlockedLevel && state.levelId < LEVELS.length) {
+            progress.unlockedLevel = state.levelId + 1;
+          }
         }
         saveProgress(progress);
+        syncScoreToFirebase();
         updateHUD();
         openHubModal('arenas', 'win', reward);
       }
 
       function draw() {
+        ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0);
         const w = COLS * cellSize;
         const h = ROWS * cellSize;
 
-        ctx.fillStyle = '#070a17';
+        // 1. Detailed cyber-space background
+        const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, cellSize, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+        bgGrad.addColorStop(0, '#0d142b');
+        bgGrad.addColorStop(1, '#050812');
+        ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, w, h);
 
+        // Subtle tech grid + micro-pads on buildable tiles
         ctx.strokeStyle = 'rgba(0, 243, 255, 0.08)';
         ctx.lineWidth = 1;
         for (let c = 0; c <= COLS; c++) {
@@ -1630,36 +3021,124 @@
           ctx.stroke();
         }
 
+        if (settings.graphics !== 'low') {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.06)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+          ctx.lineWidth = 1;
+          for (let c = 0; c < COLS; c++) {
+            for (let r = 0; r < ROWS; r++) {
+              if (state.pathCells.has(`${c},${r}`)) continue;
+              const pad = cellSize * 0.14;
+              const x0 = c * cellSize + pad;
+              const y0 = r * cellSize + pad;
+              const sz = cellSize - pad * 2;
+              if ((c + r) % 2 === 0) {
+                ctx.fillRect(x0, y0, sz, sz);
+              }
+              // Corner micro rivets
+              const dot = 1.3;
+              ctx.fillRect(x0 + 2, y0 + 2, dot, dot);
+              ctx.fillRect(x0 + sz - 3, y0 + sz - 3, dot, dot);
+            }
+          }
+        }
+
+        // 2. Detailed cyber-track road & animated portals
         if (state.pathWaypoints.length > 1) {
           ctx.save();
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
 
-          ctx.beginPath();
-          state.pathWaypoints.forEach(([x, y], idx) => {
-            const px = (x + 0.5) * cellSize;
-            const py = (y + 0.5) * cellSize;
-            if (idx === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          });
-          ctx.strokeStyle = 'rgba(255, 0, 170, 0.16)';
-          ctx.lineWidth = cellSize * 0.72;
+          const tracePath = () => {
+            ctx.beginPath();
+            state.pathWaypoints.forEach(([x, y], idx) => {
+              const px = (x + 0.5) * cellSize;
+              const py = (y + 0.5) * cellSize;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+          };
+
+          // Outer neon rim
+          tracePath();
+          ctx.strokeStyle = 'rgba(236, 72, 153, 0.25)';
+          ctx.lineWidth = cellSize * 0.78;
           ctx.stroke();
 
-          ctx.strokeStyle = 'rgba(0, 243, 255, 0.45)';
-          ctx.lineWidth = 3;
-          ctx.setLineDash([8, 10]);
-          ctx.lineDashOffset = -state.time * 28;
+          // Dark armored roadbed
+          tracePath();
+          ctx.strokeStyle = '#0b1224';
+          ctx.lineWidth = cellSize * 0.62;
+          ctx.stroke();
+
+          // Inner neon guide rails
+          tracePath();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+          ctx.lineWidth = cellSize * 0.54;
+          ctx.stroke();
+          tracePath();
+          ctx.strokeStyle = '#090e1d';
+          ctx.lineWidth = cellSize * 0.46;
+          ctx.stroke();
+
+          // Flowing energy stream
+          tracePath();
+          ctx.strokeStyle = 'rgba(0, 243, 255, 0.52)';
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([10, 12]);
+          ctx.lineDashOffset = -state.time * 32;
           ctx.stroke();
           ctx.restore();
 
+          // Start Portal
           const start = state.pathWaypoints[0];
-          const end = state.pathWaypoints[state.pathWaypoints.length - 1];
-
+          const sx = (start[0] + 0.5) * cellSize;
+          const sy = (start[1] + 0.5) * cellSize;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(state.time * 1.4);
+          ctx.strokeStyle = '#22ff88';
+          ctx.lineWidth = 2;
+          ctx.shadowColor = '#22ff88';
+          ctx.shadowBlur = getShadowBlur(10);
+          ctx.beginPath();
+          ctx.arc(0, 0, cellSize * 0.34, 0, Math.PI * 1.6);
+          ctx.stroke();
+          ctx.rotate(-state.time * 1.4);
           ctx.fillStyle = 'rgba(34, 255, 136, 0.25)';
-          ctx.fillRect(start[0] * cellSize + 3, start[1] * cellSize + 3, cellSize - 6, cellSize - 6);
+          ctx.beginPath();
+          ctx.arc(0, 0, cellSize * 0.26, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#22ff88';
+          ctx.beginPath();
+          ctx.moveTo(-cellSize * 0.08, -cellSize * 0.12);
+          ctx.lineTo(cellSize * 0.13, 0);
+          ctx.lineTo(-cellSize * 0.08, cellSize * 0.12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // End Base Core
+          const end = state.pathWaypoints[state.pathWaypoints.length - 1];
+          const ex0 = (end[0] + 0.5) * cellSize;
+          const ey0 = (end[1] + 0.5) * cellSize;
+          const pulseEnd = 1 + Math.sin(state.time * 4) * 0.08;
+          ctx.save();
+          ctx.translate(ex0, ey0);
+          ctx.strokeStyle = '#ff2a55';
+          ctx.lineWidth = 2.2;
+          ctx.shadowColor = '#ff2a55';
+          ctx.shadowBlur = getShadowBlur(12);
+          ctx.beginPath();
+          ctx.arc(0, 0, cellSize * 0.35 * pulseEnd, 0, Math.PI * 2);
+          ctx.stroke();
           ctx.fillStyle = 'rgba(255, 42, 85, 0.3)';
-          ctx.fillRect(end[0] * cellSize + 3, end[1] * cellSize + 3, cellSize - 6, cellSize - 6);
+          ctx.fill();
+          ctx.rotate(-state.time * 1.8);
+          ctx.strokeStyle = '#fda4af';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-cellSize * 0.14, -cellSize * 0.14, cellSize * 0.28, cellSize * 0.28);
+          ctx.restore();
         }
 
         if (state.hoverCell && !state.selectedPlacedTower) {
@@ -1675,7 +3154,7 @@
           if (canPlace) {
             ctx.beginPath();
             ctx.arc((col + 0.5) * cellSize, (row + 0.5) * cellSize, def.range * cellSize, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(0, 243, 255, 0.3)';
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)';
             ctx.lineWidth = 1.5;
             ctx.stroke();
           }
@@ -1692,82 +3171,314 @@
           ctx.stroke();
         }
 
+        // 3. Detailed Towers (Armored base + specialized turret geometry)
         for (const t of state.towers) {
           const def = TOWER_TYPES[t.type];
           const cx = (t.col + 0.5) * cellSize;
           const cy = (t.row + 0.5) * cellSize;
-          const r = cellSize * 0.34;
+          const r = cellSize * 0.36;
 
           ctx.save();
           ctx.translate(cx, cy);
 
+          // MAX level golden rotating aura
+          if (t.level >= (def.maxLevel || 5)) {
+            const pulse = 1 + Math.sin(state.time * 5) * 0.1;
+            ctx.save();
+            ctx.rotate(state.time * 1.5);
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.28 * pulse, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([5, 4]);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Corner stabilizer pads
+          ctx.fillStyle = '#1e293b';
+          const padOff = r * 0.68;
+          const padSz = r * 0.32;
+          ctx.fillRect(-padOff - padSz / 2, -padOff - padSz / 2, padSz, padSz);
+          ctx.fillRect(padOff - padSz / 2, -padOff - padSz / 2, padSz, padSz);
+          ctx.fillRect(-padOff - padSz / 2, padOff - padSz / 2, padSz, padSz);
+          ctx.fillRect(padOff - padSz / 2, padOff - padSz / 2, padSz, padSz);
+
+          // Main circular base
           ctx.beginPath();
           ctx.arc(0, 0, r, 0, Math.PI * 2);
-          ctx.fillStyle = '#0f172a';
+          ctx.fillStyle = '#0b1224';
           ctx.fill();
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2.4;
           ctx.strokeStyle = def.color;
           ctx.shadowColor = def.color;
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = getShadowBlur(10);
           ctx.stroke();
 
-          ctx.rotate(t.angle);
-          ctx.fillStyle = def.color;
-          ctx.fillRect(0, -3, r * 1.15, 6);
-
-          ctx.rotate(-t.angle);
+          // Inner energy ring
           ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.66, 0, Math.PI * 2);
+          ctx.strokeStyle = def.color + '66';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          if (def.isFarm) {
+            ctx.save();
+            ctx.rotate(state.time * 0.8);
+            ctx.strokeStyle = def.color;
+            ctx.lineWidth = 1.5;
+            for (let k = 0; k < 4; k++) {
+              ctx.rotate(Math.PI / 2);
+              ctx.beginPath();
+              ctx.moveTo(r * 0.45, 0);
+              ctx.lineTo(r * 0.85, 0);
+              ctx.stroke();
+            }
+            ctx.restore();
+            ctx.font = `${Math.max(12, Math.floor(r * 1.1))}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(def.icon, 0, 1);
+          } else {
+            ctx.rotate(t.angle);
+            const isSniper = ['sniper', 'photon', 'hyperion', 'celestial', 'quasar'].includes(t.type);
+            const isTwin = ['pulse', 'vulcan', 'tesla', 'spark', 'valkyrie'].includes(t.type);
+            const isHeavy = ['plasma', 'nova', 'supernova', 'omega', 'eclipse', 'voidlord', 'singularity', 'archon'].includes(t.type);
+
+            if (isSniper) {
+              // Long rail barrel + glowing muzzle
+              ctx.fillStyle = '#1e293b';
+              ctx.fillRect(0, -4, r * 1.45, 8);
+              ctx.fillStyle = def.color;
+              ctx.fillRect(r * 0.2, -2, r * 1.32, 4);
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(r * 1.35, -2.5, 4, 5);
+            } else if (isTwin) {
+              // Dual barrels
+              ctx.fillStyle = def.color;
+              ctx.fillRect(r * 0.1, -5.5, r * 1.08, 3.2);
+              ctx.fillRect(r * 0.1, 2.3, r * 1.08, 3.2);
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(r * 1.05, -5.5, 2.5, 3.2);
+              ctx.fillRect(r * 1.05, 2.3, 2.5, 3.2);
+            } else if (isHeavy) {
+              // Heavy wide cannon + energy core
+              ctx.fillStyle = '#1e293b';
+              ctx.fillRect(0, -6.5, r * 1.1, 13);
+              ctx.fillStyle = def.color;
+              ctx.fillRect(r * 0.15, -4.5, r * 1.02, 9);
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(r * 0.95, 0, 2.8, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              // Standard detailed barrel
+              ctx.fillStyle = def.color;
+              ctx.fillRect(0, -3.5, r * 1.18, 7);
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(r * 0.98, -2, 3, 4);
+            }
+
+            // Turret center cap
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+            ctx.fillStyle = def.color;
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+
+            ctx.rotate(-t.angle);
+          }
+
+          // Level indicator pips
           ctx.fillStyle = '#facc15';
           for (let lv = 0; lv < t.level; lv++) {
             ctx.beginPath();
-            ctx.arc(-((t.level - 1) * 4) / 2 + lv * 4, r + 5, 1.6, 0, Math.PI * 2);
+            ctx.arc(-((t.level - 1) * 4) / 2 + lv * 4, r + 5, 1.5, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
         }
 
+        // 4. Detailed Enemies (armor, glowing core, rotors/wings, frost ring)
         for (const e of state.enemies) {
           const ex = e.x * cellSize;
           const ey = e.y * cellSize;
           const er = e.radius * cellSize;
+          const mainColor = e.slowTimer > 0 ? '#38bdf8' : e.color;
 
           ctx.save();
           ctx.translate(ex, ey);
-          ctx.shadowColor = e.slowTimer > 0 ? '#38bdf8' : e.color;
-          ctx.shadowBlur = 10;
-          ctx.fillStyle = e.slowTimer > 0 ? '#38bdf8' : e.color;
+          ctx.shadowColor = mainColor;
+          ctx.shadowBlur = getShadowBlur(10);
 
-          ctx.beginPath();
-          if (e.shape === 'circle') {
-            ctx.arc(0, 0, er, 0, Math.PI * 2);
-          } else if (e.shape === 'square') {
-            ctx.rect(-er, -er, er * 2, er * 2);
-          } else if (e.shape === 'triangle') {
-            ctx.moveTo(0, -er);
-            ctx.lineTo(er, er);
-            ctx.lineTo(-er, er);
-            ctx.closePath();
-          } else {
-            const sides = e.shape === 'boss' ? 8 : 6;
+          const drawPoly = (sides, rad, rot = 0) => {
+            ctx.beginPath();
             for (let s = 0; s < sides; s++) {
-              const a = (s / sides) * Math.PI * 2;
-              const px = Math.cos(a) * er;
-              const py = Math.sin(a) * er;
+              const a = rot + (s / sides) * Math.PI * 2;
+              const px = Math.cos(a) * rad;
+              const py = Math.sin(a) * rad;
               if (s === 0) ctx.moveTo(px, py);
               else ctx.lineTo(px, py);
             }
             ctx.closePath();
+          };
+
+          ctx.fillStyle = mainColor;
+          ctx.strokeStyle = '#090d16';
+          ctx.lineWidth = 1.6;
+
+          if (e.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, er, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (e.shape === 'square') {
+            ctx.fillRect(-er, -er, er * 2, er * 2);
+            ctx.strokeRect(-er, -er, er * 2, er * 2);
+            // Tank armor plates & turret
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-er * 0.55, -er * 0.55, er * 1.1, er * 1.1);
+            ctx.fillStyle = mainColor;
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (e.shape === 'triangle') {
+            ctx.beginPath();
+            ctx.moveTo(0, -er * 1.1);
+            ctx.lineTo(er, er * 0.9);
+            ctx.lineTo(0, er * 0.5);
+            ctx.lineTo(-er, er * 0.9);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(0, -er * 0.1, er * 0.22, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (e.shape === 'arrow') {
+            ctx.beginPath();
+            ctx.moveTo(0, -er * 1.25);
+            ctx.lineTo(er * 0.85, er * 0.65);
+            ctx.lineTo(0, er * 0.2);
+            ctx.lineTo(-er * 0.85, er * 0.65);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          } else if (e.shape === 'shield') {
+            drawPoly(6, er, 0);
+            ctx.fill();
+            ctx.stroke();
+            ctx.strokeStyle = '#e0f2fe';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 1.18, -Math.PI * 0.75, Math.PI * 0.75);
+            ctx.stroke();
+          } else if (e.shape === 'star') {
+            ctx.beginPath();
+            for (let s = 0; s < 10; s++) {
+              const rad = s % 2 === 0 ? er * 1.15 : er * 0.52;
+              const a = state.time * 1.6 + (s / 10) * Math.PI * 2;
+              const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+              if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          } else if (e.shape === 'carrier') {
+            ctx.fillRect(-er * 1.1, -er * 0.7, er * 2.2, er * 1.4);
+            ctx.strokeRect(-er * 1.1, -er * 0.7, er * 2.2, er * 1.4);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-er * 0.6, -er * 0.35, er * 1.2, er * 0.7);
+            ctx.fillStyle = '#f0abfc';
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 0.25, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (e.shape === 'diamond') {
+            ctx.globalAlpha = 0.88;
+            ctx.beginPath();
+            ctx.moveTo(0, -er * 1.2);
+            ctx.lineTo(er * 0.92, 0);
+            ctx.lineTo(0, er * 1.2);
+            ctx.lineTo(-er * 0.92, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#e0f2fe';
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 0.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          } else if (e.shape === 'cross') {
+            const c = er * 0.38;
+            ctx.beginPath();
+            ctx.moveTo(-c, -er); ctx.lineTo(c, -er); ctx.lineTo(c, -c);
+            ctx.lineTo(er, -c); ctx.lineTo(er, c); ctx.lineTo(c, c);
+            ctx.lineTo(c, er); ctx.lineTo(-c, er); ctx.lineTo(-c, c);
+            ctx.lineTo(-er, c); ctx.lineTo(-er, -c); ctx.lineTo(-c, -c);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(-c * 0.45, -er * 0.55, c * 0.9, er * 1.1);
+            ctx.fillRect(-er * 0.55, -c * 0.45, er * 1.1, c * 0.9);
+          } else if (e.shape === 'boss') {
+            // Armored Boss with rotating shield & glowing core
+            drawPoly(8, er, state.time * 0.6);
+            ctx.fill();
+            ctx.stroke();
+            ctx.strokeStyle = '#fda4af';
+            ctx.lineWidth = 1.5;
+            drawPoly(8, er * 1.22, -state.time * 0.9);
+            ctx.stroke();
+            ctx.fillStyle = '#090d16';
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 0.24, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Drone / Juggernaut with spinning rotor/armor
+            const sides = e.shape === 'octagon' ? 8 : 6;
+            drawPoly(sides, er, state.time * 1.8);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 0.48, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 0.22, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.fill();
 
           ctx.shadowBlur = 0;
+          // Frost crystal ring if slowed
+          if (e.slowTimer > 0) {
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.85)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(0, 0, er * 1.28, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
           if (e.hp < e.maxHp) {
-            const bw = er * 2.2;
-            const bh = 3.5;
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-            ctx.fillRect(-bw / 2, -er - 8, bw, bh);
-            ctx.fillStyle = '#22ff88';
-            ctx.fillRect(-bw / 2, -er - 8, bw * Math.max(0, e.hp / e.maxHp), bh);
+            const bw = er * 2.3;
+            const bh = e.shape === 'boss' ? 4.5 : 3.5;
+            ctx.fillStyle = 'rgba(9, 13, 22, 0.92)';
+            ctx.fillRect(-bw / 2 - 0.5, -er - 9.5, bw + 1, bh + 1);
+            ctx.fillStyle = e.shape === 'boss' ? '#fb7185' : '#22ff88';
+            ctx.fillRect(-bw / 2, -er - 9, bw * Math.max(0, e.hp / e.maxHp), bh);
           }
           ctx.restore();
         }
@@ -1778,8 +3489,43 @@
           ctx.arc(p.x * cellSize, p.y * cellSize, p.splash > 0 ? 4.5 : 3, 0, Math.PI * 2);
           ctx.fillStyle = p.color;
           ctx.shadowColor = p.color;
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = getShadowBlur(10);
           ctx.fill();
+          ctx.restore();
+        }
+
+        for (const r of state.rings) {
+          const prog = 1 - r.life / r.maxLife;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, r.life / r.maxLife) * 0.75;
+          ctx.strokeStyle = r.color;
+          ctx.shadowColor = r.color;
+          ctx.shadowBlur = getShadowBlur(12);
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(r.x * cellSize, r.y * cellSize, Math.max(2, r.radius * cellSize * prog), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        for (const b of state.beams) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.life / b.maxLife);
+          ctx.strokeStyle = b.color;
+          ctx.shadowColor = b.color;
+          ctx.shadowBlur = getShadowBlur(12);
+          ctx.lineWidth = b.width;
+          ctx.beginPath();
+          const x1 = b.x1 * cellSize, y1 = b.y1 * cellSize;
+          const x2 = b.x2 * cellSize, y2 = b.y2 * cellSize;
+          ctx.moveTo(x1, y1);
+          if (b.zigzag) {
+            const mx = (x1 + x2) / 2 + (Math.random() - 0.5) * cellSize * 0.35;
+            const my = (y1 + y2) / 2 + (Math.random() - 0.5) * cellSize * 0.35;
+            ctx.lineTo(mx, my);
+          }
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
           ctx.restore();
         }
 
@@ -1854,21 +3600,32 @@
         }
 
         const def = TOWER_TYPES[state.selectedTowerType];
+        if (def.isFarm) {
+          const farmCount = state.towers.filter(t => TOWER_TYPES[t.type].isFarm).length;
+          if (farmCount >= 4) {
+            showToast('Ліміт ферм: максимум 4 на карті!');
+            return;
+          }
+        }
         if (state.energy < def.cost) {
           showToast(`Потрібно ${def.cost}⚡ енергії!`);
           return;
         }
 
         state.energy -= def.cost;
+        state.placedAnyTower = true;
+        addQuestProgress('builds', 1, true);
         state.towers.push({
           col: cell.col,
           row: cell.row,
           type: def.id,
           level: 1,
           damage: def.damage * getUnitRankMultiplier(def.id),
+          incomeWave: (def.incomeWave || 0) * getUnitRankMultiplier(def.id),
+          incomeTick: (def.incomeTick || 0) * getUnitRankMultiplier(def.id),
           range: def.range,
           fireRate: def.fireRate,
-          cooldown: 0,
+          cooldown: def.isFarm ? 5.0 : 0,
           angle: 0,
           targetMode: 'first',
           totalSpent: def.cost
@@ -1889,9 +3646,15 @@
         state.energy -= cost;
         t.totalSpent += cost;
         t.level += 1;
-        t.damage *= 1.38;
-        t.range += 0.2;
-        t.fireRate *= 1.08;
+        addQuestProgress('builds', 1, true);
+        if (def.isFarm) {
+          t.incomeWave *= 1.32;
+          t.incomeTick *= 1.32;
+        } else {
+          t.damage *= 1.38;
+          t.range += 0.2;
+          t.fireRate *= 1.08;
+        }
         sound.play('build');
         spawnParticles(t.col + 0.5, t.row + 0.5, '#facc15', 12);
         updateHUD();
@@ -1910,12 +3673,18 @@
           state.energy -= cost;
           t.totalSpent += cost;
           t.level += 1;
-          t.damage *= 1.38;
-          t.range += 0.2;
-          t.fireRate *= 1.08;
+          if (def.isFarm) {
+            t.incomeWave *= 1.32;
+            t.incomeTick *= 1.32;
+          } else {
+            t.damage *= 1.38;
+            t.range += 0.2;
+            t.fireRate *= 1.08;
+          }
           upgraded++;
         }
         if (upgraded > 0) {
+          addQuestProgress('builds', upgraded, true);
           sound.play('build');
           spawnParticles(t.col + 0.5, t.row + 0.5, '#facc15', 22);
           showToast(`${def.name} покращено до Рів. ${t.level}!`);
@@ -1944,7 +3713,9 @@
           spawnParticles(e.x, e.y, '#00f3ff', 6);
         }
         state.empCooldown = 20;
+        addQuestProgress('emp', 1, true);
         state.empFlash = 0.45;
+        state.rings.push({ x: COLS / 2, y: ROWS / 2, radius: COLS * 0.75, color: '#00f3ff', life: 0.45, maxLife: 0.45 });
         showToast(`⚡ EMP-Імпульс! -${empDmg} HP всім`);
         updateHUD();
       });
@@ -2000,8 +3771,44 @@
       unitsBtn.addEventListener('click', () => openHubModal('units', null));
       crystalsBtn.addEventListener('click', () => openHubModal('summon', null));
       accountBtn.addEventListener('click', () => openHubModal('account', null));
+      coinsHudBtn.addEventListener('click', () => openHubModal('shop', null));
+      settingsHudBtn.addEventListener('click', () => openHubModal('settings', null));
+      buyCosmic1Btn.addEventListener('click', () => openCosmicCase(1));
+      buyCosmic3Btn.addEventListener('click', () => openCosmicCase(3));
+      buyCosmic10Btn.addEventListener('click', () => openCosmicCase(10));
+      subTabDeckBtn.addEventListener('click', () => {
+        unitsDeckSection.classList.remove('hidden');
+        unitsIndexSection.classList.add('hidden');
+        subTabDeckBtn.className = 'py-1.5 rounded-xl border border-cyan-400/70 bg-cyan-500/20 text-cyan-200 text-xs font-bold transition';
+        subTabIndexBtn.className = 'py-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-xs font-bold transition';
+      });
+      subTabIndexBtn.addEventListener('click', () => {
+        unitsDeckSection.classList.add('hidden');
+        unitsIndexSection.classList.remove('hidden');
+        subTabIndexBtn.className = 'py-1.5 rounded-xl border border-amber-400/70 bg-amber-500/20 text-amber-200 text-xs font-bold transition';
+        subTabDeckBtn.className = 'py-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 text-xs font-bold transition';
+        renderUnitsIndex();
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          settings.lang = btn.dataset.lang;
+          saveSettings();
+          applyLanguage();
+          renderSettingsTab();
+        });
+      });
+      document.querySelectorAll('.gfx-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          settings.graphics = btn.dataset.gfx;
+          saveSettings();
+          renderSettingsTab();
+          showToast(tr('setGfxTitle') + ': ' + btn.textContent);
+        });
+      });
+      applyLanguage();
+      refreshLeadersBtn.addEventListener('click', () => renderLeaderboard());
 
-      accRegisterBtn.addEventListener('click', () => {
+      accRegisterBtn.addEventListener('click', async () => {
         const uname = accUserInput.value.trim();
         const pass = accPassInput.value;
         if (uname.length < 2) {
@@ -2016,20 +3823,55 @@
           showAccountMsg('Такий акаунт уже існує! Натисни «Увійти»', true);
           return;
         }
+        accRegisterBtn.disabled = true;
+        showAccountMsg('🔄 Перевірка та створення акаунта...', false);
+        const cloudExisting = await fetchAccountFromFirebase(uname);
+        accRegisterBtn.disabled = false;
+        if (cloudExisting) {
+          showAccountMsg('Такий акаунт уже існує в хмарі! Натисни «Увійти»', true);
+          return;
+        }
         const initialProg = accMigrateCheck.checked ? JSON.parse(JSON.stringify(progress)) : defaultProgress();
-        accountStore.accounts[uname] = { password: pass, createdAt: Date.now(), progress: initialProg };
+        const now = Date.now();
+        accountStore.accounts[uname] = { password: pass, createdAt: now, updatedAt: now, progress: initialProg };
         accountStore.activeUser = uname;
         saveAccountStore(accountStore);
+        await syncAccountToFirebase(uname);
+        syncScoreToFirebase();
         accUserInput.value = '';
         accPassInput.value = '';
         applyAccountSwitch();
-        showAccountMsg(`Акаунт «${uname}» створено!`, false);
+        showAccountMsg(`Акаунт «${uname}» створено та збережено в хмарі!`, false);
       });
 
-      accLoginBtn.addEventListener('click', () => {
+      accLoginBtn.addEventListener('click', async () => {
         const uname = accUserInput.value.trim();
         const pass = accPassInput.value;
-        const acc = accountStore.accounts[uname];
+        if (!uname) {
+          showAccountMsg('Введи нікнейм', true);
+          return;
+        }
+        accLoginBtn.disabled = true;
+        showAccountMsg('🔄 Пошук акаунта...', false);
+        let localKey = Object.keys(accountStore.accounts).find(k => k.toLowerCase() === uname.toLowerCase()) || uname;
+        let acc = accountStore.accounts[localKey];
+        const cloudAcc = await fetchAccountFromFirebase(uname);
+        accLoginBtn.disabled = false;
+
+        if (cloudAcc) {
+          const canonicalName = cloudAcc.username || uname;
+          if (!acc || (cloudAcc.updatedAt || 0) >= (acc.updatedAt || 0)) {
+            accountStore.accounts[canonicalName] = {
+              password: cloudAcc.password,
+              createdAt: cloudAcc.createdAt || Date.now(),
+              updatedAt: cloudAcc.updatedAt || Date.now(),
+              progress: cloudAcc.progress || defaultProgress()
+            };
+            localKey = canonicalName;
+            acc = accountStore.accounts[canonicalName];
+          }
+        }
+
         if (!acc) {
           showAccountMsg('Акаунт не знайдено', true);
           return;
@@ -2038,12 +3880,13 @@
           showAccountMsg('Невірний пароль', true);
           return;
         }
-        accountStore.activeUser = uname;
+        accountStore.activeUser = localKey;
         saveAccountStore(accountStore);
+        syncAccountToFirebase(localKey);
         accUserInput.value = '';
         accPassInput.value = '';
         applyAccountSwitch();
-        showAccountMsg(`Вітаємо, ${uname}!`, false);
+        showAccountMsg(`Вітаємо, ${localKey}! Прогрес завантажено.`, false);
       });
 
       accLogoutBtn.addEventListener('click', () => {
@@ -2051,6 +3894,27 @@
         saveAccountStore(accountStore);
         applyAccountSwitch();
         showAccountMsg('Ви перейшли в режим Гостя', false);
+      });
+
+      accDeleteSelfBtn.addEventListener('click', () => {
+        if (!accountStore.activeUser) return;
+        accDeleteConfirmRow.classList.remove('hidden');
+      });
+
+      accDeleteCancelBtn.addEventListener('click', () => {
+        accDeleteConfirmRow.classList.add('hidden');
+      });
+
+      accDeleteConfirmBtn.addEventListener('click', () => {
+        const uname = accountStore.activeUser;
+        if (!uname) return;
+        delete accountStore.accounts[uname];
+        accountStore.activeUser = null;
+        saveAccountStore(accountStore);
+        deleteScoreFromFirebase(uname);
+        applyAccountSwitch();
+        showAccountMsg(`Акаунт «${uname}» видалено`, false);
+        showToast(`Акаунт ${uname} видалено`);
       });
 
       closeModalBtn.addEventListener('click', () => {
@@ -2064,9 +3928,56 @@
       summon1Btn.addEventListener('click', () => performSummon(1));
       summon5Btn.addEventListener('click', () => performSummon(5));
 
+      dailyBonusBtn.addEventListener('click', () => {
+        const now = Date.now();
+        const dayMs = 24 * 60 * 60 * 1000;
+        if (now - (progress.lastDailyClaim || 0) < dayMs) return;
+        sound.unlock();
+        sound.play('summon');
+        progress.crystals += 80;
+        progress.lastDailyClaim = now;
+        saveProgress(progress);
+        updateHUD();
+        refreshDailyBonusUI();
+        showToast('🎁 Отримано +80💎!');
+      });
+
+      const PROMO_CODES = {
+        NEON2026: 150,
+        MYTHIC: 250,
+        BELUGA: 300
+      };
+
+      promoBtn.addEventListener('click', () => {
+        const code = promoInput.value.trim().toUpperCase();
+        if (!code) return;
+        const reward = PROMO_CODES[code];
+        if (!reward) {
+          showToast('❌ Невірний промокод');
+          return;
+        }
+        const used = progress.usedCodes || [];
+        if (used.includes(code)) {
+          showToast('⚠️ Промокод вже активовано');
+          return;
+        }
+        sound.unlock();
+        sound.play('summon');
+        progress.crystals += reward;
+        progress.usedCodes = [...used, code];
+        saveProgress(progress);
+        promoInput.value = '';
+        updateHUD();
+        showToast(`🎟 Код активовано! +${reward}💎`);
+      });
+
       startEndlessBtn.addEventListener('click', () => {
         sound.unlock();
         startGame('endless');
+      });
+      startBossRushBtn.addEventListener('click', () => {
+        sound.unlock();
+        startGame('boss_rush');
       });
 
       let lastTime = 0;
